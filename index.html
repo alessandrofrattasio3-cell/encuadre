@@ -21,8 +21,9 @@ linear-gradient(90deg,#ffffff38 1px,transparent 1px) 33.33% 0/1px 100% no-repeat
 linear-gradient(90deg,#ffffff38 1px,transparent 1px) 66.66% 0/1px 100% no-repeat}
 #hz{position:absolute;left:18%;right:18%;top:50%;height:2px;border-radius:2px;background:#fff9;pointer-events:none;transition:background .2s}
 #hz.ok{background:var(--ok);box-shadow:0 0 8px var(--ok)}
-#tg{position:absolute;border:2.5px solid var(--gold);border-radius:14px;box-shadow:0 0 0 9999px #0006,0 0 18px #f2d15a88;pointer-events:none;display:none;transition:left .6s,top .6s,width .6s,height .6s,border-color .3s}#tg.ok{border-color:var(--ok);box-shadow:0 0 0 9999px #0003,0 0 18px #7be08f88}
-#tg::after{content:"";position:absolute;left:50%;top:50%;width:14px;height:14px;margin:-7px;border:2px solid var(--gold);border-radius:50%}
+#tg{position:absolute;border:2.5px solid var(--gold);border-radius:10px;box-shadow:0 0 14px #f2d15a77;pointer-events:none;display:none;transition:border-color .2s}#tg.ok{border-color:var(--ok);box-shadow:0 0 16px #7be08f99}
+#ln{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;display:none}#ln line{stroke:var(--gold);stroke-width:2;stroke-dasharray:6 6}
+#xh{position:absolute;left:50%;top:50%;width:26px;height:26px;margin:-13px;pointer-events:none;display:none}#xh::before,#xh::after{content:"";position:absolute;background:var(--gold)}#xh::before{left:12px;top:0;width:2px;height:26px}#xh::after{top:12px;left:0;height:2px;width:26px}#xh.ok::before,#xh.ok::after{background:var(--ok)}
 #ar{position:absolute;display:none;pointer-events:none;font-size:15px;color:#16130a;background:var(--gold);padding:8px 14px;border-radius:999px;font-weight:600;animation:pl 1s ease-in-out infinite}
 @keyframes pl{50%{transform:var(--t,none) scale(1.08)}}
 .pill{position:absolute;padding:6px 12px;border-radius:999px;background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);font-size:13px}
@@ -57,15 +58,15 @@ small{color:var(--mu);line-height:1.4}
 .ov>:first-child{margin-top:auto}.ov>:last-child{margin-bottom:auto}</style></head><body>
 <div id="app">
  <div id="stage">
-  <video id="v" playsinline muted autoplay></video><canvas id="pv"></canvas><div id="grid"></div><div id="hz"></div><div id="tg"></div><div id="ar"></div>
-  <div class="pill" id="fl">Natural</div><div id="ver" style="position:absolute;left:14px;top:52px;font-size:10px;color:#fff8;pointer-events:none">v3.5</div><div class="pill" id="zl">1.0x</div>
+  <video id="v" playsinline muted autoplay></video><canvas id="pv"></canvas><div id="grid"></div><div id="hz"></div><svg id="ln"><line id="l1" x1="50%" y1="50%" x2="50%" y2="50%"/></svg><div id="tg"></div><div id="xh"></div><div id="ar"></div>
+  <div class="pill" id="fl">Natural</div><div id="ver" style="position:absolute;left:14px;top:52px;font-size:10px;color:#fff8;pointer-events:none">v3.6</div><div class="pill" id="zl">1.0x</div>
   <div id="tools"><button id="im">🖼</button><button id="gr">▦</button><button id="acc">👤</button></div>
   <input type="file" id="fi" accept="image/*" hidden><div id="count"></div><div class="pill" id="tip"></div><div id="fs"></div>
   <div class="ov" id="ob"><h1>Encuadre</h1><small>Tu guía de composición para fotos de paisaje.<br>Crea tu perfil para empezar.</small>
    <input id="nm" placeholder="Tu nombre" autocomplete="off"><input id="ky" placeholder="Clave de API de Anthropic (sk-ant-…)" autocomplete="off" autocapitalize="off" spellcheck="false">
    <button id="ls">🎨 Aprender mi estilo (sube tus fotos favoritas)</button><small id="lst"></small><input type="file" id="lf" accept="image/*" multiple hidden><button id="ent" class="gold" style="min-height:48px;padding:0 30px">Entrar</button>
    <small>Tu perfil y tu clave se guardan solo en este teléfono.<br>La clave es opcional: sin ella funciona todo menos ✨ Sugerir.</small><button id="out" style="display:none;background:none;color:#e57">Cerrar sesión</button></div>
-  <div class="ov" id="start" style="display:none"><h1 id="hi">Hola</h1><small>Pellizca para hacer zoom, desliza para cambiar de filtro.<br>Toca ✨ Sugerir y la cámara te guiará.</small>
+  <div class="ov" id="start" style="display:none"><h1 id="hi">Hola</h1><small>Pellizca para hacer zoom, desliza para cambiar de filtro.<br>Toca ✨ Guía: te marca un recuadro y tú giras el celular hasta la cruz.</small>
    <button id="go" class="gold" style="min-height:48px;padding:0 30px">Activar cámara</button><small id="err"></small></div>
  </div>
  <div class="seg"><button id="m1" class="on">Paisaje</button><button id="m2">Autofoto</button><button id="m3">Animales</button></div>
@@ -98,10 +99,10 @@ function animTo(z,x,y,ms=700){const id=++anim,a=[zoom,cx,cy],t0=performance.now(
 [1,2,3,5].forEach(z=>{const b=document.createElement('button');b.textContent=z+'x';b.dataset.z=z;b.onclick=()=>animTo(z,z===1?.5:cx,z===1?.5:cy,450);$('zs').appendChild(b)});
 setFilter(0);setView(1,.5,.5);
 /* gestos */
-let pd=0,pz=1,sx0=0,sw=false;const dist=e=>Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);
-st.addEventListener('touchstart',e=>{if(e.target.closest('#fs,#tools,.ov'))return;anim++;if(e.touches.length===2){pd=dist(e);pz=zoom;sw=false}else{sx0=e.touches[0].clientX;sw=true}},{passive:true});
+let pd=0,pz=1,sx0=0,sy0=0,sw=false;const dist=e=>Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);
+st.addEventListener('touchstart',e=>{if(e.target.closest('#fs,#tools,.ov'))return;anim++;if(e.touches.length===2){pd=dist(e);pz=zoom;sw=false}else{sx0=e.touches[0].clientX;sy0=e.touches[0].clientY;sw=true}},{passive:true});
 st.addEventListener('touchmove',e=>{if(e.touches.length===2){setView(pz*dist(e)/pd,cx,cy);e.preventDefault()}},{passive:false});
-st.addEventListener('touchend',e=>{if(sw&&e.touches.length===0){const dx=e.changedTouches[0].clientX-sx0;if(Math.abs(dx)>60)setFilter(fi+(dx<0?1:-1))}sw=false});
+st.addEventListener('touchend',e=>{if(sw&&e.touches.length===0){const dx=e.changedTouches[0].clientX-sx0;const dy=e.changedTouches[0].clientY-sy0;if(Math.abs(dx)>60)setFilter(fi+(dx<0?1:-1));else if(Math.abs(dx)<10&&Math.abs(dy)<10&&gs==='aim')tapTarget(e.changedTouches[0].clientX,e.changedTouches[0].clientY)}sw=false});
 /* perfil */
 function showProfile(){$('nm').value=LS('n')||'';$('ky').value=LS('k')||'';$('out').style.display=LS('n')?'block':'none';$('ob').style.display='flex'}
 $('ent').onclick=()=>{const n=$('nm').value.trim();if(!n){$('nm').focus();return}LS('n',n);LS('k',$('ky').value.trim()||null);$('ob').style.display='none';$('hi').textContent='Hola, '+n;if(!stream)$('start').style.display='flex'};
@@ -170,59 +171,66 @@ $('rc').onclick=async()=>{
  b.textContent='✂ Recorte IA';b.disabled=false};
 let gO=0;
 function tip(t,sticky){const e=$('tip');e.textContent=t;e.style.display='block';clearTimeout(tt);if(!sticky)tt=setTimeout(()=>e.style.display='none',9000)}
-function hideGuide(){$('tg').style.display='none';$('ar').style.display='none'}
-function showTarget(o,dir,ok){
- const g=$('tg'),a=$('ar');
- if(ok||!o){g.style.display='none'}else{g.classList.remove('ok');g.style.display='block';g.style.left=(o.x-o.w/2)*100+'%';g.style.top=(o.y-o.h/2)*100+'%';g.style.width=o.w*100+'%';g.style.height=o.h*100+'%'}
- const D={arriba:['↑ Sube el celular','left:50%;top:12%;transform:translateX(-50%)'],abajo:['↓ Baja el celular','left:50%;bottom:20%;transform:translateX(-50%)'],izquierda:['← Gira a la izquierda','left:12px;top:48%'],derecha:['Gira a la derecha →','right:12px;top:48%']}[dir];
- if(ok){a.textContent='✓ Listo, ¡dispara!';a.style.cssText='display:block;left:50%;top:12%;transform:translateX(-50%);background:var(--ok);animation:none'}
- else if(D){a.textContent=D[0];a.style.cssText='display:block;'+D[1]}else a.style.display='none'}
-let guide=false,gt=0,gn=0,g1=true,gf=0,gb=false,prevT=null,lastA=null,prevR=null;
-const tcv=document.createElement('canvas');tcv.width=32;tcv.height=40;const tc=tcv.getContext('2d',{willReadFrequently:true});
-function thumb(){const[sx,sy,cw,ch]=crop();tc.drawImage(v,sx,sy,cw,ch,0,0,32,40);const d=tc.getImageData(0,0,32,40).data,g=new Float32Array(1280);for(let i=0,j=0;i<d.length;i+=4,j++)g[j]=d[i]*.3+d[i+1]*.59+d[i+2]*.11;return g}
-function diff(a,b){let x=0;for(let i=0;i<a.length;i++)x+=Math.abs(a[i]-b[i]);return x/a.length}
-function stopGuide(keep){guide=false;clearTimeout(gt);$('ai').textContent='✨ Guía';if(!keep){hideGuide();$('tip').style.display='none'}}
-function setGuide(on){if(!on){stopGuide();return}guide=true;gn=0;g1=true;gf=0;gb=false;prevT=null;lastA=null;prevR=null;$('ai').textContent='■ Detener';tip('Apunta a la escena y quédate quieto un momento…',true);tick()}
-$('ai').onclick=()=>{if(!stream)return;if(!LS('k')){tip('Agrega tu clave de API en 👤 para usar la guía.');return}setGuide(!guide)};
-async function analyze(){
+function hideGuide(){$('tg').style.display='none';$('ar').style.display='none';$('ln').style.display='none';$('xh').style.display='none'}
+/* Guía estilo Framed: la IA elige UNA meta, el recuadro queda anclado a la escena, tú giras hasta la cruz, y al alinear hace el zoom. */
+let gs='off',T=null,acc=[0,0],ref=null,okN=0,gt=0,lastTxt='';
+const rc2=document.createElement('canvas'),rx=rc2.getContext('2d',{willReadFrequently:true});
+function gray(){const vw=v.videoWidth,vh=v.videoHeight,W=96,H=Math.max(24,Math.round(W*vh/vw));rc2.width=W;rc2.height=H;rx.drawImage(v,0,0,W,H);const d=rx.getImageData(0,0,W,H).data,g=new Uint8Array(W*H);for(let i=0,j=0;i<d.length;i+=4,j++)g[j]=(d[i]*77+d[i+1]*150+d[i+2]*29)>>8;return{g,W,H}}
+function est(a,b){const W=a.W,H=a.H,R=10,m=R+1;let best=1e9,bx=0,by=0,bs=0;
+ for(let sy=-R;sy<=R;sy++)for(let sx=-R;sx<=R;sx++){let s=0,n=0;for(let y=m;y<H-m;y+=2){const ra=y*W,rb=(y+sy)*W+sx;for(let x=m;x<W-m;x+=2){s+=Math.abs(b.g[rb+x]-a.g[ra+x]);n++}}
+  const q=s/n,sc=q+.08*(Math.abs(sx)+Math.abs(sy));if(sc<best){best=sc;bx=sx;by=sy;bs=q}}
+ return{sx:bx,sy:by,sad:bs}}
+function say(t){if(t!==lastTxt){lastTxt=t;tip(t,true)}}
+function stopGuide(){gs='off';T=null;clearTimeout(gt);$('ai').textContent='✨ Guía';hideGuide();$('tip').style.display='none';lastTxt=''}
+function aimTick(){
+ if(gs==='off'||gs==='locked')return;gt=setTimeout(aimTick,90);
+ if(!v.videoWidth||$('res').style.display==='flex')return;
+ const c=gray();
+ if(ref){const e=est(ref,c);if(e.sad>=30)ref=c;else if(e.sx||e.sy){const dx=e.sx/c.W,dy=e.sy/c.H;acc[0]+=dx;acc[1]+=dy;if(T){T.x+=dx;T.y+=dy}ref=c}}else ref=c;
+ if(gs==='aim'&&T)render()}
+function render(){
+ const vw=v.videoWidth,vh=v.videoHeight,[sx,sy,cw,ch]=crop(),fx=(T.x*vw-sx)/cw,fy=(T.y*vh-sy)/ch,fw=T.w*vw/cw,fh=T.h*vh/ch;
+ const g=$('tg'),inside=fx>-.02&&fx<1.02&&fy>-.02&&fy<1.02;
+ const al=Math.abs(fx-.5)<Math.max(fw*.35,.04)&&Math.abs(fy-.5)<Math.max(fh*.35,.04);
+ g.style.display=inside?'block':'none';g.style.left=(fx-fw/2)*100+'%';g.style.top=(fy-fh/2)*100+'%';g.style.width=fw*100+'%';g.style.height=fh*100+'%';g.classList.toggle('ok',al);
+ const l=$('l1');l.setAttribute('x2',clamp(fx,.04,.96)*100+'%');l.setAttribute('y2',clamp(fy,.04,.96)*100+'%');$('ln').style.display=al?'none':'block';$('xh').classList.toggle('ok',al);$('xh').style.display='block';
+ if(al){okN++;say('Mantén así…');if(okN>=5)lock()}
+ else{okN=0;const dx=fx-.5,dy=fy-.5;say(Math.abs(dx)>Math.abs(dy)?(dx>0?'Gira a la derecha →':'← Gira a la izquierda'):(dy>0?'↓ Baja el celular':'↑ Sube el celular'))}}
+function lock(){
+ gs='locked';clearTimeout(gt);const vw=v.videoWidth,vh=v.videoHeight;let bw=vw,bh=vw*1.25;if(bh>vh){bh=vh;bw=vh*.8}
+ const z=clamp(Math.min(bw/(T.w*vw),bh/(T.h*vh))*.95,1,5);
+ $('tg').style.display='none';$('ln').style.display='none';$('xh').classList.add('ok');
+ animTo(z,T.x,T.y,900);tip('✓ Perfecto, ¡dispara!',true);lastTxt='';$('ai').textContent='↺ Nueva';
+ setTimeout(()=>{if(gs==='locked')$('xh').style.display='none'},1500)}
+function tapTarget(px,py){const r=st.getBoundingClientRect(),vw=v.videoWidth,vh=v.videoHeight,[sx,sy,cw,ch]=crop(),fx=(px-r.left)/r.width,fy=(py-r.top)/r.height;
+ T={x:(sx+fx*cw)/vw,y:(sy+fy*ch)/vh,w:.35*cw/vw,h:.35*ch/vh};okN=0}
+async function scan(){
  const k=LS('k'),ac=new AbortController(),to=setTimeout(()=>ac.abort(),25000);
  try{
-  const[sx,sy,cw,ch]=crop(),img=frame(640).toDataURL('image/jpeg',.7).split(',')[1],nombres=F.map(f=>f.n).join(', ');
-  const prev=prevR?`\nTu consejo anterior fue: "${prevR}". Mantén el mismo criterio: si la escena sigue igual o el usuario ya lo siguió y el encuadre es aceptable, responde "listo":true. No cambies de idea sin motivo y no busques la perfección.`:'';
-  const q=`Eres un guía de composición fotográfica en vivo para una cámara de celular. ${P()}\nModo: ${['','paisaje a mano','autofoto con temporizador (el usuario aparecerá de espaldas y pequeño)','fotografía de un animal o sujeto principal: el sujeto debe quedar nítido y grande en el encuadre, con aire en la dirección de su mirada y los ojos cerca del tercio superior'][mode]}.\nLa imagen es lo que ve la cámara ahora (4:5, zoom ${zoom.toFixed(1)}x). Elige el mejor sub-encuadre 4:5 dentro de ella según el estilo. Si la imagen ya es una buena foto tal como está, pon "listo":true.${prev}\nResponde SOLO JSON: {"listo":true o false,"objetivo":{"x":centro horizontal 0-1,"y":centro vertical 0-1,"w":ancho 0.2-1,"h":alto 0.2-1, relativos a la imagen},"mover":"arriba|abajo|izquierda|derecha|ninguno" (hacia dónde mover físicamente el celular para centrar el objetivo),"tipo":"recorte o mover" (recorte si basta con acercar o recortar dentro de la imagen actual sin mover el celular; mover si hay que cambiar de dirección o de posición),"filtro":"uno de: ${nombres}","sugerencia":"UNA sola acción concreta, máximo 14 palabras en español"}`;
-  const res=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',signal:ac.signal,headers:{'content-type':'application/json','x-api-key':k,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify({model:'claude-sonnet-5-5',max_tokens:1200,messages:[{role:'user',content:[{type:'image',source:{type:'base64',media_type:'image/jpeg',data:img}},{type:'text',text:q}]}]})});
+  const cr=crop(),img=frame(640).toDataURL('image/jpeg',.7).split(',')[1],nombres=F.map(f=>f.n).join(', ');
+  const q=`Eres un guía de composición fotográfica para una cámara de celular. ${P()}\nModo: ${['','paisaje a mano','autofoto con temporizador (el usuario aparecerá de espaldas y pequeño)','fotografía de un animal o sujeto principal: nítido, grande, con aire hacia donde mira'][mode]}.\nLa imagen es lo que ve la cámara (vertical 4:5). Elige UN solo punto de interés al que acercarse y apuntar para lograr la mejor foto según el estilo (por ejemplo el sujeto, la montaña, el punto de luz o el reflejo). Devuelve el recuadro 4:5 que debería quedar al acercarse: w y h son la misma fracción de la imagen (entre 0.2 y 0.6; si la imagen completa ya es una buena foto, usa 1).\nResponde SOLO JSON: {"objetivo":{"x":centro horizontal 0-1,"y":centro vertical 0-1,"w":0.2-1,"h":igual que w},"filtro":"uno de: ${nombres}"}`;
+  const res=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',signal:ac.signal,headers:{'content-type':'application/json','x-api-key':k,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify({model:'claude-sonnet-5-5',max_tokens:600,messages:[{role:'user',content:[{type:'image',source:{type:'base64',media_type:'image/jpeg',data:img}},{type:'text',text:q}]}]})});
   const d=await res.json();if(!res.ok){const er=new Error(d.error&&d.error.message||'error');er.status=res.status;throw er}
   const txt=(d.content||[]).filter(x=>x.type==='text').map(x=>x.text).join('\n'),mt=txt.match(/\{[\s\S]*\}/);
-  if(!mt)throw new Error('La IA respondió sin formato ('+(d.stop_reason||'?')+')');
-  const r=JSON.parse(mt[0]);r._v=[sx,sy,cw,ch];return r}
+  if(!mt)throw new Error('La IA respondió sin formato');
+  const r=JSON.parse(mt[0]),o=r.objetivo;if(!o||!isFinite(+o.x)||!isFinite(+o.w))throw new Error('Respuesta incompleta');
+  return{r,o,cr}}
  finally{clearTimeout(to)}}
-/* La guía solo consulta a la IA cuando dejas de moverte y la escena cambió. Si no te mueves, el consejo se queda igual. */
-async function tick(){
- if(!guide||!stream)return;
- if($('res').style.display==='flex'||gb){gt=setTimeout(tick,800);return}
- const t=thumb(),moving=prevT&&diff(t,prevT)>5;prevT=t;
- if(moving||(lastA&&diff(t,lastA)<=8)){gt=setTimeout(tick,600);return}
- if(gn>=10){stopGuide(true);tip('Guía en pausa. Toca ✨ Guía para seguir.');return}
- gn++;gb=true;lastA=t;
- try{
-  const r=await analyze();if(!guide){gb=false;return}gf=0;
-  const o=r.objetivo,okO=o&&isFinite(+o.x)&&isFinite(+o.w),T=okO?{x:clamp(+o.x),y:clamp(+o.y),w:clamp(+o.w,.2,1),h:clamp(+o.h||+o.w,.2,1)}:null;
-  if(g1){const j=F.findIndex(f=>f.n===r.filtro);if(j>=0)setFilter(j)}
-  prevR=r.sugerencia||prevR;
-  if(r.listo===true){showTarget(null,'ninguno',true);tip(r.sugerencia||'Encuadre listo.',true);gb=false;stopGuide(true);return}
-  const rec=r.tipo==='recorte'&&T;
-  showTarget(T,rec?'ninguno':r.mover,false);
-  tip(r.sugerencia||'',true);
-  if(g1&&rec&&Math.min(T.w,T.h)<.92){const[sx,sy,cw,ch]=r._v,vw=v.videoWidth,vh=v.videoHeight,nz=clamp(zoom*Math.min(1/T.w,1/T.h),1,5),nx=(sx+T.x*cw)/vw,ny=(sy+T.y*ch)/vh;
-   setTimeout(()=>{if(guide){animTo(nz,nx,ny,900);$('tg').style.display='none'}},700)}
-  g1=false;
- }catch(e){
-  gf++;const fatal=e.status===401||e.status===403||e.status===402||(e.message||'').match(/credit|invalid|key/i);
-  lastA=null;
-  if(fatal||gf>=3){gb=false;stopGuide(true);tip(e.name==='AbortError'?'Tardó demasiado. Toca ✨ Guía otra vez.':'La guía se detuvo: '+e.message);return}
- }
- gb=false;if(guide)gt=setTimeout(tick,800);
-}
+async function startScan(){
+ stopGuide();if(zoom>1.05){animTo(1,.5,.5,400);await new Promise(r=>setTimeout(r,500))}
+ gs='scan';T=null;acc=[0,0];ref=null;okN=0;$('xh').classList.remove('ok');$('xh').style.display='block';$('ai').textContent='■ Detener';say('Buscando la toma…');aimTick();
+ let out=null,err=null;
+ for(let i=0;i<2&&!out&&gs==='scan';i++){const snap=[acc[0],acc[1]];
+  try{const a=await scan();out={a,snap}}catch(e){err=e;if(e.status===401||e.status===403||e.status===402||e.name==='AbortError')break}}
+ if(gs!=='scan')return;
+ if(!out){const m=err&&err.name==='AbortError'?'Tardó demasiado. Toca ✨ Guía otra vez.':'La guía se detuvo: '+(err&&err.message);stopGuide();tip(m);return}
+ const{r,o,cr}=out.a,vw=v.videoWidth,vh=v.videoHeight,j=F.findIndex(f=>f.n===r.filtro);if(j>=0)setFilter(j);
+ const w=clamp(+o.w,.2,1);
+ if(w>=.85){gs='locked';clearTimeout(gt);$('xh').style.display='none';tip('✓ Ya está bien encuadrado, ¡dispara!',true);$('ai').textContent='↺ Nueva';return}
+ T={x:(cr[0]+clamp(+o.x)*cr[2])/vw+acc[0]-out.snap[0],y:(cr[1]+clamp(+o.y)*cr[3])/vh+acc[1]-out.snap[1],w:w*cr[2]/vw,h:clamp(+o.h||w,.2,1)*cr[3]/vh};
+ gs='aim';lastTxt='';render()}
+$('ai').onclick=()=>{if(!stream)return;if(gs==='scan'||gs==='aim'){stopGuide();return}
+ if(!LS('k')){tip('Agrega tu clave de API en 👤 para usar la guía.');return}startScan()};
 /* Aprender mi estilo a partir de fotos favoritas */
 $('ls').onclick=()=>$('lf').click();
 $('lf').onchange=async e=>{const fs=[...e.target.files].slice(0,12);e.target.value='';if(!fs.length)return;
