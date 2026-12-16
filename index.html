@@ -75,7 +75,7 @@ small{color:var(--mu);line-height:1.4}
 <div id="app">
  <div id="stage">
   <video id="v" playsinline muted autoplay></video><canvas id="pv"></canvas><div id="grid"></div><div id="hz"></div><svg id="ln"><line id="l1" x1="50%" y1="50%" x2="50%" y2="50%"/></svg><div id="pz"></div><div id="tg"></div><div id="xh"></div><div id="ar"></div>
-  <div id="pm"><b>¿Cómo quieres salir?</b><button data-k="espalda">De espaldas</button><button data-k="perfil">De perfil</button><button data-k="frente">De frente (con cara)</button><button data-k="x" style="background:none;color:var(--mu)">Cancelar</button></div><div class="pill" id="fl">Natural</div><div id="ver" style="position:absolute;left:14px;top:124px;font-size:10px;color:#fff8;pointer-events:none">v5.1</div><div class="pill" id="zl">1.0x</div>
+  <div id="pm"><b>¿Cómo quieres salir?</b><button data-k="espalda">De espaldas</button><button data-k="perfil">De perfil</button><button data-k="frente">De frente (con cara)</button><button data-k="x" style="background:none;color:var(--mu)">Cancelar</button></div><div class="pill" id="fl">Natural</div><div id="ver" style="position:absolute;left:14px;top:124px;font-size:10px;color:#fff8;pointer-events:none">v5.2</div><div class="pill" id="zl">1.0x</div>
   <div id="tools"><button id="po">🧍</button><button id="cn">📸</button><button id="im">🖼</button><button id="pb">📚</button><button id="gr">▦</button><button id="acc">👤</button></div>
   <input type="file" id="fi" accept="image/*" hidden><input type="file" id="nc" accept="image/*" capture="environment" hidden><div id="count"></div><div class="pill" id="tip"><span id="tt"></span><b id="tx">✕</b></div><button id="tb">💬</button><div id="fs"></div>
   <div class="ov" id="ob"><h1>Encuadre</h1><small>Tu guía de composición para fotos de paisaje y ciudad.<br>Crea tu perfil para empezar.</small>
@@ -164,7 +164,7 @@ if(LS('n')){$('ob').style.display='none';$('hi').textContent='Hola, '+LS('n');$(
 $('go').onclick=async()=>{
  try{
   stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:4032},height:{ideal:3024}},audio:false});
-  v.srcObject=stream;await v.play();track=stream.getVideoTracks()[0];$('ver').textContent='v5.1 · '+v.videoWidth+'×'+v.videoHeight;$('start').style.display='none';sizePv();pgl=mkGL(pv);if(!pgl)v.style.opacity=1;loop();tip('Para la máxima nitidez usa 📸 (cámara del iPhone) y luego ✨ Mejorar.');
+  v.srcObject=stream;await v.play();track=stream.getVideoTracks()[0];$('ver').textContent='v5.2 · '+v.videoWidth+'×'+v.videoHeight;$('start').style.display='none';sizePv();pgl=mkGL(pv);if(!pgl)v.style.opacity=1;loop();tip('Para la máxima nitidez usa 📸 (cámara del iPhone) y luego ✨ Mejorar.');
   try{if(window.DeviceOrientationEvent&&DeviceOrientationEvent.requestPermission)await DeviceOrientationEvent.requestPermission()}catch(e){}
   addEventListener('deviceorientation',e=>{if(e.gamma==null)return;const r=Math.abs(e.beta)>45?e.gamma:0;$('hz').style.transform=`rotate(${-r}deg)`;$('hz').classList.toggle('ok',Math.abs(r)<1.5)});
  }catch(e){$('err').textContent='No se pudo abrir la cámara. Revisa el permiso en Ajustes > Safari > Cámara.'}
@@ -352,7 +352,7 @@ function aimTick(){
 function render(){
  const vw=v.videoWidth,vh=v.videoHeight,[sx,sy,cw,ch]=crop(),fx=(T.x*vw-sx)/cw,fy=(T.y*vh-sy)/ch,fw=T.w*vw/cw,fh=T.h*vh/ch;
  const g=$('tg'),inside=fx>-.02&&fx<1.02&&fy>-.02&&fy<1.02;
- const al=Math.abs(fx-.5)<Math.max(fw*.35,.04)&&Math.abs(fy-.5)<Math.max(fh*.35,.04);
+ const tol=clamp(Math.min(fw,fh)*.12,.035,.07),al=Math.abs(fx-.5)<tol&&Math.abs(fy-.5)<tol;
  g.style.display=inside?'block':'none';g.style.left=(fx-fw/2)*100+'%';g.style.top=(fy-fh/2)*100+'%';g.style.width=fw*100+'%';g.style.height=fh*100+'%';g.classList.toggle('ok',al);
  const l=$('l1');l.setAttribute('x2',clamp(fx,.04,.96)*100+'%');l.setAttribute('y2',clamp(fy,.04,.96)*100+'%');$('ln').style.display=al?'none':'block';$('xh').classList.toggle('ok',al);$('xh').style.display='block';
  if(al){okN++;say('Mantén así…');if(okN>=5)lock()}
@@ -391,13 +391,13 @@ async function startScan(){
   try{const a=await scan();out={a,snap}}catch(e){err=e;if(e.status===401||e.status===403||e.status===402||e.name==='AbortError')break}}
  if(gs!=='scan')return;
  if(!out){const m=err&&err.name==='AbortError'?'Tardó demasiado. Toca ✨ Guía otra vez.':'La guía se detuvo: '+(err&&err.message);stopGuide();tip(m);return}
- const{r,o,cr}=out.a;let ac=out.a.ac;if(ac==='ninguno'&&o&&(+o.w<.8||Math.hypot(+o.x-.5,+o.y-.5)>.15))ac='apuntar';const vw=v.videoWidth,vh=v.videoHeight,j=F.findIndex(f=>f.n===r.filtro);if(j>=0)setFilter(j);
+ const{r,o,cr}=out.a;let ac=out.a.ac;if(ac==='ninguno'&&o&&(+o.w<.8||Math.hypot(+o.x-.5,+o.y-.5)>.06))ac='apuntar';const vw=v.videoWidth,vh=v.videoHeight,j=F.findIndex(f=>f.n===r.filtro);if(j>=0)setFilter(j);
  const w=clamp(+o.w,.2,1),msg=r.mensaje||'';
- if(ac==='ninguno'||ac==='persona'||(w>=.85&&Math.hypot(+o.x-.5,+o.y-.5)<.12)){gs='locked';clearTimeout(gt);$('xh').style.display='none';tip(ac==='persona'?('🧍 '+msg):(ac==='ninguno'||!msg?'✓ Ya está bien encuadrado, ¡dispara!':'✓ '+msg),true);$('ai').textContent='↺ Nueva';return}
+ if(ac==='ninguno'||ac==='persona'||(w>=.85&&Math.hypot(+o.x-.5,+o.y-.5)<.05)){gs='locked';clearTimeout(gt);$('xh').style.display='none';tip(ac==='persona'?('🧍 '+msg):'✓ Ya está bien encuadrado, ¡dispara!',true);$('ai').textContent='↺ Nueva';return}
  T={x:(cr[0]+clamp(+o.x)*cr[2])/vw+acc[0]-out.snap[0],y:(cr[1]+clamp(+o.y)*cr[3])/vh+acc[1]-out.snap[1],w:w*cr[2]/vw,h:clamp(+o.h||w,.2,1)*cr[3]/vh};
  const dc=Math.hypot((T.x*vw-(cr[0]+cr[2]/2))/cr[2],(T.y*vh-(cr[1]+cr[3]/2))/cr[3]);
- if(ac==='zoom'&&dc<.14){lock();if(msg)tip(msg+' · ¡dispara!',true);return}
- gs='aim';lastTxt='';window.gHold=Date.now()+3500;if(msg)tip(msg,true);lastTxt=msg;render()}
+ if(ac==='zoom'&&dc<.05){lock();return}
+ gs='aim';lastTxt='';window.gHold=0;render()}
 const PZS={
  de_pie:[40,100,1,'<g><circle cx="20" cy="9" r="8"/><path d="M20 21V58" stroke-width="13" fill="none"/><path d="M20 25L10 52M20 25L30 52" stroke-width="6" fill="none"/><path d="M16 58L15 96M24 58L25 96" stroke-width="7" fill="none"/></g>'],
  brazos_abiertos:[80,100,1,'<g><circle cx="40" cy="13" r="8"/><path d="M40 24V58" stroke-width="13" fill="none"/><path d="M40 30L8 18M40 30L72 18" stroke-width="6" fill="none"/><path d="M35 58L29 96M45 58L51 96" stroke-width="7" fill="none"/></g>'],
