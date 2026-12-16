@@ -61,7 +61,7 @@ small{color:var(--mu);line-height:1.4}
 <div id="app">
  <div id="stage">
   <video id="v" playsinline muted autoplay></video><canvas id="pv"></canvas><div id="grid"></div><div id="hz"></div><svg id="ln"><line id="l1" x1="50%" y1="50%" x2="50%" y2="50%"/></svg><div id="tg"></div><div id="xh"></div><div id="ar"></div>
-  <div class="pill" id="fl">Natural</div><div id="ver" style="position:absolute;left:14px;top:52px;font-size:10px;color:#fff8;pointer-events:none">v4.1</div><div class="pill" id="zl">1.0x</div>
+  <div class="pill" id="fl">Natural</div><div id="ver" style="position:absolute;left:14px;top:52px;font-size:10px;color:#fff8;pointer-events:none">v4.2</div><div class="pill" id="zl">1.0x</div>
   <div id="tools"><button id="cn">📸</button><button id="im">🖼</button><button id="pb">📚</button><button id="gr">▦</button><button id="acc">👤</button></div>
   <input type="file" id="fi" accept="image/*" hidden><input type="file" id="nc" accept="image/*" capture="environment" hidden><div id="count"></div><div class="pill" id="tip"></div><div id="fs"></div>
   <div class="ov" id="ob"><h1>Encuadre</h1><small>Tu guía de composición para fotos de paisaje.<br>Crea tu perfil para empezar.</small>
@@ -176,16 +176,16 @@ async function aiEnhance(src,rc,W,H,extra){
  const k=LS('k'),sc=Math.min(1,1024/Math.max(W,H)),t=document.createElement('canvas');t.width=Math.round(W*sc);t.height=Math.round(H*sc);
  const sw=src.width,sh=src.height;t.getContext('2d').drawImage(src,rc[0]*sw,rc[1]*sh,rc[2]*sw,rc[3]*sh,0,0,t.width,t.height);
  const img=t.toDataURL('image/jpeg',.82).split(',')[1];
- const q=`Eres editor y colorista profesional de fotografía para Instagram. ${P()}\n${extra||''}Mira esta foto sin editar. Decide (1) el mejor recorte vertical 4:5 (sujeto en tercios, sin cosas que distraigan en los bordes; si ya está bien, casi completo) y (2) una edición CLARA y profesional, no tímida: el resultado debe verse notablemente mejor que el original, pero natural. Recupera luces quemadas, levanta sombras, corrige el balance de blancos, da color y profundidad; si hay cielo, hazlo más profundo y bonito; añade nitidez y claridad (contraste local) para que se vea nítida; una viñeta suave si ayuda al sujeto. Usa 1 o 0 solo cuando de verdad no haga falta.\nResponde SOLO JSON con números: {"x":centro horizontal del recorte 0-1,"y":centro vertical 0-1,"w":ancho del recorte como fracción del ancho total 0.4-1,"brillo":0.8-1.25,"contraste":0.9-1.4,"saturacion":0.8-1.5,"calidez":-0.12 a 0.2 (positivo más cálido),"verdes":0.95-1.12,"sombras":0.7-1 (menor levanta más las sombras),"nitidez":0-0.9,"claridad":0-0.6,"cielo":0-0.8 (oscurece y profundiza el cielo; 0 si no hay),"horizonte":posición vertical donde termina el cielo, 0 arriba a 1 abajo de la foto completa (0 si no hay cielo),"vineta":0-0.4,"nota":"una frase corta de lo que hiciste"}`;
+ const q=`Eres editor y colorista profesional de fotografía para Instagram. ${P()}\n${extra||''}Mira esta foto sin editar. Decide (1) el mejor recorte vertical 4:5 (sujeto en tercios, sin cosas que distraigan en los bordes; si ya está bien, casi completo) y (2) una edición profesional pero NATURAL Y CREÍBLE: nadie debe notar que está editada. Prohibido el aspecto HDR, crujiente o sobresaturado: no subas mucho la saturación (los verdes no deben verse fosforescentes), no sobreafines. Conserva el ambiente y la luz de la escena original. Corrige el balance de blancos, recupera luces quemadas, levanta un poco las sombras, da algo de profundidad; si hay cielo, hazlo un poco más profundo. Si la foto ya está bien, haz ajustes mínimos.\nResponde SOLO JSON con números: {"x":centro horizontal del recorte 0-1,"y":centro vertical 0-1,"w":ancho del recorte como fracción del ancho total 0.4-1,"brillo":0.92-1.12,"contraste":0.96-1.22,"saturacion":0.92-1.18,"calidez":-0.08 a 0.12 (positivo más cálido),"verdes":0.97-1.04,"sombras":0.85-1 (menor levanta más las sombras),"nitidez":0-0.35,"claridad":0-0.25,"cielo":0-0.55 (profundiza el cielo; 0 si no hay),"horizonte":posición vertical donde termina el cielo, 0 arriba a 1 abajo de la foto completa (0 si no hay cielo),"vineta":0-0.25,"nota":"una frase corta de lo que hiciste"}`;
  const res=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'content-type':'application/json','x-api-key':k,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify({model:'claude-sonnet-5-5',max_tokens:900,messages:[{role:'user',content:[{type:'image',source:{type:'base64',media_type:'image/jpeg',data:img}},{type:'text',text:q}]}]})});
  const d=await res.json();if(!res.ok)throw new Error(d.error&&d.error.message||'error');
  const txt=(d.content||[]).filter(x=>x.type==='text').map(x=>x.text).join('\n'),mt=txt.match(/\{[\s\S]*\}/);if(!mt)throw new Error('La IA respondió sin formato');
  const r=JSON.parse(mt[0].replace(/([:\[,]\s*)(-?)\.(\d)/g,(m,a,b,c)=>a+b+'0.'+c)),n=(x,lo,hi,df)=>clamp(x!==null&&x!==''&&isFinite(+x)?+x:df,lo,hi);
  let cw=n(r.w,.3,1,1)*W,ch=cw*1.25;if(ch>H){ch=H;cw=H/1.25}
  const sx=clamp(n(r.x,0,1,.5)*W-cw/2,0,W-cw),sy=clamp(n(r.y,0,1,.5)*H-ch/2,0,H-ch);
- const f={b:n(r.brillo,.8,1.25,1),c:n(r.contraste,.9,1.4,1.08),s:n(r.saturacion,.8,1.5,1.08),w:n(r.calidez,-.12,.2,0),g:n(r.verdes,.95,1.12,1)},gm=n(r.sombras,.7,1,.92);
- const hf=n(r.horizonte,0,1,0)>0?(n(r.horizonte,0,1,0)*H-sy)/ch:0,sky=hf>.06?n(r.cielo,0,.8,0):0;
- const fx={sk:sky,hz:1-clamp(hf,0,1),vg:n(r.vineta,0,.4,.1),sa:n(r.nitidez,0,.9,.45),cl:n(r.claridad,0,.6,.2)};
+ const f={b:n(r.brillo,.92,1.12,1),c:n(r.contraste,.96,1.22,1.04),s:n(r.saturacion,.92,1.18,1.03),w:n(r.calidez,-.08,.12,0),g:n(r.verdes,.97,1.04,1)},gm=n(r.sombras,.85,1,.95);
+ const hf=n(r.horizonte,0,1,0)>0?(n(r.horizonte,0,1,0)*H-sy)/ch:0,sky=hf>.06?n(r.cielo,0,.55,0):0;
+ const fx={sk:sky,hz:1-clamp(hf,0,1),vg:n(r.vineta,0,.25,.06),sa:n(r.nitidez,0,.35,.22),cl:n(r.claridad,0,.25,.08)};
  const ratio=rc[2]*sw/W;let OW=Math.round(cw*ratio),OH=Math.round(ch*ratio);const kk=Math.min(1,Math.sqrt(16e6/(OW*OH)));OW=Math.round(OW*kk);OH=Math.round(OH*kk);
  if(!enC){enC=document.createElement('canvas');enGL=mkGL(enC)}enC.width=OW;enC.height=OH;
  enGL.draw(src,[rc[0]+sx/W*rc[2],rc[1]+sy/H*rc[3],cw/W*rc[2],ch/H*rc[3]],mat(f),gm,fx);
@@ -264,7 +264,7 @@ function render(){
  g.style.display=inside?'block':'none';g.style.left=(fx-fw/2)*100+'%';g.style.top=(fy-fh/2)*100+'%';g.style.width=fw*100+'%';g.style.height=fh*100+'%';g.classList.toggle('ok',al);
  const l=$('l1');l.setAttribute('x2',clamp(fx,.04,.96)*100+'%');l.setAttribute('y2',clamp(fy,.04,.96)*100+'%');$('ln').style.display=al?'none':'block';$('xh').classList.toggle('ok',al);$('xh').style.display='block';
  if(al){okN++;say('Mantén así…');if(okN>=5)lock()}
- else{okN=0;const dx=fx-.5,dy=fy-.5;say(Math.abs(dx)>Math.abs(dy)?(dx>0?'Gira a la derecha →':'← Gira a la izquierda'):(dy>0?'↓ Baja el celular':'↑ Sube el celular'))}}
+ else{okN=0;const dx=fx-.5,dy=fy-.5;if(Date.now()<(window.gHold||0))return;say(Math.abs(dx)>Math.abs(dy)?(dx>0?'Gira a la derecha →':'← Gira a la izquierda'):(dy>0?'↓ Baja el celular':'↑ Sube el celular'))}}
 function lock(){
  gs='locked';clearTimeout(gt);const vw=v.videoWidth,vh=v.videoHeight;let bw=vw,bh=vw*1.25;if(bh>vh){bh=vh;bw=vh*.8}
  const z=clamp(Math.min(bw/(T.w*vw),bh/(T.h*vh))*.95,1,5);
@@ -277,13 +277,13 @@ async function scan(){
  const k=LS('k'),ac=new AbortController(),to=setTimeout(()=>ac.abort(),25000);
  try{
   const cr=crop(),img=frame(640).toDataURL('image/jpeg',.7).split(',')[1],nombres=F.map(f=>f.n).join(', ');
-  const q=`Eres un guía de composición fotográfica para una cámara de celular. ${P()}\nModo: ${['','paisaje a mano','autofoto con temporizador (el usuario aparecerá de espaldas y pequeño)','fotografía de un animal o sujeto principal: nítido, grande, con aire hacia donde mira'][mode]}.\nLa imagen es lo que ve la cámara (vertical 4:5). Elige UN solo punto de interés al que acercarse y apuntar para lograr la mejor foto según el estilo (por ejemplo el sujeto, la montaña, el punto de luz o el reflejo). Devuelve el recuadro 4:5 que debería quedar al acercarse: w y h son la misma fracción de la imagen (entre 0.2 y 0.6; si la imagen completa ya es una buena foto, usa 1).\nResponde SOLO JSON: {"objetivo":{"x":centro horizontal 0-1,"y":centro vertical 0-1,"w":0.2-1,"h":igual que w},"filtro":"uno de: ${nombres}"}`;
+  const q=`Eres un guía de composición fotográfica para una cámara de celular. ${P()}\nModo: ${['','paisaje a mano','autofoto con temporizador (el usuario aparecerá de espaldas y pequeño)','fotografía de un animal o sujeto principal: nítido, grande, con aire hacia donde mira'][mode]}.\nLa imagen es lo que ve la cámara (vertical 4:5). Decide qué hace falta para la mejor foto, sin hacer cambios innecesarios:\n- \"ninguno\": el encuadre ya es bueno tal como está.\n- \"zoom\": basta con acercarse al sujeto sin mover el celular.\n- \"apuntar\": hay que mover el celular hacia otro lugar o ángulo (el recuadro marca dónde apuntar).\n- \"persona\": hay una persona o sujeto que debe moverse o posarse distinto (por ejemplo más cerca de la orilla, más a un lado o de espaldas) y el celular puede quedar como está.\nSi es zoom o apuntar, devuelve el recuadro 4:5 final: w y h son la misma fracción de la imagen (0.2 a 1).\nResponde SOLO JSON: {\"accion\":\"ninguno|zoom|apuntar|persona\",\"mensaje\":\"instrucción concreta y corta en español, máximo 14 palabras\",\"objetivo\":{\"x\":0-1,\"y\":0-1,\"w\":0.2-1,\"h\":igual que w},\"filtro\":\"uno de: ${nombres}\"}`;
   const res=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',signal:ac.signal,headers:{'content-type':'application/json','x-api-key':k,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify({model:'claude-sonnet-5-5',max_tokens:600,messages:[{role:'user',content:[{type:'image',source:{type:'base64',media_type:'image/jpeg',data:img}},{type:'text',text:q}]}]})});
   const d=await res.json();if(!res.ok){const er=new Error(d.error&&d.error.message||'error');er.status=res.status;throw er}
   const txt=(d.content||[]).filter(x=>x.type==='text').map(x=>x.text).join('\n'),mt=txt.match(/\{[\s\S]*\}/);
   if(!mt)throw new Error('La IA respondió sin formato');
-  const r=JSON.parse(mt[0].replace(/([:\[,]\s*)(-?)\.(\d)/g,(m,a,b,c)=>a+b+'0.'+c)),o=r.objetivo;if(!o||!isFinite(+o.x)||!isFinite(+o.w))throw new Error('Respuesta incompleta');
-  return{r,o,cr}}
+  const r=JSON.parse(mt[0].replace(/([:\[,]\s*)(-?)\.(\d)/g,(m,a,b,c)=>a+b+'0.'+c)),o=r.objetivo;const ac=String(r.accion||'apuntar').toLowerCase();if(ac!=='ninguno'&&ac!=='persona'&&(!o||!isFinite(+o.x)||!isFinite(+o.w)))throw new Error('Respuesta incompleta');
+  return{r,o:o||{x:.5,y:.5,w:1,h:1},cr,ac}}
  finally{clearTimeout(to)}}
 async function startScan(){
  stopGuide();if(zoom>1.05){animTo(1,.5,.5,400);await new Promise(r=>setTimeout(r,500))}
@@ -293,11 +293,13 @@ async function startScan(){
   try{const a=await scan();out={a,snap}}catch(e){err=e;if(e.status===401||e.status===403||e.status===402||e.name==='AbortError')break}}
  if(gs!=='scan')return;
  if(!out){const m=err&&err.name==='AbortError'?'Tardó demasiado. Toca ✨ Guía otra vez.':'La guía se detuvo: '+(err&&err.message);stopGuide();tip(m);return}
- const{r,o,cr}=out.a,vw=v.videoWidth,vh=v.videoHeight,j=F.findIndex(f=>f.n===r.filtro);if(j>=0)setFilter(j);
- const w=clamp(+o.w,.2,1);
- if(w>=.85){gs='locked';clearTimeout(gt);$('xh').style.display='none';tip('✓ Ya está bien encuadrado, ¡dispara!',true);$('ai').textContent='↺ Nueva';return}
+ const{r,o,cr,ac}=out.a,vw=v.videoWidth,vh=v.videoHeight,j=F.findIndex(f=>f.n===r.filtro);if(j>=0)setFilter(j);
+ const w=clamp(+o.w,.2,1),msg=r.mensaje||'';
+ if(ac==='ninguno'||ac==='persona'||w>=.85){gs='locked';clearTimeout(gt);$('xh').style.display='none';tip(ac==='persona'?('🧍 '+msg):(ac==='ninguno'||!msg?'✓ Ya está bien encuadrado, ¡dispara!':'✓ '+msg),true);$('ai').textContent='↺ Nueva';return}
  T={x:(cr[0]+clamp(+o.x)*cr[2])/vw+acc[0]-out.snap[0],y:(cr[1]+clamp(+o.y)*cr[3])/vh+acc[1]-out.snap[1],w:w*cr[2]/vw,h:clamp(+o.h||w,.2,1)*cr[3]/vh};
- gs='aim';lastTxt='';render()}
+ const dc=Math.hypot((T.x*vw-(cr[0]+cr[2]/2))/cr[2],(T.y*vh-(cr[1]+cr[3]/2))/cr[3]);
+ if(ac==='zoom'&&dc<.14){lock();if(msg)tip(msg+' · ¡dispara!',true);return}
+ gs='aim';lastTxt='';window.gHold=Date.now()+3500;if(msg)tip(msg,true);lastTxt=msg;render()}
 $('ai').onclick=()=>{if(!stream)return;if(gs==='scan'||gs==='aim'){stopGuide();return}
  if(!LS('k')){tip('Agrega tu clave de API en 👤 para usar la guía.');return}startScan()};
 /* Aprender mi estilo a partir de fotos favoritas */
