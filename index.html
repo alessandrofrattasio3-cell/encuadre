@@ -5,7 +5,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Encuadre">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="theme-color" content="#0a0b0a"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><meta name="theme-color" content="#0a0b0a"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <style>
 :root{--bg:#0a0b0a;--fg:#f4f1ea;--gold:#f2d15a;--mu:#8d908a;--glass:rgba(18,20,18,.55);--ok:#7be08f}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -59,7 +59,7 @@ small{color:var(--mu);line-height:1.4}
 <div id="app">
  <div id="stage">
   <video id="v" playsinline muted autoplay></video><canvas id="pv"></canvas><div id="grid"></div><div id="hz"></div><svg id="ln"><line id="l1" x1="50%" y1="50%" x2="50%" y2="50%"/></svg><div id="tg"></div><div id="xh"></div><div id="ar"></div>
-  <div class="pill" id="fl">Natural</div><div id="ver" style="position:absolute;left:14px;top:52px;font-size:10px;color:#fff8;pointer-events:none">v3.6</div><div class="pill" id="zl">1.0x</div>
+  <div class="pill" id="fl">Natural</div><div id="ver" style="position:absolute;left:14px;top:52px;font-size:10px;color:#fff8;pointer-events:none">v3.7</div><div class="pill" id="zl">1.0x</div>
   <div id="tools"><button id="im">🖼</button><button id="gr">▦</button><button id="acc">👤</button></div>
   <input type="file" id="fi" accept="image/*" hidden><div id="count"></div><div class="pill" id="tip"></div><div id="fs"></div>
   <div class="ov" id="ob"><h1>Encuadre</h1><small>Tu guía de composición para fotos de paisaje.<br>Crea tu perfil para empezar.</small>
@@ -73,8 +73,8 @@ small{color:var(--mu);line-height:1.4}
  <div id="zs"></div>
  <div id="bar"><button id="ai" class="gold">✨ Guía</button><button id="shut" aria-label="Tomar foto"></button><button id="tm" class="r">⏱ No</button></div>
 </div>
-<div id="res"><img id="ri" alt="Foto"><small>Mantén presionada la foto y elige “Guardar en Fotos”.</small>
- <div class="row"><button id="rc">✂ Recorte IA</button><button id="ro" style="display:none">↩ Original</button><button id="sv">Descargar</button><button id="cl" class="gold">Cerrar</button></div></div>
+<div id="res"><img id="ri" alt="Foto"><small>Toca “Guardar en Fotos” y luego “Guardar imagen”. Se guarda en calidad completa.</small>
+ <div class="row"><button id="rc">✂ Recorte IA</button><button id="ro" style="display:none">↩ Original</button><button id="sv" class="gold">Guardar en Fotos</button><button id="cl">Cerrar</button></div></div>
 <script>
 ['gesturestart','gesturechange','gestureend'].forEach(t=>document.addEventListener(t,e=>e.preventDefault()));
 document.addEventListener('touchmove',e=>{if(e.touches.length>1)e.preventDefault()},{passive:false});
@@ -112,8 +112,8 @@ if(LS('n')){$('ob').style.display='none';$('hi').textContent='Hola, '+LS('n');$(
 /* cámara */
 $('go').onclick=async()=>{
  try{
-  stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:3840},height:{ideal:2160}},audio:false});
-  v.srcObject=stream;await v.play();$('start').style.display='none';sizePv();pgl=mkGL(pv);if(!pgl)v.style.opacity=1;loop();
+  stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:4032},height:{ideal:3024}},audio:false});
+  v.srcObject=stream;await v.play();track=stream.getVideoTracks()[0];$('ver').textContent='v3.7 · '+v.videoWidth+'×'+v.videoHeight;$('start').style.display='none';sizePv();pgl=mkGL(pv);if(!pgl)v.style.opacity=1;loop();
   try{if(window.DeviceOrientationEvent&&DeviceOrientationEvent.requestPermission)await DeviceOrientationEvent.requestPermission()}catch(e){}
   addEventListener('deviceorientation',e=>{if(e.gamma==null)return;const r=Math.abs(e.beta)>45?e.gamma:0;$('hz').style.transform=`rotate(${-r}deg)`;$('hz').classList.toggle('ok',Math.abs(r)<1.5)});
  }catch(e){$('err').textContent='No se pudo abrir la cámara. Revisa el permiso en Ajustes > Safari > Cámara.'}
@@ -141,8 +141,12 @@ function sizePv(){pv.width=Math.min(1200,Math.round(st.clientWidth*dpr));pv.heig
 function crop01(){const w=v.videoWidth,h=v.videoHeight,[sx,sy,cw,ch]=crop();return[sx/w,sy/h,cw/w,ch/h]}
 function loop(){if(pgl&&v.videoWidth&&$('res').style.display!=='flex')pgl.draw(v,crop01());requestAnimationFrame(loop)}
 function ensureCap(W,H){if(!capC){capC=document.createElement('canvas');capGL=mkGL(capC)}capC.width=W;capC.height=H;return capGL}
-function capture(){const[,,cw]=crop(),W=Math.min(2160,Math.round(cw));ensureCap(W,Math.round(W*1.25)).draw(v,crop01());return capC}
-let orig=null;function showRes(c,keep){if(!keep){orig=c;$('ro').style.display='none'}last=c;$('ri').src=c.toDataURL('image/jpeg',.95);$('res').style.display='flex'}
+async function capture(){
+ if(window.ImageCapture&&track){try{const bl=await new ImageCapture(track).takePhoto(),bm=await createImageBitmap(bl,{imageOrientation:'from-image'});
+  if(Math.abs(bm.width/bm.height-v.videoWidth/v.videoHeight)<.02){const c=crop01(),W=Math.min(4000,Math.round(c[2]*bm.width));ensureCap(W,Math.round(W*1.25)).draw(bm,c);return capC}}catch(e){}}
+ const[,,cw]=crop(),W=Math.min(3600,Math.round(cw));ensureCap(W,Math.round(W*1.25)).draw(v,crop01());return capC}
+let track=null,lastBlob=null;const blobOf=c=>new Promise(r=>c.toBlob(r,'image/jpeg',.97));
+let orig=null;function showRes(c,keep){if(!keep){orig=c;$('ro').style.display='none'}last=c;lastBlob=null;blobOf(c).then(b=>{if(last===c)lastBlob=b});$('ri').src=c.toDataURL('image/jpeg',.97);$('res').style.display='flex'}
 $('im').onclick=()=>$('fi').click();
 $('fi').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
  try{let b;try{b=await createImageBitmap(f,{imageOrientation:'from-image'})}catch(_){b=await createImageBitmap(f)}
@@ -150,9 +154,11 @@ $('fi').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)ret
 $('shut').onclick=async()=>{
  if(!stream||busy)return;busy=true;hideGuide();$('tip').style.display='none';
  if(timer){const k=$('count');k.style.display='flex';for(let i=timer;i>0;i--){k.textContent=i;await new Promise(r=>setTimeout(r,1000))}k.style.display='none'}
- showRes(capture());busy=false};
+ showRes(await capture());busy=false};
 $('cl').onclick=()=>$('res').style.display='none';
-$('sv').onclick=async()=>{const b=await new Promise(r=>last.toBlob(r,'image/jpeg',.95));const l=document.createElement('a');l.href=URL.createObjectURL(b);l.download='encuadre-'+Date.now()+'.jpg';l.click()};
+$('sv').onclick=async()=>{const b=lastBlob||await blobOf(last),f=new File([b],'encuadre-'+Date.now()+'.jpg',{type:'image/jpeg'});
+ if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]});return}catch(e){if(e.name==='AbortError')return}}
+ const l=document.createElement('a');l.href=URL.createObjectURL(b);l.download=f.name;l.click()};
 $('ro').onclick=()=>{showRes(orig,true);$('ro').style.display='none'};
 $('rc').onclick=async()=>{
  const k=LS('k');if(!k){alert('Agrega tu clave de API en 👤 para usar el recorte con IA.');return}
