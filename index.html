@@ -52,6 +52,7 @@ small{color:var(--mu);line-height:1.4}
 #bar .r{justify-self:end}
 #shut{width:72px;height:72px;padding:0;background:#fff;border:4px solid var(--bg);box-shadow:0 0 0 3px #fff}
 #shut:active{transform:scale(.92)}
+#pub{position:fixed;inset:0;background:var(--bg);display:none;flex-direction:column;align-items:center;gap:10px;padding:calc(env(safe-area-inset-top,0px) + 12px) 12px 14px;z-index:10;overflow-y:auto;touch-action:pan-y}#pub h2{margin:4px 0;font-size:22px}#pg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;width:100%;max-width:460px}#pg div{position:relative;aspect-ratio:4/5;border-radius:10px;overflow:hidden;background:#1a1d1a}#pg img{width:100%;height:100%;object-fit:cover}#pg b{position:absolute;left:6px;top:6px;background:var(--gold);color:#16130a;border-radius:999px;min-width:24px;height:24px;display:flex;align-items:center;justify-content:center;font-size:13px}#pg i{position:absolute;left:0;right:0;bottom:0;background:#000b;font-size:10px;font-style:normal;padding:3px 5px;line-height:1.25}#pcap{width:100%;max-width:460px;background:#1a1d1a;border-radius:14px;padding:12px;font-size:14px;line-height:1.45;white-space:pre-wrap;display:none;-webkit-user-select:text;user-select:text}
 #res{position:fixed;inset:0;background:var(--bg);display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:12px;z-index:9}
 #res img{max-width:100%;max-height:calc(100dvh - 170px);border-radius:16px;-webkit-touch-callout:default;-webkit-user-select:auto}
 .row{flex-wrap:wrap;display:flex;gap:10px;align-items:center;justify-content:center}
@@ -59,8 +60,8 @@ small{color:var(--mu);line-height:1.4}
 <div id="app">
  <div id="stage">
   <video id="v" playsinline muted autoplay></video><canvas id="pv"></canvas><div id="grid"></div><div id="hz"></div><svg id="ln"><line id="l1" x1="50%" y1="50%" x2="50%" y2="50%"/></svg><div id="tg"></div><div id="xh"></div><div id="ar"></div>
-  <div class="pill" id="fl">Natural</div><div id="ver" style="position:absolute;left:14px;top:52px;font-size:10px;color:#fff8;pointer-events:none">v3.8</div><div class="pill" id="zl">1.0x</div>
-  <div id="tools"><button id="im">🖼</button><button id="gr">▦</button><button id="acc">👤</button></div>
+  <div class="pill" id="fl">Natural</div><div id="ver" style="position:absolute;left:14px;top:52px;font-size:10px;color:#fff8;pointer-events:none">v3.9</div><div class="pill" id="zl">1.0x</div>
+  <div id="tools"><button id="im">🖼</button><button id="pb">📚</button><button id="gr">▦</button><button id="acc">👤</button></div>
   <input type="file" id="fi" accept="image/*" hidden><div id="count"></div><div class="pill" id="tip"></div><div id="fs"></div>
   <div class="ov" id="ob"><h1>Encuadre</h1><small>Tu guía de composición para fotos de paisaje.<br>Crea tu perfil para empezar.</small>
    <input id="nm" placeholder="Tu nombre" autocomplete="off"><input id="ky" placeholder="Clave de API de Anthropic (sk-ant-…)" autocomplete="off" autocapitalize="off" spellcheck="false">
@@ -73,6 +74,10 @@ small{color:var(--mu);line-height:1.4}
  <div id="zs"></div>
  <div id="bar"><button id="ai" class="gold">✨ Guía</button><button id="shut" aria-label="Tomar foto"></button><button id="tm" class="r">⏱ No</button></div>
 </div>
+<div id="pub"><h2>Armar publicación</h2><small style="max-width:420px">Elige tus fotos (hasta 12). La IA las ordena para un carrusel de Instagram, marca la portada, sugiere cuáles dejar fuera y escribe el texto.</small>
+ <div class="row"><button id="pch">＋ Elegir fotos</button><button id="pan" class="gold" disabled>✨ Analizar</button></div><input type="file" id="pf" accept="image/*" multiple hidden>
+ <small id="pst"></small><div id="pg"></div><div id="pcap"></div>
+ <div class="row"><button id="psv" style="display:none">Guardar en orden</button><button id="pcp" style="display:none">Copiar texto</button><button id="pcl">Cerrar</button></div></div>
 <div id="res"><img id="ri" alt="Foto"><small>Toca “Guardar en Fotos” y luego “Guardar imagen”. Se guarda en calidad completa.</small>
  <div class="row"><button id="rc">✨ Mejorar con IA</button><button id="ro" style="display:none">↩ Original</button><button id="sv" class="gold">Guardar en Fotos</button><button id="cl">Cerrar</button></div></div>
 <script>
@@ -182,6 +187,35 @@ $('rc').onclick=async()=>{
   if(r.nota)alert('✨ '+r.nota);
  }catch(e){alert('No pude mejorar: '+e.message)}
  b.textContent='✨ Mejorar con IA';b.disabled=false};
+/* Armar publicación */
+let PF=[],POrd=[];
+$('pb').onclick=()=>$('pub').style.display='flex';$('pcl').onclick=()=>$('pub').style.display='none';
+$('pch').onclick=()=>$('pf').click();
+function renderP(txt){const g=$('pg');g.innerHTML='';(POrd.length?POrd:PF.map((_,i)=>i)).forEach((i,k)=>{const d=document.createElement('div'),im=new Image();im.src=PF[i].url;d.appendChild(im);if(POrd.length){const b=document.createElement('b');b.textContent=k+1;d.appendChild(b);if(txt&&txt[i]){const t=document.createElement('i');t.textContent=txt[i];d.appendChild(t)}}g.appendChild(d)})}
+$('pf').onchange=async e=>{const fs=[...e.target.files].slice(0,12);e.target.value='';if(!fs.length)return;PF=[];POrd=[];$('pcap').style.display='none';$('psv').style.display=$('pcp').style.display='none';$('pst').textContent='Cargando…';
+ for(const f of fs){try{let b;try{b=await createImageBitmap(f,{imageOrientation:'from-image'})}catch(_){b=await createImageBitmap(f)}
+  const sc=Math.min(1,640/Math.max(b.width,b.height)),c=document.createElement('canvas');c.width=Math.round(b.width*sc);c.height=Math.round(b.height*sc);c.getContext('2d').drawImage(b,0,0,c.width,c.height);
+  const url=c.toDataURL('image/jpeg',.7);PF.push({f,url,b64:url.split(',')[1]})}catch(x){}}
+ $('pst').textContent=PF.length+' fotos cargadas';$('pan').disabled=!PF.length;renderP()};
+$('pan').onclick=async()=>{const k=LS('k');if(!k){alert('Agrega tu clave de API en 👤.');return}if(!PF.length)return;
+ const b=$('pan');b.disabled=true;b.textContent='Analizando…';$('pst').textContent='La IA está mirando todas tus fotos…';
+ try{
+  const parts=[];PF.forEach((p,i)=>{parts.push({type:'text',text:'Foto '+(i+1)+':'});parts.push({type:'image',source:{type:'base64',media_type:'image/jpeg',data:p.b64}})});
+  parts.push({type:'text',text:`Eres director de arte y editor de Instagram. ${P()}\nEstas son ${PF.length} fotos del usuario para una publicación en Instagram (puede ser naturaleza, animales, comida, paisajes o personas). Arma el mejor carrusel estético: la primera foto debe ser la portada que más detenga el scroll; alterna planos (amplio, detalle, persona) para dar ritmo; mantén coherencia de color y luz; cierra con una foto fuerte; deja fuera fotos repetidas, borrosas o flojas (máximo 10 en el carrusel).\nResponde SOLO JSON: {"orden":[números de foto en el orden final],"motivos":{"1":"razón de 8 palabras como máximo para esa foto"},"fuera":[números descartados],"pie":"texto del post en español, cálido y breve, 1-3 líneas, con 1-2 emojis","hashtags":["8 a 12 hashtags"],"consejo":"una sola recomendación de edición o de paleta para todo el set"}`});
+  const res=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'content-type':'application/json','x-api-key':k,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify({model:'claude-sonnet-5-5',max_tokens:1500,messages:[{role:'user',content:parts}]})});
+  const d=await res.json();if(!res.ok)throw new Error(d.error&&d.error.message||'error');
+  const txt=(d.content||[]).filter(x=>x.type==='text').map(x=>x.text).join('\n'),mt=txt.match(/\{[\s\S]*\}/);if(!mt)throw new Error('La IA respondió sin formato');
+  const r=JSON.parse(mt[0]);POrd=(r.orden||[]).map(n=>(+n)-1).filter((n,i,a)=>n>=0&&n<PF.length&&a.indexOf(n)===i);
+  if(!POrd.length)throw new Error('Orden vacío');
+  const mo={};Object.keys(r.motivos||{}).forEach(n=>mo[(+n)-1]=r.motivos[n]);renderP(mo);
+  const fu=(r.fuera||[]).map(n=>'#'+n).join(', ');
+  const cap=(r.pie||'')+'\n\n'+(r.hashtags||[]).map(h=>'#'+String(h).replace(/^#/,'')).join(' ')+(r.consejo?'\n\n💡 '+r.consejo:'')+(fu?'\n\nDejé fuera (según el orden en que las elegiste): '+fu:'');
+  window.PCAP=((r.pie||'')+'\n\n'+(r.hashtags||[]).map(h=>'#'+String(h).replace(/^#/,'')).join(' ')).trim();
+  $('pcap').textContent=cap;$('pcap').style.display='block';$('psv').style.display=$('pcp').style.display='inline-block';$('pst').textContent='Listo: este es el orden sugerido.';
+ }catch(x){$('pst').textContent='Error: '+x.message}
+ b.disabled=false;b.textContent='✨ Analizar'};
+$('pcp').onclick=async()=>{try{await navigator.clipboard.writeText(window.PCAP||'');$('pst').textContent='Texto copiado ✓'}catch(e){$('pst').textContent='No pude copiar; mantén presionado el texto.'}};
+$('psv').onclick=async()=>{const fl=POrd.map(i=>PF[i].f);if(navigator.canShare&&navigator.canShare({files:fl})){try{await navigator.share({files:fl});return}catch(e){if(e.name==='AbortError')return}}$('pst').textContent='Tu navegador no deja compartir varias fotos; guárdalas una a una.'};
 let gO=0;
 function tip(t,sticky){const e=$('tip');e.textContent=t;e.style.display='block';clearTimeout(tt);if(!sticky)tt=setTimeout(()=>e.style.display='none',9000)}
 function hideGuide(){$('tg').style.display='none';$('ar').style.display='none';$('ln').style.display='none';$('xh').style.display='none'}
