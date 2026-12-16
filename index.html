@@ -35,7 +35,7 @@ linear-gradient(90deg,#ffffff38 1px,transparent 1px) 66.66% 0/1px 100% no-repeat
 #fs button.on{background:var(--gold);color:#16130a;font-weight:600}
 #tip{left:10px;right:10px;bottom:48px;border-radius:16px;color:var(--gold);font-size:14px;line-height:1.4;display:none;padding:10px 14px;pointer-events:none}
 #count{position:absolute;inset:0;display:none;align-items:center;justify-content:center;font-size:110px;font-weight:200;text-shadow:0 2px 16px #000}
-.ov{position:absolute;inset:0;display:flex;flex-direction:column;gap:12px;align-items:center;justify-content:center;text-align:center;padding:26px;background:radial-gradient(ellipse at 50% 25%,#1d231e,var(--bg));z-index:4}
+.ov{overflow-y:auto;touch-action:pan-y;position:absolute;inset:0;display:flex;flex-direction:column;gap:12px;align-items:center;justify-content:flex-start;text-align:center;padding:26px;background:radial-gradient(ellipse at 50% 25%,#1d231e,var(--bg));z-index:4}
 .ov h1{margin:0;font-size:32px;font-weight:600;letter-spacing:-.6px}
 input{width:100%;max-width:300px;font:inherit;color:var(--fg);background:#1a1d1a;border:1px solid #2c312c;border-radius:14px;padding:12px 14px;-webkit-user-select:text;user-select:text}
 button{font:inherit;color:var(--fg);background:#1f221f;border:0;border-radius:999px;padding:0 16px;min-height:42px}
@@ -54,16 +54,16 @@ small{color:var(--mu);line-height:1.4}
 #res{position:fixed;inset:0;background:var(--bg);display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:12px;z-index:9}
 #res img{max-width:100%;max-height:calc(100dvh - 170px);border-radius:16px;-webkit-touch-callout:default;-webkit-user-select:auto}
 .row{flex-wrap:wrap;display:flex;gap:10px;align-items:center;justify-content:center}
-</style></head><body>
+.ov>:first-child{margin-top:auto}.ov>:last-child{margin-bottom:auto}</style></head><body>
 <div id="app">
  <div id="stage">
   <video id="v" playsinline muted autoplay></video><canvas id="pv"></canvas><div id="grid"></div><div id="hz"></div><div id="tg"></div><div id="ar"></div>
-  <div class="pill" id="fl">Natural</div><div id="ver" style="position:absolute;left:14px;top:52px;font-size:10px;color:#fff8;pointer-events:none">v3.4</div><div class="pill" id="zl">1.0x</div>
+  <div class="pill" id="fl">Natural</div><div id="ver" style="position:absolute;left:14px;top:52px;font-size:10px;color:#fff8;pointer-events:none">v3.5</div><div class="pill" id="zl">1.0x</div>
   <div id="tools"><button id="im">🖼</button><button id="gr">▦</button><button id="acc">👤</button></div>
   <input type="file" id="fi" accept="image/*" hidden><div id="count"></div><div class="pill" id="tip"></div><div id="fs"></div>
   <div class="ov" id="ob"><h1>Encuadre</h1><small>Tu guía de composición para fotos de paisaje.<br>Crea tu perfil para empezar.</small>
    <input id="nm" placeholder="Tu nombre" autocomplete="off"><input id="ky" placeholder="Clave de API de Anthropic (sk-ant-…)" autocomplete="off" autocapitalize="off" spellcheck="false">
-   <button id="ent" class="gold" style="min-height:48px;padding:0 30px">Entrar</button>
+   <button id="ls">🎨 Aprender mi estilo (sube tus fotos favoritas)</button><small id="lst"></small><input type="file" id="lf" accept="image/*" multiple hidden><button id="ent" class="gold" style="min-height:48px;padding:0 30px">Entrar</button>
    <small>Tu perfil y tu clave se guardan solo en este teléfono.<br>La clave es opcional: sin ella funciona todo menos ✨ Sugerir.</small><button id="out" style="display:none;background:none;color:#e57">Cerrar sesión</button></div>
   <div class="ov" id="start" style="display:none"><h1 id="hi">Hola</h1><small>Pellizca para hacer zoom, desliza para cambiar de filtro.<br>Toca ✨ Sugerir y la cámara te guiará.</small>
    <button id="go" class="gold" style="min-height:48px;padding:0 30px">Activar cámara</button><small id="err"></small></div>
@@ -79,7 +79,8 @@ small{color:var(--mu);line-height:1.4}
 document.addEventListener('touchmove',e=>{if(e.touches.length>1)e.preventDefault()},{passive:false});
 document.addEventListener('dblclick',e=>e.preventDefault());
 const $=id=>document.getElementById(id),clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),LS=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);v===null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){return null}};
-const PERFIL=`Estilo del usuario: paisaje cinematográfico, sereno y natural (lagos, montañas, bosque). Capas de profundidad: ramas, troncos o árboles en primer plano que enmarcan el fondo. Luz suave de amanecer o atardecer, cielos pastel, luz dorada sobre los árboles. Verdes profundos y apagados, lagos turquesa o espejados, luces cálidas y sombras frías. Vertical 4:5 para Instagram, mucho cielo, montaña como protagonista, un punto focal pequeño. Líneas guía (caminos, orillas). Reflejos en agua quieta. Fotos con persona: de espaldas o de perfil, pequeña en el encuadre, con mochila, mirando el paisaje, nunca la cara.`;
+const PERFIL0=`Estilo del usuario: paisaje cinematográfico, sereno y natural (lagos, montañas, bosque). Capas de profundidad: ramas, troncos o árboles en primer plano que enmarcan el fondo. Luz suave de amanecer o atardecer, cielos pastel, luz dorada sobre los árboles. Verdes profundos y apagados, lagos turquesa o espejados, luces cálidas y sombras frías. Vertical 4:5 para Instagram, mucho cielo, montaña como protagonista, un punto focal pequeño. Líneas guía (caminos, orillas). Reflejos en agua quieta. Fotos con persona: de espaldas o de perfil, pequeña en el encuadre, con mochila, mirando el paisaje, nunca la cara.`;
+const P=()=>(LS('style')||PERFIL0);
 const F=[{n:'Natural',s:1.05,c:1.04},{n:'Cinematográfico',c:1.14,s:.88,w:.07,b:.98},{n:'Bosque',s:1.15,c:1.1,g:1.06,w:-.02},{n:'Hora dorada',w:.16,s:1.1,c:1.08,b:1.04},{n:'Lago',w:-.09,s:1.12,c:1.08},{n:'Bruma',c:.86,s:.8,b:1.08},{n:'Blanco y negro',s:0,c:1.2}];
 const mul=(a,b)=>a.map((r,i)=>b[0].map((_,j)=>r.reduce((t,_,k)=>t+a[i][k]*b[k][j],0)));
 function mat(f){const s=f.s??1,c=f.c??1,b=f.b??1,w=f.w??0,g=f.g??1,o=.5*(1-c);
@@ -146,7 +147,7 @@ $('fi').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)ret
  try{let b;try{b=await createImageBitmap(f,{imageOrientation:'from-image'})}catch(_){b=await createImageBitmap(f)}
   const k=Math.min(1,3600/Math.max(b.width,b.height));ensureCap(Math.round(b.width*k),Math.round(b.height*k)).draw(b,[0,0,1,1]);showRes(capC)}catch(x){tip('No pude abrir esa foto.')}};
 $('shut').onclick=async()=>{
- if(!stream||busy)return;busy=true;
+ if(!stream||busy)return;busy=true;hideGuide();$('tip').style.display='none';
  if(timer){const k=$('count');k.style.display='flex';for(let i=timer;i>0;i--){k.textContent=i;await new Promise(r=>setTimeout(r,1000))}k.style.display='none'}
  showRes(capture());busy=false};
 $('cl').onclick=()=>$('res').style.display='none';
@@ -158,7 +159,7 @@ $('rc').onclick=async()=>{
  try{
   const W=src.width,H=src.height,sc=Math.min(1,768/Math.max(W,H)),t=document.createElement('canvas');t.width=Math.round(W*sc);t.height=Math.round(H*sc);t.getContext('2d').drawImage(src,0,0,t.width,t.height);
   const img=t.toDataURL('image/jpeg',.8).split(',')[1];
-  const q=`Eres editor de fotografía profesional. ${PERFIL}\nBusca el mejor recorte vertical 4:5 de esta foto, como haría un fotógrafo al editar: sujeto principal bien ubicado (tercios), sin elementos que distraigan en los bordes, y con el horizonte nivelado. Si la foto ya está bien, devuelve un recorte casi completo. Responde SOLO JSON: {"x":centro horizontal 0-1,"y":centro vertical 0-1,"w":ancho del recorte como fracción del ancho de la imagen (0.3-1),"motivo":"máximo 12 palabras en español"}`;
+  const q=`Eres editor de fotografía profesional. ${P()}\nBusca el mejor recorte vertical 4:5 de esta foto, como haría un fotógrafo al editar: sujeto principal bien ubicado (tercios), sin elementos que distraigan en los bordes, y con el horizonte nivelado. Si la foto ya está bien, devuelve un recorte casi completo. Responde SOLO JSON: {"x":centro horizontal 0-1,"y":centro vertical 0-1,"w":ancho del recorte como fracción del ancho de la imagen (0.3-1),"motivo":"máximo 12 palabras en español"}`;
   const res=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'content-type':'application/json','x-api-key':k,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify({model:'claude-sonnet-5-5',max_tokens:800,messages:[{role:'user',content:[{type:'image',source:{type:'base64',media_type:'image/jpeg',data:img}},{type:'text',text:q}]}]})});
   const d=await res.json();if(!res.ok)throw new Error(d.error&&d.error.message||'error');
   const txt=(d.content||[]).filter(x=>x.type==='text').map(x=>x.text).join('\n'),mt=txt.match(/\{[\s\S]*\}/);if(!mt)throw new Error('La IA respondió sin formato');
@@ -176,39 +177,63 @@ function showTarget(o,dir,ok){
  const D={arriba:['↑ Sube el celular','left:50%;top:12%;transform:translateX(-50%)'],abajo:['↓ Baja el celular','left:50%;bottom:20%;transform:translateX(-50%)'],izquierda:['← Gira a la izquierda','left:12px;top:48%'],derecha:['Gira a la derecha →','right:12px;top:48%']}[dir];
  if(ok){a.textContent='✓ Listo, ¡dispara!';a.style.cssText='display:block;left:50%;top:12%;transform:translateX(-50%);background:var(--ok);animation:none'}
  else if(D){a.textContent=D[0];a.style.cssText='display:block;'+D[1]}else a.style.display='none'}
-let guide=false,gt=0,gn=0,g1=true,gf=0;
-function setGuide(on){guide=on;$('ai').textContent=on?'■ Detener':'✨ Guía';clearTimeout(gt);if(on){gn=0;g1=true;gf=0;tip('Analizando la escena…',true);guideStep()}else{hideGuide();$('tip').style.display='none'}}
+let guide=false,gt=0,gn=0,g1=true,gf=0,gb=false,prevT=null,lastA=null,prevR=null;
+const tcv=document.createElement('canvas');tcv.width=32;tcv.height=40;const tc=tcv.getContext('2d',{willReadFrequently:true});
+function thumb(){const[sx,sy,cw,ch]=crop();tc.drawImage(v,sx,sy,cw,ch,0,0,32,40);const d=tc.getImageData(0,0,32,40).data,g=new Float32Array(1280);for(let i=0,j=0;i<d.length;i+=4,j++)g[j]=d[i]*.3+d[i+1]*.59+d[i+2]*.11;return g}
+function diff(a,b){let x=0;for(let i=0;i<a.length;i++)x+=Math.abs(a[i]-b[i]);return x/a.length}
+function stopGuide(keep){guide=false;clearTimeout(gt);$('ai').textContent='✨ Guía';if(!keep){hideGuide();$('tip').style.display='none'}}
+function setGuide(on){if(!on){stopGuide();return}guide=true;gn=0;g1=true;gf=0;gb=false;prevT=null;lastA=null;prevR=null;$('ai').textContent='■ Detener';tip('Apunta a la escena y quédate quieto un momento…',true);tick()}
 $('ai').onclick=()=>{if(!stream)return;if(!LS('k')){tip('Agrega tu clave de API en 👤 para usar la guía.');return}setGuide(!guide)};
 async function analyze(){
- const k=LS('k'),ac=new AbortController(),to=setTimeout(()=>ac.abort(),20000);
+ const k=LS('k'),ac=new AbortController(),to=setTimeout(()=>ac.abort(),25000);
  try{
   const[sx,sy,cw,ch]=crop(),img=frame(640).toDataURL('image/jpeg',.7).split(',')[1],nombres=F.map(f=>f.n).join(', ');
-  const q=`Eres un guía de composición fotográfica en vivo para una cámara de celular. ${PERFIL}\nModo: ${['','paisaje a mano','autofoto con temporizador (el usuario aparecerá de espaldas y pequeño)','fotografía de un animal o sujeto principal: el sujeto debe quedar nítido y grande en el encuadre, con aire en la dirección de su mirada y los ojos cerca del tercio superior'][mode]}.\nLa imagen es lo que ve la cámara ahora (4:5, zoom ${zoom.toFixed(1)}x). Elige el mejor sub-encuadre 4:5 dentro de ella según el estilo. Si la imagen ya es una buena foto tal como está, pon "listo":true. Responde SOLO JSON: {"listo":true o false,"objetivo":{"x":centro horizontal 0-1,"y":centro vertical 0-1,"w":ancho 0.2-1,"h":alto 0.2-1, relativos a la imagen},"mover":"arriba|abajo|izquierda|derecha|ninguno" (hacia dónde mover físicamente el celular para centrar el objetivo),"tipo":"recorte o mover" (recorte si basta con acercar o recortar dentro de la imagen actual sin mover el celular; mover si hay que cambiar de dirección o de posición),"filtro":"uno de: ${nombres}","sugerencia":"máximo 18 palabras en español, directo"}`;
+  const prev=prevR?`\nTu consejo anterior fue: "${prevR}". Mantén el mismo criterio: si la escena sigue igual o el usuario ya lo siguió y el encuadre es aceptable, responde "listo":true. No cambies de idea sin motivo y no busques la perfección.`:'';
+  const q=`Eres un guía de composición fotográfica en vivo para una cámara de celular. ${P()}\nModo: ${['','paisaje a mano','autofoto con temporizador (el usuario aparecerá de espaldas y pequeño)','fotografía de un animal o sujeto principal: el sujeto debe quedar nítido y grande en el encuadre, con aire en la dirección de su mirada y los ojos cerca del tercio superior'][mode]}.\nLa imagen es lo que ve la cámara ahora (4:5, zoom ${zoom.toFixed(1)}x). Elige el mejor sub-encuadre 4:5 dentro de ella según el estilo. Si la imagen ya es una buena foto tal como está, pon "listo":true.${prev}\nResponde SOLO JSON: {"listo":true o false,"objetivo":{"x":centro horizontal 0-1,"y":centro vertical 0-1,"w":ancho 0.2-1,"h":alto 0.2-1, relativos a la imagen},"mover":"arriba|abajo|izquierda|derecha|ninguno" (hacia dónde mover físicamente el celular para centrar el objetivo),"tipo":"recorte o mover" (recorte si basta con acercar o recortar dentro de la imagen actual sin mover el celular; mover si hay que cambiar de dirección o de posición),"filtro":"uno de: ${nombres}","sugerencia":"UNA sola acción concreta, máximo 14 palabras en español"}`;
   const res=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',signal:ac.signal,headers:{'content-type':'application/json','x-api-key':k,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify({model:'claude-sonnet-5-5',max_tokens:1200,messages:[{role:'user',content:[{type:'image',source:{type:'base64',media_type:'image/jpeg',data:img}},{type:'text',text:q}]}]})});
   const d=await res.json();if(!res.ok){const er=new Error(d.error&&d.error.message||'error');er.status=res.status;throw er}
   const txt=(d.content||[]).filter(x=>x.type==='text').map(x=>x.text).join('\n'),mt=txt.match(/\{[\s\S]*\}/);
   if(!mt)throw new Error('La IA respondió sin formato ('+(d.stop_reason||'?')+')');
   const r=JSON.parse(mt[0]);r._v=[sx,sy,cw,ch];return r}
  finally{clearTimeout(to)}}
-async function guideStep(){
+/* La guía solo consulta a la IA cuando dejas de moverte y la escena cambió. Si no te mueves, el consejo se queda igual. */
+async function tick(){
  if(!guide||!stream)return;
- if($('res').style.display==='flex'){gt=setTimeout(guideStep,1000);return}
- if(gn>=30){setGuide(false);tip('Guía en pausa. Toca ✨ Guía para seguir.');return}
- gn++;const t0=Date.now();
+ if($('res').style.display==='flex'||gb){gt=setTimeout(tick,800);return}
+ const t=thumb(),moving=prevT&&diff(t,prevT)>5;prevT=t;
+ if(moving||(lastA&&diff(t,lastA)<=8)){gt=setTimeout(tick,600);return}
+ if(gn>=10){stopGuide(true);tip('Guía en pausa. Toca ✨ Guía para seguir.');return}
+ gn++;gb=true;lastA=t;
  try{
-  const r=await analyze();if(!guide)return;gf=0;
+  const r=await analyze();if(!guide){gb=false;return}gf=0;
   const o=r.objetivo,okO=o&&isFinite(+o.x)&&isFinite(+o.w),T=okO?{x:clamp(+o.x),y:clamp(+o.y),w:clamp(+o.w,.2,1),h:clamp(+o.h||+o.w,.2,1)}:null;
   if(g1){const j=F.findIndex(f=>f.n===r.filtro);if(j>=0)setFilter(j)}
-  const rec=r.tipo==='recorte'&&T&&!r.listo;
-  showTarget(T,rec?'ninguno':r.mover,r.listo===true);
-  tip(r.listo===true?(r.sugerencia||'Encuadre listo.'):(r.sugerencia||''),true);
-  if(rec&&Math.min(T.w,T.h)<.92){const[sx,sy,cw,ch]=r._v,vw=v.videoWidth,vh=v.videoHeight,nz=clamp(zoom*Math.min(1/T.w,1/T.h),1,5),nx=(sx+T.x*cw)/vw,ny=(sy+T.y*ch)/vh;
-   if(Math.abs(nz-zoom)>.25||Math.hypot(nx-cx,ny-cy)>.06){setTimeout(()=>{if(guide)animTo(nz,nx,ny,900);$('tg').style.display='none'},700)}}
+  prevR=r.sugerencia||prevR;
+  if(r.listo===true){showTarget(null,'ninguno',true);tip(r.sugerencia||'Encuadre listo.',true);gb=false;stopGuide(true);return}
+  const rec=r.tipo==='recorte'&&T;
+  showTarget(T,rec?'ninguno':r.mover,false);
+  tip(r.sugerencia||'',true);
+  if(g1&&rec&&Math.min(T.w,T.h)<.92){const[sx,sy,cw,ch]=r._v,vw=v.videoWidth,vh=v.videoHeight,nz=clamp(zoom*Math.min(1/T.w,1/T.h),1,5),nx=(sx+T.x*cw)/vw,ny=(sy+T.y*ch)/vh;
+   setTimeout(()=>{if(guide){animTo(nz,nx,ny,900);$('tg').style.display='none'}},700)}
   g1=false;
  }catch(e){
   gf++;const fatal=e.status===401||e.status===403||e.status===402||(e.message||'').match(/credit|invalid|key/i);
-  if(fatal||gf>=3){setGuide(false);tip(e.name==='AbortError'?'Tardó demasiado. Toca ✨ Guía otra vez.':'La guía se detuvo: '+e.message);return}
+  lastA=null;
+  if(fatal||gf>=3){gb=false;stopGuide(true);tip(e.name==='AbortError'?'Tardó demasiado. Toca ✨ Guía otra vez.':'La guía se detuvo: '+e.message);return}
  }
- if(guide)gt=setTimeout(guideStep,Math.max(300,(gf?2500:1500)-(Date.now()-t0)));
+ gb=false;if(guide)gt=setTimeout(tick,800);
 }
+/* Aprender mi estilo a partir de fotos favoritas */
+$('ls').onclick=()=>$('lf').click();
+$('lf').onchange=async e=>{const fs=[...e.target.files].slice(0,12);e.target.value='';if(!fs.length)return;
+ const k=$('ky').value.trim()||LS('k');if(!k){$('lst').textContent='Pega primero tu clave de API arriba.';return}
+ $('lst').textContent='Analizando '+fs.length+' fotos…';
+ try{const parts=[];for(const f of fs){let b;try{b=await createImageBitmap(f,{imageOrientation:'from-image'})}catch(_){b=await createImageBitmap(f)}
+   const sc=Math.min(1,512/Math.max(b.width,b.height)),c=document.createElement('canvas');c.width=Math.round(b.width*sc);c.height=Math.round(b.height*sc);c.getContext('2d').drawImage(b,0,0,c.width,c.height);
+   parts.push({type:'image',source:{type:'base64',media_type:'image/jpeg',data:c.toDataURL('image/jpeg',.7).split(',')[1]}})}
+  parts.push({type:'text',text:'Estas son fotos de referencia que le gustan al usuario. Escribe en español un perfil de estilo de máximo 140 palabras para guiar la composición de sus propias fotos: tipo de escenas, composición (capas, líneas guía, ubicación del sujeto y del horizonte), luz y hora del día, paleta de color, contraste, y cómo aparecen personas si aparecen. Solo el perfil, sin introducción.'});
+  const res=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'content-type':'application/json','x-api-key':k,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify({model:'claude-sonnet-5-5',max_tokens:900,messages:[{role:'user',content:parts}]})});
+  const d=await res.json();if(!res.ok)throw new Error(d.error&&d.error.message||'error');
+  const txt=(d.content||[]).filter(x=>x.type==='text').map(x=>x.text).join('\n').trim();if(!txt)throw new Error('Respuesta vacía');
+  LS('style',txt);$('lst').textContent='✓ Estilo guardado con '+fs.length+' fotos'}catch(x){$('lst').textContent='Error: '+x.message}};
 </script></body></html>
