@@ -5,7 +5,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Encuadre">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="theme-color" content="#0a0b0a">
+<meta name="theme-color" content="#0a0b0a"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <style>
 :root{--bg:#0a0b0a;--fg:#f4f1ea;--gold:#f2d15a;--mu:#8d908a;--glass:rgba(18,20,18,.55);--ok:#7be08f}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -58,7 +58,7 @@ small{color:var(--mu);line-height:1.4}
 <div id="app">
  <div id="stage">
   <video id="v" playsinline muted autoplay></video><canvas id="pv"></canvas><div id="grid"></div><div id="hz"></div><div id="tg"></div><div id="ar"></div>
-  <div class="pill" id="fl">Natural</div><div class="pill" id="zl">1.0x</div>
+  <div class="pill" id="fl">Natural</div><div id="ver" style="position:absolute;left:14px;top:52px;font-size:10px;color:#fff8;pointer-events:none">v3.2</div><div class="pill" id="zl">1.0x</div>
   <div id="tools"><button id="gr">▦</button><button id="acc">👤</button></div>
   <div id="count"></div><div class="pill" id="tip"></div><div id="fs"></div>
   <div class="ov" id="ob"><h1>Encuadre</h1><small>Tu guía de composición para fotos de paisaje.<br>Crea tu perfil para empezar.</small>
@@ -87,7 +87,7 @@ function mat(f){const s=f.s??1,c=f.c??1,b=f.b??1,w=f.w??0,g=f.g??1,o=.5*(1-c);
  const tn=[[b*(1+w),0,0,0,0],[0,b*g,0,0,0],[0,0,b*(1-w),0,0],[0,0,0,1,0],[0,0,0,0,1]];
  const co=[[c,0,0,0,o],[0,c,0,0,o],[0,0,c,0,o],[0,0,0,1,0],[0,0,0,0,1]];
  return mul(co,mul(tn,sa))}
-let fi=0,M=mat(F[0]),zoom=1,cx=.5,cy=.5,mode=1,timer=0,stream=null,busy=false,last=null,tt,anim=0;
+const ID=null;let fi=0,M=mat(F[0]),zoom=1,cx=.5,cy=.5,mode=1,timer=0,stream=null,busy=false,last=null,tt,anim=0;
 const v=$('v'),st=$('stage');
 /* filtros */
 F.forEach((f,i)=>{const b=document.createElement('button');b.textContent=f.n;b.onclick=()=>setFilter(i);$('fs').appendChild(b)});
@@ -124,8 +124,8 @@ function crop(){const w=v.videoWidth,h=v.videoHeight;let bw=w,bh=w*1.25;if(bh>h)
 function frame(maxW){const[sx,sy,cw,ch]=crop(),c=document.createElement('canvas');c.width=Math.min(maxW,Math.round(cw));c.height=Math.round(c.width*1.25);c.getContext('2d').drawImage(v,sx,sy,cw,ch,0,0,c.width,c.height);return c}
 function grade(c,x){x=x||c.getContext('2d');const d=x.getImageData(0,0,c.width,c.height),p=d.data,[a,b,e]=M,a4=a[4]*255,b4=b[4]*255,e4=e[4]*255;
  for(let i=0;i<p.length;i+=4){const r=p[i],g=p[i+1],l=p[i+2];p[i]=a[0]*r+a[1]*g+a[2]*l+a4;p[i+1]=b[0]*r+b[1]*g+b[2]*l+b4;p[i+2]=e[0]*r+e[1]*g+e[2]*l+e4}x.putImageData(d,0,0)}
-const pv=$('pv'),pc=pv.getContext('2d',{willReadFrequently:true});pv.width=480;pv.height=600;
-function loop(){if(v.videoWidth&&$('res').style.display!=='flex'){const[sx,sy,cw,ch]=crop();pc.drawImage(v,sx,sy,cw,ch,0,0,480,600);grade(pv,pc)}requestAnimationFrame(loop)}
+const pv=$('pv'),pc=pv.getContext('2d',{willReadFrequently:true});pv.width=864;pv.height=1080;pc.imageSmoothingQuality='high';let fr=0;
+function loop(){if(v.videoWidth&&$('res').style.display!=='flex'){const[sx,sy,cw,ch]=crop();pc.drawImage(v,sx,sy,cw,ch,0,0,864,1080);if(M!==ID&&(fr++%2===0))grade(pv,pc)}requestAnimationFrame(loop)}
 $('shut').onclick=async()=>{
  if(!stream||busy)return;busy=true;
  if(timer){const k=$('count');k.style.display='flex';for(let i=timer;i>0;i--){k.textContent=i;await new Promise(r=>setTimeout(r,1000))}k.style.display='none'}
