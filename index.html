@@ -22,12 +22,14 @@ linear-gradient(90deg,#ffffff38 1px,transparent 1px) 66.66% 0/1px 100% no-repeat
 #hz{position:absolute;left:18%;right:18%;top:50%;height:2px;border-radius:2px;background:#fff9;pointer-events:none;transition:background .2s}
 #hz.ok{background:var(--ok);box-shadow:0 0 8px var(--ok)}
 #tg{position:absolute;border:2.5px solid var(--gold);border-radius:10px;box-shadow:0 0 14px #f2d15a77;pointer-events:none;display:none;transition:border-color .2s}#tg.ok{border-color:var(--ok);box-shadow:0 0 16px #7be08f99}
+#pz{position:absolute;display:none;pointer-events:none}#pz svg{width:100%;height:100%}#pz circle,#pz path{fill:#f2d15a33;stroke:var(--gold);stroke-width:1.2;stroke-dasharray:3 2}
+#pm{position:absolute;left:12px;right:12px;bottom:56px;background:#101310ee;border-radius:18px;padding:12px;display:none;flex-direction:column;gap:8px;z-index:5;font-size:14px;text-align:center;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
 #ln{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;display:none}#ln line{stroke:var(--gold);stroke-width:2;stroke-dasharray:6 6}
 #xh{position:absolute;left:50%;top:50%;width:26px;height:26px;margin:-13px;pointer-events:none;display:none}#xh::before,#xh::after{content:"";position:absolute;background:var(--gold)}#xh::before{left:12px;top:0;width:2px;height:26px}#xh::after{top:12px;left:0;height:2px;width:26px}#xh.ok::before,#xh.ok::after{background:var(--ok)}
 #ar{position:absolute;display:none;pointer-events:none;font-size:15px;color:#16130a;background:var(--gold);padding:8px 14px;border-radius:999px;font-weight:600;animation:pl 1s ease-in-out infinite}
 @keyframes pl{50%{transform:var(--t,none) scale(1.08)}}
 .pill{position:absolute;padding:6px 12px;border-radius:999px;background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);font-size:13px}
-#fl{top:12px;left:12px}#zl{top:12px;left:50%;transform:translateX(-50%);color:var(--gold);font-weight:600}
+#fl{top:12px;left:12px}#zl{top:48px;left:12px;color:var(--gold);font-weight:600}
 #tools{position:absolute;top:10px;right:10px;display:flex;gap:6px}
 #tools button{width:34px;height:34px;padding:0;border-radius:50%;background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);font-size:15px}
 #fs{position:absolute;left:0;right:0;bottom:8px;display:flex;gap:6px;overflow-x:auto;padding:0 10px;scrollbar-width:none;touch-action:pan-x}
@@ -54,15 +56,22 @@ small{color:var(--mu);line-height:1.4}
 #shut:active{transform:scale(.92)}
 #pub{position:fixed;inset:0;background:var(--bg);display:none;flex-direction:column;align-items:center;gap:10px;padding:calc(env(safe-area-inset-top,0px) + 12px) 12px 14px;z-index:10;overflow-y:auto;touch-action:pan-y}#pub h2{margin:4px 0;font-size:22px}#pg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;width:100%;max-width:460px}#pg div{position:relative;aspect-ratio:4/5;border-radius:10px;overflow:hidden;background:#1a1d1a}#pg img{width:100%;height:100%;object-fit:cover}#pg b{position:absolute;left:6px;top:6px;background:var(--gold);color:#16130a;border-radius:999px;min-width:24px;height:24px;display:flex;align-items:center;justify-content:center;font-size:13px}#pg i{position:absolute;left:0;right:0;bottom:0;background:#000b;font-size:10px;font-style:normal;padding:3px 5px;line-height:1.25}#pcap{width:100%;max-width:460px;background:#1a1d1a;border-radius:14px;padding:12px;font-size:14px;line-height:1.45;white-space:pre-wrap;display:none;-webkit-user-select:text;user-select:text}
 #ig{position:fixed;inset:0;background:#000;z-index:11;display:none;flex-direction:column;align-items:center;padding:calc(env(safe-area-inset-top,0px) + 10px) 0 14px;overflow-y:auto;touch-action:pan-y}#igcard{width:100%;max-width:440px;background:#000}.igh{display:flex;align-items:center;gap:10px;padding:8px 12px;font-size:14px;font-weight:600}.iga{width:32px;height:32px;border-radius:50%;background:linear-gradient(45deg,#f9ce34,#ee2a7b,#6228d7);padding:2px}.iga i{display:block;width:100%;height:100%;border-radius:50%;background:#222;border:2px solid #000}#igw{position:relative}#igs{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;touch-action:pan-x;scrollbar-width:none}#igs::-webkit-scrollbar{display:none}#igs img{flex:none;width:100%;aspect-ratio:4/5;object-fit:cover;scroll-snap-align:center}#igc{position:absolute;right:10px;top:10px;background:#000a;border-radius:999px;padding:3px 10px;font-size:12px}#igd{display:flex;gap:5px;justify-content:center;padding:8px}#igd span{width:6px;height:6px;border-radius:50%;background:#555}#igd span.on{background:#3897f0}.igi{display:flex;gap:16px;padding:2px 12px;font-size:22px}#igcap{padding:8px 12px;font-size:14px;line-height:1.4;white-space:pre-wrap}
-#res{position:fixed;inset:0;background:var(--bg);display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:12px;z-index:9}
-#res img{max-width:100%;max-height:calc(100dvh - 170px);border-radius:16px;-webkit-touch-callout:default;-webkit-user-select:auto}
+#res{position:fixed;inset:0;background:var(--bg);display:none;flex-direction:column;align-items:center;gap:8px;padding:calc(env(safe-area-inset-top,0px) + 8px) 10px calc(env(safe-area-inset-bottom,0px) + 8px);z-index:9;touch-action:manipulation}
+#rtop{display:flex;width:100%;max-width:460px;align-items:center;gap:8px}#rtop small{flex:1;text-align:center;font-size:12px;line-height:1.25}#rtop button{min-height:38px}
+#rimg{flex:1;min-height:0;width:100%;display:flex;align-items:center;justify-content:center}#ec{max-width:100%;max-height:100%;border-radius:10px;box-shadow:0 8px 30px #000a}
+#rtabs{display:flex;gap:6px;width:100%;max-width:460px;overflow-x:auto;scrollbar-width:none;touch-action:pan-x}#rtabs::-webkit-scrollbar{display:none}#rtabs button{flex:none;min-height:34px;font-size:13px;padding:0 12px;background:#1a1d1a}#rtabs button.on{background:var(--gold);color:#16130a;font-weight:600}
+.rp{width:100%;max-width:460px;height:150px;overflow:auto;flex:none}
+#rlooks{display:flex;gap:8px;overflow-x:auto;overflow-y:hidden;touch-action:pan-x;scrollbar-width:none}#rlooks::-webkit-scrollbar{display:none}
+.lk{flex:none;background:none!important;padding:0;min-height:0;width:76px;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;color:var(--mu)}.lk canvas{width:76px;height:95px;border-radius:10px;border:2px solid transparent}.lk.on canvas{border-color:var(--gold)}.lk.on{color:var(--gold)}
+#radj{touch-action:pan-y}.ar{display:grid;grid-template-columns:96px 1fr 38px;align-items:center;gap:8px;font-size:13px;padding:5px 2px}.ar input{max-width:none;padding:0;background:none;border:0;touch-action:none;accent-color:var(--gold)}.ar b{font-weight:500;color:var(--gold);text-align:right;font-size:12px}
+#rmk{display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start}#rmk button.on{background:var(--gold);color:#16130a}
 .row{flex-wrap:wrap;display:flex;gap:10px;align-items:center;justify-content:center}
 .ov>:first-child{margin-top:auto}.ov>:last-child{margin-bottom:auto}</style></head><body>
 <div id="app">
  <div id="stage">
-  <video id="v" playsinline muted autoplay></video><canvas id="pv"></canvas><div id="grid"></div><div id="hz"></div><svg id="ln"><line id="l1" x1="50%" y1="50%" x2="50%" y2="50%"/></svg><div id="tg"></div><div id="xh"></div><div id="ar"></div>
-  <div class="pill" id="fl">Natural</div><div id="ver" style="position:absolute;left:14px;top:52px;font-size:10px;color:#fff8;pointer-events:none">v4.5</div><div class="pill" id="zl">1.0x</div>
-  <div id="tools"><button id="cn">📸</button><button id="im">🖼</button><button id="pb">📚</button><button id="gr">▦</button><button id="acc">👤</button></div>
+  <video id="v" playsinline muted autoplay></video><canvas id="pv"></canvas><div id="grid"></div><div id="hz"></div><svg id="ln"><line id="l1" x1="50%" y1="50%" x2="50%" y2="50%"/></svg><div id="pz"><svg viewBox="0 0 40 100" preserveAspectRatio="none"><circle cx="20" cy="11" r="9"/><path d="M7 27 Q20 21 33 27 L36 62 L28 62 L27 98 L13 98 L12 62 L4 62 Z"/></svg></div><div id="tg"></div><div id="xh"></div><div id="ar"></div>
+  <div id="pm"><b>¿Cómo quieres salir?</b><button data-k="espalda">De espaldas</button><button data-k="perfil">De perfil</button><button data-k="frente">De frente (con cara)</button><button data-k="x" style="background:none;color:var(--mu)">Cancelar</button></div><div class="pill" id="fl">Natural</div><div id="ver" style="position:absolute;left:14px;top:90px;font-size:10px;color:#fff8;pointer-events:none">v4.6</div><div class="pill" id="zl">1.0x</div>
+  <div id="tools"><button id="po">🧍</button><button id="cn">📸</button><button id="im">🖼</button><button id="pb">📚</button><button id="gr">▦</button><button id="acc">👤</button></div>
   <input type="file" id="fi" accept="image/*" hidden><input type="file" id="nc" accept="image/*" capture="environment" hidden><div id="count"></div><div class="pill" id="tip"></div><div id="fs"></div>
   <div class="ov" id="ob"><h1>Encuadre</h1><small>Tu guía de composición para fotos de paisaje.<br>Crea tu perfil para empezar.</small>
    <input id="nm" placeholder="Tu nombre" autocomplete="off"><input id="ky" placeholder="Clave de API de Anthropic (sk-ant-…)" autocomplete="off" autocapitalize="off" spellcheck="false">
@@ -80,8 +89,13 @@ small{color:var(--mu);line-height:1.4}
  <small id="pst"></small><div id="ptabs" class="row"></div><div id="pg"></div><div id="pcap"></div>
  <div class="row"><button id="pen" class="gold" style="display:none">🎨 Editar todas</button><button id="pig" style="display:none">📱 Ver en Instagram</button><button id="psv" style="display:none">Guardar en orden</button><button id="pcp" style="display:none">Copiar texto</button><button id="pcl">Cerrar</button></div></div>
 <div id="ig"><div id="igcard"><div class="igh"><div class="iga"><i></i></div><span id="igu"></span><span style="margin-left:auto" id="igx">✕</span></div><div id="igw"><div id="igs"></div><div id="igc"></div></div><div id="igd"></div><div class="igi"><span>♡</span><span>💬</span><span>➤</span><span style="margin-left:auto">🔖</span></div><div id="igcap"></div></div></div>
-<div id="res"><img id="ri" alt="Foto"><small>Toca “Guardar en Fotos” y luego “Guardar imagen”. Se guarda en calidad completa.</small>
- <small id="rn" style="max-width:420px;text-align:center"></small><div class="row"><button id="rc">✨ Mejorar con IA</button><button id="fr">▭ Marco</button><button id="ro" style="display:none">↩ Original</button><button id="sv" class="gold">Guardar en Fotos</button><button id="cl">Cerrar</button></div></div>
+<div id="res">
+ <div id="rtop"><button id="cl">✕</button><small id="rn"></small><button id="sv" class="gold">Guardar en Fotos</button></div>
+ <div id="rimg"><canvas id="ec"></canvas></div>
+ <div id="rtabs"><button data-t="rlooks" class="on">Looks</button><button data-t="radj">Ajustes</button><button data-t="rmk">Marco</button><button id="rc">✨ Mejorar con IA</button><button id="ro">↩ Original</button></div>
+ <div id="rlooks" class="rp"></div><div id="radj" class="rp" style="display:none"></div>
+ <div id="rmk" class="rp" style="display:none"><button data-f="0" class="on">Sin marco</button><button data-f="1">Blanco</button><button data-f="2">Negro</button><button data-f="3">Polaroid “Shot on iPhone 16”</button></div>
+</div>
 <script>
 ['gesturestart','gesturechange','gestureend'].forEach(t=>document.addEventListener(t,e=>e.preventDefault()));
 document.addEventListener('touchmove',e=>{if(e.touches.length>1)e.preventDefault()},{passive:false});
@@ -94,7 +108,19 @@ function pj(t){t=t.replace(/([:\[,]\s*)(-?)\.(\d)/g,(m,a,b,c)=>a+b+'0.'+c);const
   if(c==='"')ins=true;else if(c==='{'||c==='[')st.push(c);else if(c==='}'||c===']')st.pop();else if(c===','){cut=i;snap=st.slice()}}
  if(cut<0)throw new Error('JSON incompleto');const r=t.slice(0,cut)+snap.reverse().map(x=>x==='{'?'}':']').join('');return JSON.parse(r)}
 const P=()=>(LS('style')||PERFIL0);
-const F=[{n:'Natural',s:1.05,c:1.04},{n:'Cinematográfico',c:1.14,s:.88,w:.07,b:.98},{n:'Bosque',s:1.15,c:1.1,g:1.06,w:-.02},{n:'Hora dorada',w:.16,s:1.1,c:1.08,b:1.04},{n:'Lago',w:-.09,s:1.12,c:1.08},{n:'Bruma',c:.86,s:.8,b:1.08},{n:'Blanco y negro',s:0,c:1.2},{n:'Teal y naranja',w:.12,c:1.18,s:1.22,b:.96},{n:'Moody',b:.88,c:1.2,s:.9,w:.05},{n:'Otoño dorado',w:.2,s:1.3,c:1.12,b:.97}];
+const F=[{n:'Natural',s:1.05,c:1.04},
+{n:'Cine',c:1.14,s:.9,b:.98,ts:[-.012,.018,.03],th:[.04,.02,-.01],fd:.25,vg:.12},
+{n:'Teal y naranja',c:1.16,s:1.12,ts:[-.02,.02,.045],th:[.06,.025,-.03]},
+{n:'Hora dorada',w:.12,s:1.1,c:1.08,b:1.04,th:[.05,.02,-.03],fd:.1},
+{n:'Honey',w:.14,s:1.05,c:1.02,b:1.03,fd:.3,th:[.05,.03,-.02]},
+{n:'Sienna',w:.1,s:.85,c:1.06,b:.98,fd:.35,ts:[.02,.01,-.01],th:[.04,.015,-.02]},
+{n:'Bosque',s:1.12,c:1.1,g:1.04,w:-.02,ts:[-.01,.02,.01]},
+{n:'Lago',w:-.07,s:1.1,c:1.08,ts:[-.01,.015,.03]},
+{n:'Moody',b:.9,c:1.2,s:.88,w:.03,fd:.12,vg:.2},
+{n:'Bruma',c:.88,s:.82,b:1.07,fd:.22},
+{n:'Nórdico',w:-.05,s:.9,c:1.05,b:1.02,ts:[-.01,.01,.02]},
+{n:'Película',w:.07,s:.95,c:1.05,fd:.28,ts:[-.005,.01,.015],th:[.03,.02,-.01]},
+{n:'B/N',s:0,c:1.2},{n:'B/N suave',s:0,c:1.05,fd:.2}];
 const mul=(a,b)=>a.map((r,i)=>b[0].map((_,j)=>r.reduce((t,_,k)=>t+a[i][k]*b[k][j],0)));
 function mat(f){const s=f.s??1,c=f.c??1,b=f.b??1,w=f.w??0,g=f.g??1,o=.5*(1-c);
  const sa=[[.2126+.7874*s,.7152*(1-s),.0722*(1-s),0,0],[.2126*(1-s),.7152+.2848*s,.0722*(1-s),0,0],[.2126*(1-s),.7152*(1-s),.0722+.9278*s,0,0],[0,0,0,1,0],[0,0,0,0,1]];
@@ -125,7 +151,7 @@ if(LS('n')){$('ob').style.display='none';$('hi').textContent='Hola, '+LS('n');$(
 $('go').onclick=async()=>{
  try{
   stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:4032},height:{ideal:3024}},audio:false});
-  v.srcObject=stream;await v.play();track=stream.getVideoTracks()[0];$('ver').textContent='v4.5 · '+v.videoWidth+'×'+v.videoHeight;$('start').style.display='none';sizePv();pgl=mkGL(pv);if(!pgl)v.style.opacity=1;loop();tip('Para la máxima nitidez usa 📸 (cámara del iPhone) y luego ✨ Mejorar.');
+  v.srcObject=stream;await v.play();track=stream.getVideoTracks()[0];$('ver').textContent='v4.6 · '+v.videoWidth+'×'+v.videoHeight;$('start').style.display='none';sizePv();pgl=mkGL(pv);if(!pgl)v.style.opacity=1;loop();tip('Para la máxima nitidez usa 📸 (cámara del iPhone) y luego ✨ Mejorar.');
   try{if(window.DeviceOrientationEvent&&DeviceOrientationEvent.requestPermission)await DeviceOrientationEvent.requestPermission()}catch(e){}
   addEventListener('deviceorientation',e=>{if(e.gamma==null)return;const r=Math.abs(e.beta)>45?e.gamma:0;$('hz').style.transform=`rotate(${-r}deg)`;$('hz').classList.toggle('ok',Math.abs(r)<1.5)});
  }catch(e){$('err').textContent='No se pudo abrir la cámara. Revisa el permiso en Ajustes > Safari > Cámara.'}
@@ -136,8 +162,9 @@ $('tm').onclick=()=>{timer=timer===0?3:timer===3?10:0;$('tm').textContent='⏱ '
 $('gr').onclick=()=>{const g=$('grid');g.style.display=g.style.display==='none'?'block':'none'};
 function crop(){const w=v.videoWidth,h=v.videoHeight;let bw=w,bh=w*1.25;if(bh>h){bh=h;bw=h*.8}const cw=bw/zoom,ch=bh/zoom;return[clamp(cx*w-cw/2,0,w-cw),clamp(cy*h-ch/2,0,h-ch),cw,ch]}
 function frame(maxW){const[sx,sy,cw,ch]=crop(),c=document.createElement('canvas');c.width=Math.min(maxW,Math.round(cw));c.height=Math.round(c.width*1.25);c.getContext('2d').drawImage(v,sx,sy,cw,ch,0,0,c.width,c.height);return c}
+
 const VS='attribute vec2 p;varying vec2 t,q;uniform vec4 c;void main(){q=p*.5+.5;t=vec2(c.x+(p.x*.5+.5)*c.z,c.y+(.5-p.y*.5)*c.w);gl_Position=vec4(p,0.,1.);}';
-const FS='precision highp float;uniform sampler2D s;uniform vec3 a,b,e,o;uniform float gm,sk,hz,vg,sa,cl;uniform vec2 px;varying vec2 t,q;vec3 sm(vec2 d){return texture2D(s,t+d).rgb;}vec3 bl(vec2 r){return(sm(vec2(r.x,0.))+sm(vec2(-r.x,0.))+sm(vec2(0.,r.y))+sm(vec2(0.,-r.y)))*.25;}void main(){vec3 x=texture2D(s,t).rgb;if(sa>0.)x+=(x-bl(px*1.2))*sa;if(cl>0.)x+=(x-bl(px*6.))*cl;x=pow(clamp(x,0.,1.),vec3(gm));vec3 y=vec3(dot(a,x),dot(b,x),dot(e,x))+o;if(sk>0.){float m=smoothstep(hz-.08,hz+.08,q.y);y*=1.-m*sk*vec3(.38,.26,.12);}if(vg>0.)y*=1.-vg*smoothstep(.35,.9,distance(q,vec2(.5)));gl_FragColor=vec4(clamp(y,0.,1.),1.);}';
+const FS='precision highp float;uniform sampler2D s;uniform vec3 a,b,e,o,ts,th;uniform float gm,sk,hz,vg,sa,cl,hi,sh,fd,rs;uniform vec2 px;varying vec2 t,q;vec3 sm(vec2 d){return texture2D(s,t+d).rgb;}vec3 bl(vec2 r){return(sm(vec2(r.x,0.))+sm(vec2(-r.x,0.))+sm(vec2(0.,r.y))+sm(vec2(0.,-r.y)))*.25;}void main(){vec3 x=texture2D(s,t).rgb;if(sa>0.)x+=(x-bl(px*1.2*rs))*sa;if(cl>0.)x+=(x-bl(px*6.*rs))*cl;x=pow(clamp(x,0.,1.),vec3(gm));float l=dot(x,vec3(.2126,.7152,.0722));x*=1.+sh*(1.-smoothstep(0.,.55,l))*.8;x*=1.+hi*smoothstep(.45,1.,l)*.6;vec3 y=vec3(dot(a,x),dot(b,x),dot(e,x))+o;float ly=dot(y,vec3(.2126,.7152,.0722));y+=ts*(1.-ly)*(1.-ly)+th*ly*ly;y=y*(1.-fd*.08)+fd*.08;if(sk>0.){float m=smoothstep(hz-.08,hz+.08,q.y);y*=1.-m*sk*vec3(.38,.26,.12);}if(vg>0.)y*=1.-vg*smoothstep(.35,.9,distance(q,vec2(.5)));gl_FragColor=vec4(clamp(y,0.,1.),1.);}';
 function mkGL(cv){const g=cv.getContext('webgl',{preserveDrawingBuffer:true,antialias:false,alpha:false});if(!g)return null;
  const sh=(ty,src)=>{const x=g.createShader(ty);g.shaderSource(x,src);g.compileShader(x);return x},pr=g.createProgram();
  g.attachShader(pr,sh(g.VERTEX_SHADER,VS));g.attachShader(pr,sh(g.FRAGMENT_SHADER,FS));g.linkProgram(pr);g.useProgram(pr);
@@ -145,39 +172,67 @@ function mkGL(cv){const g=cv.getContext('webgl',{preserveDrawingBuffer:true,anti
  const lp=g.getAttribLocation(pr,'p');g.enableVertexAttribArray(lp);g.vertexAttribPointer(lp,2,g.FLOAT,false,0,0);
  const tx=g.createTexture();g.bindTexture(g.TEXTURE_2D,tx);
  [[g.TEXTURE_WRAP_S,g.CLAMP_TO_EDGE],[g.TEXTURE_WRAP_T,g.CLAMP_TO_EDGE],[g.TEXTURE_MIN_FILTER,g.LINEAR],[g.TEXTURE_MAG_FILTER,g.LINEAR]].forEach(([k,v])=>g.texParameteri(g.TEXTURE_2D,k,v));
- const L={};['c','a','b','e','o','gm','sk','hz','vg','sa','cl','px'].forEach(n=>L[n]=g.getUniformLocation(pr,n));
- return{draw(src,c,Mx,gm,fx){fx=fx||{};g.uniform1f(L.sk,fx.sk||0);g.uniform1f(L.hz,fx.hz==null?.5:fx.hz);g.uniform1f(L.vg,fx.vg||0);g.uniform1f(L.sa,fx.sa||0);g.uniform1f(L.cl,fx.cl||0);g.uniform2f(L.px,1/(src.videoWidth||src.width),1/(src.videoHeight||src.height));g.texImage2D(g.TEXTURE_2D,0,g.RGBA,g.RGBA,g.UNSIGNED_BYTE,src);g.viewport(0,0,g.canvas.width,g.canvas.height);
+ const L={};['c','a','b','e','o','gm','sk','hz','vg','sa','cl','px','ts','th','hi','sh','fd','rs'].forEach(n=>L[n]=g.getUniformLocation(pr,n));
+ return{draw(src,c,Mx,gm,fx){fx=fx||{};g.uniform1f(L.sk,fx.sk||0);g.uniform1f(L.hi,fx.hi||0);g.uniform1f(L.sh,fx.sh||0);g.uniform1f(L.fd,fx.fd||0);g.uniform1f(L.rs,fx.rs||1);{const a1=fx.ts||[0,0,0],a2=fx.th||[0,0,0];g.uniform3f(L.ts,a1[0],a1[1],a1[2]);g.uniform3f(L.th,a2[0],a2[1],a2[2])}g.uniform1f(L.hz,fx.hz==null?.5:fx.hz);g.uniform1f(L.vg,fx.vg||0);g.uniform1f(L.sa,fx.sa||0);g.uniform1f(L.cl,fx.cl||0);g.uniform2f(L.px,1/(src.videoWidth||src.width),1/(src.videoHeight||src.height));g.texImage2D(g.TEXTURE_2D,0,g.RGBA,g.RGBA,g.UNSIGNED_BYTE,src);g.viewport(0,0,g.canvas.width,g.canvas.height);
   g.uniform4f(L.c,c[0],c[1],c[2],c[3]);g.uniform1f(L.gm,gm||1);const[r0,r1,r2]=Mx||M;g.uniform3f(L.a,r0[0],r0[1],r0[2]);g.uniform3f(L.b,r1[0],r1[1],r1[2]);g.uniform3f(L.e,r2[0],r2[1],r2[2]);g.uniform3f(L.o,r0[4],r1[4],r2[4]);g.drawArrays(g.TRIANGLE_STRIP,0,4)}}}
 const pv=$('pv'),dpr=Math.min(window.devicePixelRatio||1,2.5);let pgl=null,capC=null,capGL=null;
 function sizePv(){pv.width=Math.min(1200,Math.round(st.clientWidth*dpr));pv.height=Math.round(pv.width*1.25)}
 function crop01(){const w=v.videoWidth,h=v.videoHeight,[sx,sy,cw,ch]=crop();return[sx/w,sy/h,cw/w,ch/h]}
-function loop(){if(pgl&&v.videoWidth&&$('res').style.display!=='flex')pgl.draw(v,crop01());requestAnimationFrame(loop)}
+function loop(){if(pgl&&v.videoWidth&&$('res').style.display!=='flex')pgl.draw(v,crop01(),null,1,F[fi]);requestAnimationFrame(loop)}
 function ensureCap(W,H){if(!capC){capC=document.createElement('canvas');capGL=mkGL(capC)}capC.width=W;capC.height=H;return capGL}
-async function capture(){
+function fitSrc(b){const m=Math.max(b.width,b.height),k=Math.min(1,4096/m,Math.sqrt(16e6/(b.width*b.height)));if(k>=1)return b;const c=document.createElement('canvas');c.width=Math.round(b.width*k);c.height=Math.round(b.height*k);const x=c.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(b,0,0,c.width,c.height);return c}
+async function captureRaw(){
  if(window.ImageCapture&&track){try{const bl=await new ImageCapture(track).takePhoto(),bm=await createImageBitmap(bl,{imageOrientation:'from-image'});
-  if(Math.abs(bm.width/bm.height-v.videoWidth/v.videoHeight)<.02){const c=crop01(),W=Math.min(3500,Math.round(c[2]*bm.width));ensureCap(W,Math.round(W*1.25)).draw(bm,c);raw={src:bm,c};return capC}}catch(e){}}
- const[,,cw]=crop(),W=Math.min(3500,Math.round(cw));const H=Math.round(W*1.25),sn=document.createElement('canvas');sn.width=W;sn.height=H;const[sx,sy,cw2,ch2]=crop();sn.getContext('2d').drawImage(v,sx,sy,cw2,ch2,0,0,W,H);raw={src:sn,c:[0,0,1,1]};ensureCap(W,H).draw(v,crop01());return capC}
+  if(Math.abs(bm.width/bm.height-v.videoWidth/v.videoHeight)<.02)return{src:fitSrc(bm),c:crop01()}}catch(e){}}
+ const[sx,sy,cw,ch]=crop(),W=Math.min(3500,Math.round(cw)),H=Math.round(W*1.25),sn=document.createElement('canvas');sn.width=W;sn.height=H;sn.getContext('2d').drawImage(v,sx,sy,cw,ch,0,0,W,H);return{src:sn,c:[0,0,1,1]}}
 let track=null,lastBlob=null,raw=null,enC=null,enGL=null;const blobOf=c=>new Promise(r=>c.toBlob(r,'image/jpeg',.97));
-let orig=null;function showRes(c,keep){if(!keep){orig=c;$('ro').style.display='none'}last=c;lastBlob=null;blobOf(c).then(b=>{if(last===c)lastBlob=b});$('ri').src=c.toDataURL('image/jpeg',.97);$('res').style.display='flex'}
+
 $('cn').onclick=()=>$('nc').click();
 $('im').onclick=()=>$('fi').click();
 async function importFile(f){
  try{let b;try{b=await createImageBitmap(f,{imageOrientation:'from-image'})}catch(_){b=await createImageBitmap(f)}
-  const k=Math.min(1,4096/Math.max(b.width,b.height),Math.sqrt(16e6/(b.width*b.height)));ensureCap(Math.round(b.width*k),Math.round(b.height*k)).draw(b,[0,0,1,1]);raw={src:b,c:[0,0,1,1]};showRes(capC)}catch(x){tip('No pude abrir esa foto.')}}
+  openEd({src:fitSrc(b),c:[0,0,1,1]},-1)}catch(x){tip('No pude abrir esa foto.')}}
 $('fi').onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)importFile(f)};
 $('nc').onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)importFile(f)};
 $('shut').onclick=async()=>{
- if(!stream||busy)return;busy=true;hideGuide();$('tip').style.display='none';
+ if(!stream||busy)return;busy=true;stopGuide();
  if(timer){const k=$('count');k.style.display='flex';for(let i=timer;i>0;i--){k.textContent=i;await new Promise(r=>setTimeout(r,1000))}k.style.display='none'}
- showRes(await capture());busy=false};
-$('cl').onclick=()=>$('res').style.display='none';
-$('sv').onclick=async()=>{const b=lastBlob||await blobOf(last),f=new File([b],'encuadre-'+Date.now()+'.jpg',{type:'image/jpeg'});
- if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]});return}catch(e){if(e.name==='AbortError')return}}
- const l=document.createElement('a');l.href=URL.createObjectURL(b);l.download=f.name;l.click()};
-$('fr').onclick=()=>{const c=last,p=Math.round(c.width*.045),o=document.createElement('canvas');o.width=c.width+2*p;o.height=c.height+p+Math.round(c.width*.14);const x=o.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,o.width,o.height);x.drawImage(c,p,p);
- x.fillStyle='#555';x.textAlign='center';x.font='600 '+Math.round(c.width*.028)+'px -apple-system,Helvetica,Arial';x.fillText('Shot on iPhone 16',o.width/2,c.height+p+Math.round(c.width*.07));showRes(o,true);$('ro').style.display='inline-block'};
-$('ro').onclick=()=>{showRes(orig,true);$('ro').style.display='none'};
-async function aiEnhance(src,rc,W,H,extra){
+ const rr=await captureRaw();busy=false;openEd(rr,fi)};
+/* ===== Editor de foto ===== */
+let E=null,prevSrc=null,thumbSrc=null,edC=null,edGL=null,lkC=null,lkGL=null,rafE=0,expT=0,expBlob=null;
+const ADJ=[['exp','Exposición',-100],['con','Contraste',-100],['hi','Luces',-100],['sh','Sombras',-100],['sat','Saturación',-100],['warm','Calidez',-100],['tint','Tinte',-100],['sky','Cielo',0],['sharp','Nitidez',0],['clar','Claridad',0],['vig','Viñeta',0],['fade','Desvanecer',0]];
+function eparams(look,adj,hz){const a=adj||{},lk=look>=0?F[look]:{};
+ const af={b:1+(a.exp||0)*.0025,c:1+(a.con||0)*.003,s:1+(a.sat||0)*.005,w:(a.warm||0)*.0012,g:1-(a.tint||0)*.0008};
+ return{Mx:mul(mat(af),mat(lk)),gm:lk.gm||1,fx:{sa:(lk.sa||0)+(a.sharp||0)*.006,cl:(lk.cl||0)+(a.clar||0)*.004,vg:(lk.vg||0)+(a.vig||0)*.004,fd:(lk.fd||0)+(a.fade||0)*.01,hi:(a.hi||0)*.006,sh:(a.sh||0)*.008,ts:lk.ts,th:lk.th,sk:(a.sky||0)*.006,hz:hz==null?.5:hz}}}
+function frameInto(dst,src,t){const w=src.width,h=src.height,p=t?Math.round(w*(t===3?.045:.035)):0,bt=t===3?Math.round(w*.14):p;dst.width=w+2*p;dst.height=h+p+bt;const x=dst.getContext('2d');
+ if(!t){x.drawImage(src,0,0);return}x.fillStyle=t===2?'#0a0a0a':'#fff';x.fillRect(0,0,dst.width,dst.height);x.drawImage(src,p,p);
+ if(t===3){x.fillStyle='#555';x.textAlign='center';x.font='600 '+Math.round(w*.028)+'px -apple-system,Helvetica,Arial';x.fillText('Shot on iPhone 16',dst.width/2,h+p+Math.round(w*.07))}}
+function srcCrop(maxW){const sw=raw.src.width,sh=raw.src.height,[x,y,w,h]=E.crop,pw=Math.min(maxW,Math.round(w*sw)),ph=Math.round(pw*(h*sh)/(w*sw)),c=document.createElement('canvas');c.width=pw;c.height=ph;const g=c.getContext('2d');g.imageSmoothingQuality='high';g.drawImage(raw.src,x*sw,y*sh,w*sw,h*sh,0,0,pw,ph);return c}
+function buildSrcs(){prevSrc=srcCrop(1400);thumbSrc=srcCrop(200)}
+function drawEd(){if(!E)return;const p=eparams(E.look,E.adj,E.hz);if(!edC){edC=document.createElement('canvas');edGL=mkGL(edC)}
+ edC.width=prevSrc.width;edC.height=prevSrc.height;edGL.draw(prevSrc,[0,0,1,1],p.Mx,p.gm,p.fx);frameInto($('ec'),edC,E.frame);
+ const sc=$('ec');sc.style.aspectRatio=sc.width+'/'+sc.height}
+function schedDraw(){cancelAnimationFrame(rafE);rafE=requestAnimationFrame(drawEd);clearTimeout(expT);expBlob=null;expT=setTimeout(async()=>{try{expBlob=await exportBlob()}catch(e){}},900)}
+async function exportBlob(){const sw=raw.src.width,sh=raw.src.height,[x,y,w,h]=E.crop;let ow=Math.round(w*sw),oh=Math.round(h*sh);const k=Math.min(1,4096/Math.max(ow,oh),Math.sqrt(16e6/(ow*oh)));ow=Math.round(ow*k);oh=Math.round(oh*k);
+ const p=eparams(E.look,E.adj,E.hz);p.fx.rs=Math.min(2.5,Math.max(1,ow/1400));ensureCap(ow,oh).draw(raw.src,[x,y,w,h],p.Mx,p.gm,p.fx);const o=document.createElement('canvas');frameInto(o,capC,E.frame);return await blobOf(o)}
+function drawThumbs(){if(!lkC){lkC=document.createElement('canvas');lkC.width=152;lkC.height=190;lkGL=mkGL(lkC)}
+ [...$('rlooks').children].forEach((b,j)=>{const cv=b.firstChild,p=eparams(j-1,{},E.hz);lkGL.draw(thumbSrc,[0,0,1,1],p.Mx,p.gm,p.fx);const g=cv.getContext('2d');g.drawImage(lkC,0,0,cv.width,cv.height)})}
+function buildUI(){const L=$('rlooks');L.innerHTML='';['Original',...F.map(f=>f.n)].forEach((n,j)=>{const b=document.createElement('button');b.className='lk';const c=document.createElement('canvas');c.width=152;c.height=190;const t=document.createElement('span');t.textContent=n;b.append(c,t);b.onclick=()=>{E.look=j-1;markLook();schedDraw()};L.appendChild(b)});
+ const A=$('radj');A.innerHTML='';ADJ.forEach(([k,n,lo])=>{const r=document.createElement('div');r.className='ar';const l=document.createElement('span');l.textContent=n;const i=document.createElement('input');i.type='range';i.min=lo;i.max=100;i.step=1;i.value=E.adj[k]||0;const o=document.createElement('b');o.textContent=i.value;i.oninput=()=>{E.adj[k]=+i.value;o.textContent=i.value;schedDraw()};i.ondblclick=()=>{i.value=0;i.oninput()};r.append(l,i,o);A.appendChild(r)});
+ const rs=document.createElement('button');rs.textContent='Restablecer ajustes';rs.style.cssText='margin:6px 0;background:#1a1d1a;font-size:13px;min-height:34px';rs.onclick=()=>{E.adj={};syncAdj();schedDraw()};A.appendChild(rs);markLook();markFrame()}
+function syncAdj(){[...$('radj').querySelectorAll('.ar')].forEach((r,j)=>{const v=E.adj[ADJ[j][0]]||0;r.children[1].value=v;r.children[2].textContent=Math.round(v)})}
+function markLook(){[...$('rlooks').children].forEach((b,j)=>b.classList.toggle('on',j-1===E.look))}
+function markFrame(){[...$('rmk').children].forEach(b=>b.classList.toggle('on',+b.dataset.f===E.frame))}
+function openEd(r,look){raw=r;E={crop:r.c.slice(),look,adj:{},frame:0,hz:.5};$('rn').textContent='';buildSrcs();buildUI();$('res').style.display='flex';showTab('rlooks');drawThumbs();drawEd();schedDraw()}
+function showTab(id){['rlooks','radj','rmk'].forEach(t=>$(t).style.display=t===id?(t==='rlooks'||t==='rmk'?'flex':'block'):'none');[...$('rtabs').querySelectorAll('[data-t]')].forEach(b=>b.classList.toggle('on',b.dataset.t===id))}
+[...$('rtabs').querySelectorAll('[data-t]')].forEach(b=>b.onclick=()=>showTab(b.dataset.t));
+[...$('rmk').children].forEach(b=>b.onclick=()=>{E.frame=+b.dataset.f;markFrame();schedDraw()});
+$('cl').onclick=()=>{$('res').style.display='none';E=null;prevSrc=thumbSrc=null};
+$('ro').onclick=()=>{if(!E)return;E.look=-1;E.adj={};E.frame=0;E.crop=raw.c.slice();buildSrcs();syncAdj();markLook();markFrame();drawThumbs();drawEd();schedDraw();$('rn').textContent='Foto original'};
+$('sv').onclick=async()=>{if(!E)return;const b=$('sv');b.disabled=true;try{const bl=expBlob||await exportBlob(),f=new File([bl],'encuadre-'+Date.now()+'.jpg',{type:'image/jpeg'});
+ if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]});b.disabled=false;return}catch(e){if(e.name==='AbortError'){b.disabled=false;return}}}
+ const l=document.createElement('a');l.href=URL.createObjectURL(bl);l.download=f.name;l.click()}catch(e){alert('No pude guardar: '+e.message)}b.disabled=false};
+async function aiEnhance(src,rc,W,H,extra,norender){
  const k=LS('k'),sc=Math.min(1,1024/Math.max(W,H)),t=document.createElement('canvas');t.width=Math.round(W*sc);t.height=Math.round(H*sc);
  const sw=src.width,sh=src.height;t.getContext('2d').drawImage(src,rc[0]*sw,rc[1]*sh,rc[2]*sw,rc[3]*sh,0,0,t.width,t.height);
  const img=t.toDataURL('image/jpeg',.82).split(',')[1];
@@ -191,15 +246,20 @@ async function aiEnhance(src,rc,W,H,extra){
  const f={b:n(r.brillo,.92,1.12,1),c:n(r.contraste,.96,1.22,1.04),s:n(r.saturacion,.92,1.18,1.03),w:n(r.calidez,-.08,.12,0),g:n(r.verdes,.97,1.04,1)},gm=n(r.sombras,.85,1,.95);
  const hf=n(r.horizonte,0,1,0)>0?(n(r.horizonte,0,1,0)*H-sy)/ch:0,sky=hf>.06?n(r.cielo,0,.55,0):0;
  const fx={sk:sky,hz:1-clamp(hf,0,1),vg:n(r.vineta,0,.25,.06),sa:n(r.nitidez,0,.35,.22),cl:n(r.claridad,0,.25,.08)};
+ const sub=[rc[0]+sx/W*rc[2],rc[1]+sy/H*rc[3],cw/W*rc[2],ch/H*rc[3]],p={sub,f,gm,fx};
+ if(norender)return{cv:null,nota:r.nota||'',p};
  const ratio=rc[2]*sw/W;let OW=Math.round(cw*ratio),OH=Math.round(ch*ratio);const kk=Math.min(1,Math.sqrt(16e6/(OW*OH)));OW=Math.round(OW*kk);OH=Math.round(OH*kk);
  if(!enC){enC=document.createElement('canvas');enGL=mkGL(enC)}enC.width=OW;enC.height=OH;
- enGL.draw(src,[rc[0]+sx/W*rc[2],rc[1]+sy/H*rc[3],cw/W*rc[2],ch/H*rc[3]],mat(f),gm,fx);
- return{cv:enC,nota:r.nota||''}}
+ enGL.draw(src,sub,mat(f),gm,fx);
+ return{cv:enC,nota:r.nota||'',p}}
 $('rc').onclick=async()=>{
  if(!LS('k')){alert('Agrega tu clave de API en 👤 para usar la mejora con IA.');return}
- if(!raw){alert('No tengo la foto original para mejorarla.');return}
+ if(!E)return;
  const b=$('rc');b.textContent='Mejorando…';b.disabled=true;$('rn').textContent='';
- try{const o=await aiEnhance(raw.src,raw.c,last.width,last.height,'');showRes(o.cv,true);$('ro').style.display='inline-block';$('rn').textContent='✨ '+o.nota}
+ try{const sw=raw.src.width,sh=raw.src.height,o=await aiEnhance(raw.src,raw.c,raw.c[2]*sw,raw.c[3]*sh,'',true),p=o.p,cl=(v,a,b)=>Math.max(a,Math.min(b,Math.round(v)));
+  E.crop=p.sub;E.look=-1;E.hz=p.fx.hz;
+  E.adj={exp:cl((p.f.b-1)/.0025,-100,100),con:cl((p.f.c-1)/.003,-100,100),sat:cl((p.f.s-1)/.005,-100,100),warm:cl(p.f.w/.0012,-100,100),tint:cl((1-p.f.g)/.0008,-100,100),sh:cl((1-p.gm)*450,0,100),sharp:cl(p.fx.sa/.006,0,100),clar:cl(p.fx.cl/.004,0,100),vig:cl(p.fx.vg/.004,0,100),sky:cl(p.fx.sk/.006,0,100)};
+  buildSrcs();syncAdj();markLook();drawThumbs();drawEd();schedDraw();$('rn').textContent='✨ '+o.nota+' (ajústalo en Ajustes)';showTab('radj')}
  catch(e){alert('No pude mejorar: '+e.message)}
  b.textContent='✨ Mejorar con IA';b.disabled=false};
 /* Armar publicación */
@@ -248,9 +308,9 @@ $('pcp').onclick=async()=>{try{await navigator.clipboard.writeText(window.PCAP||
 $('psv').onclick=async()=>{const fl=POrd.map(i=>PF[i].ed?new File([PF[i].ed],'encuadre-'+(i+1)+'.jpg',{type:'image/jpeg'}):PF[i].f);if(navigator.canShare&&navigator.canShare({files:fl})){try{await navigator.share({files:fl});return}catch(e){if(e.name==='AbortError')return}}$('pst').textContent='Tu navegador no deja compartir varias fotos; guárdalas una a una.'};
 let gO=0;
 function tip(t,sticky){const e=$('tip');e.textContent=t;e.style.display='block';clearTimeout(tt);if(!sticky)tt=setTimeout(()=>e.style.display='none',9000)}
-function hideGuide(){$('tg').style.display='none';$('ar').style.display='none';$('ln').style.display='none';$('xh').style.display='none'}
+function hideGuide(){$('pz').style.display='none';$('pm').style.display='none';$('tg').style.display='none';$('ar').style.display='none';$('ln').style.display='none';$('xh').style.display='none'}
 /* Guía estilo Framed: la IA elige UNA meta, el recuadro queda anclado a la escena, tú giras hasta la cruz, y al alinear hace el zoom. */
-let gs='off',T=null,acc=[0,0],ref=null,okN=0,gt=0,lastTxt='';
+let PZ=null,gs='off',T=null,acc=[0,0],ref=null,okN=0,gt=0,lastTxt='';
 const rc2=document.createElement('canvas'),rx=rc2.getContext('2d',{willReadFrequently:true});
 function gray(){const vw=v.videoWidth,vh=v.videoHeight,W=96,H=Math.max(24,Math.round(W*vh/vw));rc2.width=W;rc2.height=H;rx.drawImage(v,0,0,W,H);const d=rx.getImageData(0,0,W,H).data,g=new Uint8Array(W*H);for(let i=0,j=0;i<d.length;i+=4,j++)g[j]=(d[i]*77+d[i+1]*150+d[i+2]*29)>>8;return{g,W,H}}
 function est(a,b){const W=a.W,H=a.H,R=10,m=R+1;let best=1e9,bx=0,by=0,bs=0;
@@ -258,13 +318,13 @@ function est(a,b){const W=a.W,H=a.H,R=10,m=R+1;let best=1e9,bx=0,by=0,bs=0;
   const q=s/n,sc=q+.08*(Math.abs(sx)+Math.abs(sy));if(sc<best){best=sc;bx=sx;by=sy;bs=q}}
  return{sx:bx,sy:by,sad:bs}}
 function say(t){if(t!==lastTxt){lastTxt=t;tip(t,true)}}
-function stopGuide(){gs='off';T=null;clearTimeout(gt);$('ai').textContent='✨ Guía';hideGuide();$('tip').style.display='none';lastTxt=''}
+function stopGuide(){gs='off';T=null;PZ=null;clearTimeout(gt);$('ai').textContent='✨ Guía';hideGuide();$('tip').style.display='none';lastTxt=''}
 function aimTick(){
  if(gs==='off'||gs==='locked')return;gt=setTimeout(aimTick,90);
  if(!v.videoWidth||$('res').style.display==='flex')return;
  const c=gray();
- if(ref){const e=est(ref,c);if(e.sad>=30)ref=c;else if(e.sx||e.sy){const dx=e.sx/c.W,dy=e.sy/c.H;acc[0]+=dx;acc[1]+=dy;if(T){T.x+=dx;T.y+=dy}ref=c}}else ref=c;
- if(gs==='aim'&&T)render()}
+ if(ref){const e=est(ref,c);if(e.sad>=30)ref=c;else if(e.sx||e.sy){const dx=e.sx/c.W,dy=e.sy/c.H;acc[0]+=dx;acc[1]+=dy;if(T){T.x+=dx;T.y+=dy}if(PZ){PZ.x+=dx;PZ.y+=dy}ref=c}}else ref=c;
+ if(gs==='aim'&&T)render();else if(gs==='pose'&&PZ)renderPose()}
 function render(){
  const vw=v.videoWidth,vh=v.videoHeight,[sx,sy,cw,ch]=crop(),fx=(T.x*vw-sx)/cw,fy=(T.y*vh-sy)/ch,fw=T.w*vw/cw,fh=T.h*vh/ch;
  const g=$('tg'),inside=fx>-.02&&fx<1.02&&fy>-.02&&fy<1.02;
@@ -285,7 +345,7 @@ async function scan(){
  const k=LS('k'),ac=new AbortController(),to=setTimeout(()=>ac.abort(),25000);
  try{
   const cr=crop(),img=frame(640).toDataURL('image/jpeg',.7).split(',')[1],nombres=F.map(f=>f.n).join(', ');
-  const q=`Eres un guía de composición fotográfica para una cámara de celular. ${P()}\nModo: ${['','paisaje a mano','autofoto con temporizador (el usuario aparecerá de espaldas y pequeño)','fotografía de un animal o sujeto principal: nítido, grande, con aire hacia donde mira'][mode]}.\nLa imagen es lo que ve la cámara (vertical 4:5). Primero identifica qué hay en la imagen. REGLA: si hay un animal visible (perro, gato, ave, etc.) el sujeto es el animal: el objetivo debe contener su cara y ojos (o el animal completo si está lejos), centrado en la cabeza; nunca apuntes a otra parte de la escena. Si hay una persona, ella es el sujeto. Luego decide qué hace falta para la mejor foto, sin hacer cambios innecesarios:\n- \"ninguno\": el encuadre ya es bueno tal como está.\n- \"zoom\": basta con acercarse al sujeto sin mover el celular.\n- \"apuntar\": hay que mover el celular hacia otro lugar o ángulo (el recuadro marca dónde apuntar).\n- \"persona\": hay una persona o sujeto que debe moverse o posarse distinto (por ejemplo más cerca de la orilla, más a un lado o de espaldas) y el celular puede quedar como está.\nSi es zoom o apuntar, devuelve el recuadro 4:5 final: w y h son la misma fracción de la imagen (0.2 a 1).\nResponde SOLO JSON: {\"sujeto\":\"qué es el sujeto principal, 3 palabras\",\"accion\":\"ninguno|zoom|apuntar|persona\",\"mensaje\":\"instrucción concreta y corta en español, máximo 14 palabras\",\"objetivo\":{\"x\":0-1,\"y\":0-1,\"w\":0.2-1,\"h\":igual que w},\"filtro\":\"uno de: ${nombres}\"}`;
+  const q=`Eres un guía de composición fotográfica para una cámara de celular. ${P()}\nModo: ${['','paisaje a mano (si aparecen personas en la imagen, ignóralas: compón solo el paisaje)','autofoto con temporizador (el usuario aparecerá de espaldas y pequeño)','fotografía de un animal o sujeto principal: nítido, grande, con aire hacia donde mira'][mode]}.\nLa imagen es lo que ve la cámara (vertical 4:5). Primero identifica qué hay en la imagen. REGLA: si hay un animal visible (perro, gato, ave, etc.) el sujeto es el animal: el objetivo debe contener su cara y ojos (o el animal completo si está lejos), centrado en la cabeza; nunca apuntes a otra parte de la escena. Si hay una persona, ella es el sujeto. Luego decide qué hace falta para la mejor foto, sin hacer cambios innecesarios:\n- \"ninguno\": el encuadre ya es bueno tal como está.\n- \"zoom\": basta con acercarse al sujeto sin mover el celular.\n- \"apuntar\": hay que mover el celular hacia otro lugar o ángulo (el recuadro marca dónde apuntar).\n- \"persona\": hay una persona o sujeto que debe moverse o posarse distinto (por ejemplo más cerca de la orilla, más a un lado o de espaldas) y el celular puede quedar como está.\nSi es zoom o apuntar, devuelve el recuadro 4:5 final: w y h son la misma fracción de la imagen (0.2 a 1).\nResponde SOLO JSON: {\"sujeto\":\"qué es el sujeto principal, 3 palabras\",\"accion\":\"ninguno|zoom|apuntar|persona\",\"mensaje\":\"instrucción concreta y corta en español, máximo 14 palabras\",\"objetivo\":{\"x\":0-1,\"y\":0-1,\"w\":0.2-1,\"h\":igual que w},\"filtro\":\"uno de: ${nombres}\"}`;
   const res=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',signal:ac.signal,headers:{'content-type':'application/json','x-api-key':k,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify({model:'claude-sonnet-5-5',max_tokens:600,messages:[{role:'user',content:[{type:'image',source:{type:'base64',media_type:'image/jpeg',data:img}},{type:'text',text:q}]}]})});
   const d=await res.json();if(!res.ok){const er=new Error(d.error&&d.error.message||'error');er.status=res.status;throw er}
   const txt=(d.content||[]).filter(x=>x.type==='text').map(x=>x.text).join('\n'),mt=txt.indexOf('{')>=0?[txt.slice(txt.indexOf('{'))]:null;
@@ -308,7 +368,26 @@ async function startScan(){
  const dc=Math.hypot((T.x*vw-(cr[0]+cr[2]/2))/cr[2],(T.y*vh-(cr[1]+cr[3]/2))/cr[3]);
  if(ac==='zoom'&&dc<.14){lock();if(msg)tip(msg+' · ¡dispara!',true);return}
  gs='aim';lastTxt='';window.gHold=Date.now()+3500;if(msg)tip(msg,true);lastTxt=msg;render()}
-$('ai').onclick=()=>{if(!stream)return;if(gs==='scan'||gs==='aim'){stopGuide();return}
+function renderPose(){const vw=v.videoWidth,vh=v.videoHeight,[sx,sy,cw,ch]=crop(),fx=(PZ.x*vw-sx)/cw,fy=(PZ.y*vh-sy)/ch,ph=PZ.h*vh/ch,pw=ph*1.25*.4,z=$('pz');
+ z.style.display=(fx>-.2&&fx<1.2&&fy>-.2&&fy<1.2)?'block':'none';z.style.left=(fx-pw/2)*100+'%';z.style.top=(fy-ph/2)*100+'%';z.style.width=pw*100+'%';z.style.height=ph*100+'%'}
+$('po').onclick=()=>{if(!stream)return;if(!LS('k')){tip('Agrega tu clave de API en 👤.');return}$('pm').style.display=$('pm').style.display==='flex'?'none':'flex'};
+[...$('pm').querySelectorAll('button')].forEach(b=>b.onclick=()=>{$('pm').style.display='none';if(b.dataset.k!=='x')poseStart(b.dataset.k)});
+async function poseStart(kind){
+ stopGuide();gs='pose';acc=[0,0];ref=null;PZ=null;$('ai').textContent='■ Detener';say('Buscando dónde posar…');aimTick();
+ const snap=[acc[0],acc[1]],cr=crop(),vw=v.videoWidth,vh=v.videoHeight;let r=null,err=null;
+ for(let i=0;i<2&&!r&&gs==='pose';i++){try{
+  const img=frame(640).toDataURL('image/jpeg',.7).split(',')[1],ac=new AbortController(),to=setTimeout(()=>ac.abort(),25000);
+  const como=kind==='espalda'?'de espaldas, mirando hacia el paisaje':kind==='perfil'?'de perfil, mirando hacia un lado del paisaje':'de frente, mostrando la cara';
+  const q=`Eres fotógrafo y director de poses. ${P()}\nUna persona saldrá en la foto ${como}. En la imagen (vertical 4:5) elige dónde debe pararse o sentarse para la mejor foto: tercios, líneas guía, relación con el paisaje, escala pequeña para que el paisaje sea protagonista, sin tapar el punto de interés.\nResponde SOLO JSON: {"x":centro horizontal de la persona 0-1,"y":centro vertical de la persona 0-1,"h":altura de la persona como fracción de la altura de la imagen 0.12-0.6,"pose":"postura y hacia dónde mirar, máximo 18 palabras","camara":"ajuste para quien sostiene el celular (subir, bajar, acercarse, girar) o vacío","mensaje":"frase corta"}`;
+  try{const res=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',signal:ac.signal,headers:{'content-type':'application/json','x-api-key':LS('k'),'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify({model:'claude-sonnet-5-5',max_tokens:700,messages:[{role:'user',content:[{type:'image',source:{type:'base64',media_type:'image/jpeg',data:img}},{type:'text',text:q}]}]})});
+   const d=await res.json();if(!res.ok){const er=new Error(d.error&&d.error.message||'error');er.status=res.status;throw er}
+   const txt=(d.content||[]).filter(x=>x.type==='text').map(x=>x.text).join('\n'),mt=txt.indexOf('{')>=0?[txt.slice(txt.indexOf('{'))]:null;if(!mt)throw new Error('La IA respondió sin formato');
+   r=pj(mt[0]);if(!isFinite(+r.x)||!isFinite(+r.y))throw new Error('Respuesta incompleta')}finally{clearTimeout(to)}}catch(e){err=e;if(e.status===401||e.status===403||e.status===402)break}}
+ if(gs!=='pose')return;
+ if(!r){stopGuide();tip('Pose: '+(err&&err.message||'error'));return}
+ PZ={x:(cr[0]+clamp(+r.x)*cr[2])/vw+acc[0]-snap[0],y:(cr[1]+clamp(+r.y)*cr[3])/vh+acc[1]-snap[1],h:clamp(+r.h||.3,.12,.6)*cr[3]/vh};
+ tip('🧍 '+(r.pose||r.mensaje||'')+(r.camara?'\n📱 '+r.camara:''),true);renderPose()}
+$('ai').onclick=()=>{if(!stream)return;if(gs==='scan'||gs==='aim'||gs==='pose'){stopGuide();return}
  if(!LS('k')){tip('Agrega tu clave de API en 👤 para usar la guía.');return}startScan()};
 /* Aprender estilo: fotos (guía y edición) y posts (Instagram). Cada vez se suma a lo aprendido. */
 async function learn(fs,key,instr,st){fs=[...fs].slice(0,12);if(!fs.length)return;
