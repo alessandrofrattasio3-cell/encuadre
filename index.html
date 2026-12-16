@@ -147,9 +147,9 @@ $('ai').onclick=async()=>{
  try{
   const[sx,sy,cw,ch]=crop(),img=frame(768).toDataURL('image/jpeg',.8).split(',')[1],nombres=F.map(f=>f.n).join(', ');
   const q=`Eres un guía de composición fotográfica en vivo para una cámara de celular. ${PERFIL}\nModo: ${mode===1?'paisaje a mano':'autofoto con temporizador (el usuario aparecerá de espaldas y pequeño)'}.\nLa imagen adjunta es lo que ve la cámara ahora (formato 4:5, zoom ${zoom.toFixed(1)}x). Encuentra el mejor encuadre dentro de ella según el estilo. Responde SOLO JSON: {"objetivo":{"x":centro horizontal 0-1,"y":centro vertical 0-1,"w":ancho 0.2-1,"h":alto 0.2-1 (todo relativo a la imagen, mantén la proporción 4:5)},"mover":"arriba|abajo|izquierda|derecha|ninguno" (hacia dónde conviene mover físicamente el celular para centrar mejor),"filtro":"uno de: ${nombres}","sugerencia":"máximo 25 palabras en español, tono directo"}`;
-  const res=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',signal:ac.signal,headers:{'content-type':'application/json','x-api-key':k,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify({model:'claude-sonnet-5-5',max_tokens:400,messages:[{role:'user',content:[{type:'image',source:{type:'base64',media_type:'image/jpeg',data:img}},{type:'text',text:q}]}]})});
+  const res=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',signal:ac.signal,headers:{'content-type':'application/json','x-api-key':k,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify({model:'claude-sonnet-5-5',max_tokens:1000,messages:[{role:'user',content:[{type:'image',source:{type:'base64',media_type:'image/jpeg',data:img}},{type:'text',text:q}]}]})});
   const d=await res.json();if(!res.ok)throw new Error(d.error&&d.error.message||'error');
-  const txt=d.content[0].text,mt=txt.match(/\{[\s\S]*\}/);let r;
+  const txt=(d.content||[]).filter(x=>x.type==='text').map(x=>x.text).join('\n'),mt=txt.match(/\{[\s\S]*\}/);let r;if(!mt){tip(txt?txt.slice(0,220):'La IA no devolvió texto ('+(d.stop_reason||'?')+'). Intenta de nuevo.');return}
   try{r=JSON.parse(mt[0])}catch(e){tip(txt.slice(0,220));return}
   const j=F.findIndex(f=>f.n===r.filtro);if(j>=0)setFilter(j);
   tip(r.sugerencia||'');
