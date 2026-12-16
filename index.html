@@ -61,7 +61,7 @@ small{color:var(--mu);line-height:1.4}
 <div id="app">
  <div id="stage">
   <video id="v" playsinline muted autoplay></video><canvas id="pv"></canvas><div id="grid"></div><div id="hz"></div><svg id="ln"><line id="l1" x1="50%" y1="50%" x2="50%" y2="50%"/></svg><div id="tg"></div><div id="xh"></div><div id="ar"></div>
-  <div class="pill" id="fl">Natural</div><div id="ver" style="position:absolute;left:14px;top:52px;font-size:10px;color:#fff8;pointer-events:none">v4.2</div><div class="pill" id="zl">1.0x</div>
+  <div class="pill" id="fl">Natural</div><div id="ver" style="position:absolute;left:14px;top:52px;font-size:10px;color:#fff8;pointer-events:none">v4.3</div><div class="pill" id="zl">1.0x</div>
   <div id="tools"><button id="cn">📸</button><button id="im">🖼</button><button id="pb">📚</button><button id="gr">▦</button><button id="acc">👤</button></div>
   <input type="file" id="fi" accept="image/*" hidden><input type="file" id="nc" accept="image/*" capture="environment" hidden><div id="count"></div><div class="pill" id="tip"></div><div id="fs"></div>
   <div class="ov" id="ob"><h1>Encuadre</h1><small>Tu guía de composición para fotos de paisaje.<br>Crea tu perfil para empezar.</small>
@@ -120,7 +120,7 @@ if(LS('n')){$('ob').style.display='none';$('hi').textContent='Hola, '+LS('n');$(
 $('go').onclick=async()=>{
  try{
   stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:4032},height:{ideal:3024}},audio:false});
-  v.srcObject=stream;await v.play();track=stream.getVideoTracks()[0];$('ver').textContent='v3.7 · '+v.videoWidth+'×'+v.videoHeight;$('start').style.display='none';sizePv();pgl=mkGL(pv);if(!pgl)v.style.opacity=1;loop();tip('Para la máxima nitidez usa 📸 (cámara del iPhone) y luego ✨ Mejorar.');
+  v.srcObject=stream;await v.play();track=stream.getVideoTracks()[0];$('ver').textContent='v4.3 · '+v.videoWidth+'×'+v.videoHeight;$('start').style.display='none';sizePv();pgl=mkGL(pv);if(!pgl)v.style.opacity=1;loop();tip('Para la máxima nitidez usa 📸 (cámara del iPhone) y luego ✨ Mejorar.');
   try{if(window.DeviceOrientationEvent&&DeviceOrientationEvent.requestPermission)await DeviceOrientationEvent.requestPermission()}catch(e){}
   addEventListener('deviceorientation',e=>{if(e.gamma==null)return;const r=Math.abs(e.beta)>45?e.gamma:0;$('hz').style.transform=`rotate(${-r}deg)`;$('hz').classList.toggle('ok',Math.abs(r)<1.5)});
  }catch(e){$('err').textContent='No se pudo abrir la cámara. Revisa el permiso en Ajustes > Safari > Cámara.'}
@@ -282,8 +282,8 @@ async function scan(){
   const d=await res.json();if(!res.ok){const er=new Error(d.error&&d.error.message||'error');er.status=res.status;throw er}
   const txt=(d.content||[]).filter(x=>x.type==='text').map(x=>x.text).join('\n'),mt=txt.match(/\{[\s\S]*\}/);
   if(!mt)throw new Error('La IA respondió sin formato');
-  const r=JSON.parse(mt[0].replace(/([:\[,]\s*)(-?)\.(\d)/g,(m,a,b,c)=>a+b+'0.'+c)),o=r.objetivo;const ac=String(r.accion||'apuntar').toLowerCase();if(ac!=='ninguno'&&ac!=='persona'&&(!o||!isFinite(+o.x)||!isFinite(+o.w)))throw new Error('Respuesta incompleta');
-  return{r,o:o||{x:.5,y:.5,w:1,h:1},cr,ac}}
+  const r=JSON.parse(mt[0].replace(/([:\[,]\s*)(-?)\.(\d)/g,(m,a,b,c)=>a+b+'0.'+c)),o=r.objetivo;const acn=String(r.accion||'apuntar').toLowerCase();if(acn!=='ninguno'&&acn!=='persona'&&(!o||!isFinite(+o.x)||!isFinite(+o.w)))throw new Error('Respuesta incompleta');
+  return{r,o:o||{x:.5,y:.5,w:1,h:1},cr,ac:acn}}
  finally{clearTimeout(to)}}
 async function startScan(){
  stopGuide();if(zoom>1.05){animTo(1,.5,.5,400);await new Promise(r=>setTimeout(r,500))}
