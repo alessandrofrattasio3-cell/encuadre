@@ -60,7 +60,7 @@ small{color:var(--mu);line-height:1.4}
 <div id="app">
  <div id="stage">
   <video id="v" playsinline muted autoplay></video><canvas id="pv"></canvas><div id="grid"></div><div id="hz"></div><svg id="ln"><line id="l1" x1="50%" y1="50%" x2="50%" y2="50%"/></svg><div id="tg"></div><div id="xh"></div><div id="ar"></div>
-  <div class="pill" id="fl">Natural</div><div id="ver" style="position:absolute;left:14px;top:52px;font-size:10px;color:#fff8;pointer-events:none">v3.9</div><div class="pill" id="zl">1.0x</div>
+  <div class="pill" id="fl">Natural</div><div id="ver" style="position:absolute;left:14px;top:52px;font-size:10px;color:#fff8;pointer-events:none">v4.0</div><div class="pill" id="zl">1.0x</div>
   <div id="tools"><button id="im">🖼</button><button id="pb">📚</button><button id="gr">▦</button><button id="acc">👤</button></div>
   <input type="file" id="fi" accept="image/*" hidden><div id="count"></div><div class="pill" id="tip"></div><div id="fs"></div>
   <div class="ov" id="ob"><h1>Encuadre</h1><small>Tu guía de composición para fotos de paisaje.<br>Crea tu perfil para empezar.</small>
@@ -79,7 +79,7 @@ small{color:var(--mu);line-height:1.4}
  <small id="pst"></small><div id="pg"></div><div id="pcap"></div>
  <div class="row"><button id="psv" style="display:none">Guardar en orden</button><button id="pcp" style="display:none">Copiar texto</button><button id="pcl">Cerrar</button></div></div>
 <div id="res"><img id="ri" alt="Foto"><small>Toca “Guardar en Fotos” y luego “Guardar imagen”. Se guarda en calidad completa.</small>
- <div class="row"><button id="rc">✨ Mejorar con IA</button><button id="ro" style="display:none">↩ Original</button><button id="sv" class="gold">Guardar en Fotos</button><button id="cl">Cerrar</button></div></div>
+ <div class="row"><button id="rc">✨ Mejorar con IA</button><button id="fr">▭ Marco</button><button id="ro" style="display:none">↩ Original</button><button id="sv" class="gold">Guardar en Fotos</button><button id="cl">Cerrar</button></div></div>
 <script>
 ['gesturestart','gesturechange','gestureend'].forEach(t=>document.addEventListener(t,e=>e.preventDefault()));
 document.addEventListener('touchmove',e=>{if(e.touches.length>1)e.preventDefault()},{passive:false});
@@ -87,7 +87,7 @@ document.addEventListener('dblclick',e=>e.preventDefault());
 const $=id=>document.getElementById(id),clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),LS=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);v===null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){return null}};
 const PERFIL0=`Estilo del usuario: paisaje cinematográfico, sereno y natural (lagos, montañas, bosque). Capas de profundidad: ramas, troncos o árboles en primer plano que enmarcan el fondo. Luz suave de amanecer o atardecer, cielos pastel, luz dorada sobre los árboles. Verdes profundos y apagados, lagos turquesa o espejados, luces cálidas y sombras frías. Vertical 4:5 para Instagram, mucho cielo, montaña como protagonista, un punto focal pequeño. Líneas guía (caminos, orillas). Reflejos en agua quieta. Fotos con persona: de espaldas o de perfil, pequeña en el encuadre, con mochila, mirando el paisaje, nunca la cara.`;
 const P=()=>(LS('style')||PERFIL0);
-const F=[{n:'Natural',s:1.05,c:1.04},{n:'Cinematográfico',c:1.14,s:.88,w:.07,b:.98},{n:'Bosque',s:1.15,c:1.1,g:1.06,w:-.02},{n:'Hora dorada',w:.16,s:1.1,c:1.08,b:1.04},{n:'Lago',w:-.09,s:1.12,c:1.08},{n:'Bruma',c:.86,s:.8,b:1.08},{n:'Blanco y negro',s:0,c:1.2}];
+const F=[{n:'Natural',s:1.05,c:1.04},{n:'Cinematográfico',c:1.14,s:.88,w:.07,b:.98},{n:'Bosque',s:1.15,c:1.1,g:1.06,w:-.02},{n:'Hora dorada',w:.16,s:1.1,c:1.08,b:1.04},{n:'Lago',w:-.09,s:1.12,c:1.08},{n:'Bruma',c:.86,s:.8,b:1.08},{n:'Blanco y negro',s:0,c:1.2},{n:'Teal y naranja',w:.12,c:1.18,s:1.22,b:.96},{n:'Moody',b:.88,c:1.2,s:.9,w:.05},{n:'Otoño dorado',w:.2,s:1.3,c:1.12,b:.97}];
 const mul=(a,b)=>a.map((r,i)=>b[0].map((_,j)=>r.reduce((t,_,k)=>t+a[i][k]*b[k][j],0)));
 function mat(f){const s=f.s??1,c=f.c??1,b=f.b??1,w=f.w??0,g=f.g??1,o=.5*(1-c);
  const sa=[[.2126+.7874*s,.7152*(1-s),.0722*(1-s),0,0],[.2126*(1-s),.7152+.2848*s,.0722*(1-s),0,0],[.2126*(1-s),.7152*(1-s),.0722+.9278*s,0,0],[0,0,0,1,0],[0,0,0,0,1]];
@@ -164,6 +164,8 @@ $('cl').onclick=()=>$('res').style.display='none';
 $('sv').onclick=async()=>{const b=lastBlob||await blobOf(last),f=new File([b],'encuadre-'+Date.now()+'.jpg',{type:'image/jpeg'});
  if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]});return}catch(e){if(e.name==='AbortError')return}}
  const l=document.createElement('a');l.href=URL.createObjectURL(b);l.download=f.name;l.click()};
+$('fr').onclick=()=>{const c=last,p=Math.round(c.width*.045),o=document.createElement('canvas');o.width=c.width+2*p;o.height=c.height+p+Math.round(c.width*.14);const x=o.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,o.width,o.height);x.drawImage(c,p,p);
+ x.fillStyle='#555';x.textAlign='center';x.font='600 '+Math.round(c.width*.028)+'px -apple-system,Helvetica,Arial';x.fillText('Shot on iPhone 16',o.width/2,c.height+p+Math.round(c.width*.07));showRes(o,true);$('ro').style.display='inline-block'};
 $('ro').onclick=()=>{showRes(orig,true);$('ro').style.display='none'};
 $('rc').onclick=async()=>{
  const k=LS('k');if(!k){alert('Agrega tu clave de API en 👤 para usar la mejora con IA.');return}
