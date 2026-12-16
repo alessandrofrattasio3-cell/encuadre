@@ -61,7 +61,7 @@ small{color:var(--mu);line-height:1.4}
 <div id="app">
  <div id="stage">
   <video id="v" playsinline muted autoplay></video><canvas id="pv"></canvas><div id="grid"></div><div id="hz"></div><svg id="ln"><line id="l1" x1="50%" y1="50%" x2="50%" y2="50%"/></svg><div id="tg"></div><div id="xh"></div><div id="ar"></div>
-  <div class="pill" id="fl">Natural</div><div id="ver" style="position:absolute;left:14px;top:52px;font-size:10px;color:#fff8;pointer-events:none">v4.3</div><div class="pill" id="zl">1.0x</div>
+  <div class="pill" id="fl">Natural</div><div id="ver" style="position:absolute;left:14px;top:52px;font-size:10px;color:#fff8;pointer-events:none">v4.4</div><div class="pill" id="zl">1.0x</div>
   <div id="tools"><button id="cn">📸</button><button id="im">🖼</button><button id="pb">📚</button><button id="gr">▦</button><button id="acc">👤</button></div>
   <input type="file" id="fi" accept="image/*" hidden><input type="file" id="nc" accept="image/*" capture="environment" hidden><div id="count"></div><div class="pill" id="tip"></div><div id="fs"></div>
   <div class="ov" id="ob"><h1>Encuadre</h1><small>Tu guía de composición para fotos de paisaje.<br>Crea tu perfil para empezar.</small>
@@ -88,6 +88,11 @@ document.addEventListener('touchmove',e=>{if(e.touches.length>1)e.preventDefault
 document.addEventListener('dblclick',e=>e.preventDefault());
 const $=id=>document.getElementById(id),clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),LS=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);v===null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){return null}};
 const PERFIL0=`Estilo del usuario: paisaje cinematográfico, sereno y natural (lagos, montañas, bosque). Capas de profundidad: ramas, troncos o árboles en primer plano que enmarcan el fondo. Luz suave de amanecer o atardecer, cielos pastel, luz dorada sobre los árboles. Verdes profundos y apagados, lagos turquesa o espejados, luces cálidas y sombras frías. Vertical 4:5 para Instagram, mucho cielo, montaña como protagonista, un punto focal pequeño. Líneas guía (caminos, orillas). Reflejos en agua quieta. Fotos con persona: de espaldas o de perfil, pequeña en el encuadre, con mochila, mirando el paisaje, nunca la cara.`;
+/* JSON tolerante: arregla decimales sin cero y respuestas cortadas */
+function pj(t){t=t.replace(/([:\[,]\s*)(-?)\.(\d)/g,(m,a,b,c)=>a+b+'0.'+c);const e=t.lastIndexOf('}');try{return JSON.parse(t.slice(0,e+1))}catch(_){}
+ let st=[],ins=false,esc=false,cut=-1,snap=[];for(let i=0;i<t.length;i++){const c=t[i];if(ins){if(esc)esc=false;else if(c==='\\')esc=true;else if(c==='"')ins=false;continue}
+  if(c==='"')ins=true;else if(c==='{'||c==='[')st.push(c);else if(c==='}'||c===']')st.pop();else if(c===','){cut=i;snap=st.slice()}}
+ if(cut<0)throw new Error('JSON incompleto');const r=t.slice(0,cut)+snap.reverse().map(x=>x==='{'?'}':']').join('');return JSON.parse(r)}
 const P=()=>(LS('style')||PERFIL0);
 const F=[{n:'Natural',s:1.05,c:1.04},{n:'Cinematográfico',c:1.14,s:.88,w:.07,b:.98},{n:'Bosque',s:1.15,c:1.1,g:1.06,w:-.02},{n:'Hora dorada',w:.16,s:1.1,c:1.08,b:1.04},{n:'Lago',w:-.09,s:1.12,c:1.08},{n:'Bruma',c:.86,s:.8,b:1.08},{n:'Blanco y negro',s:0,c:1.2},{n:'Teal y naranja',w:.12,c:1.18,s:1.22,b:.96},{n:'Moody',b:.88,c:1.2,s:.9,w:.05},{n:'Otoño dorado',w:.2,s:1.3,c:1.12,b:.97}];
 const mul=(a,b)=>a.map((r,i)=>b[0].map((_,j)=>r.reduce((t,_,k)=>t+a[i][k]*b[k][j],0)));
@@ -120,7 +125,7 @@ if(LS('n')){$('ob').style.display='none';$('hi').textContent='Hola, '+LS('n');$(
 $('go').onclick=async()=>{
  try{
   stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:4032},height:{ideal:3024}},audio:false});
-  v.srcObject=stream;await v.play();track=stream.getVideoTracks()[0];$('ver').textContent='v4.3 · '+v.videoWidth+'×'+v.videoHeight;$('start').style.display='none';sizePv();pgl=mkGL(pv);if(!pgl)v.style.opacity=1;loop();tip('Para la máxima nitidez usa 📸 (cámara del iPhone) y luego ✨ Mejorar.');
+  v.srcObject=stream;await v.play();track=stream.getVideoTracks()[0];$('ver').textContent='v4.4 · '+v.videoWidth+'×'+v.videoHeight;$('start').style.display='none';sizePv();pgl=mkGL(pv);if(!pgl)v.style.opacity=1;loop();tip('Para la máxima nitidez usa 📸 (cámara del iPhone) y luego ✨ Mejorar.');
   try{if(window.DeviceOrientationEvent&&DeviceOrientationEvent.requestPermission)await DeviceOrientationEvent.requestPermission()}catch(e){}
   addEventListener('deviceorientation',e=>{if(e.gamma==null)return;const r=Math.abs(e.beta)>45?e.gamma:0;$('hz').style.transform=`rotate(${-r}deg)`;$('hz').classList.toggle('ok',Math.abs(r)<1.5)});
  }catch(e){$('err').textContent='No se pudo abrir la cámara. Revisa el permiso en Ajustes > Safari > Cámara.'}
@@ -179,8 +184,8 @@ async function aiEnhance(src,rc,W,H,extra){
  const q=`Eres editor y colorista profesional de fotografía para Instagram. ${P()}\n${extra||''}Mira esta foto sin editar. Decide (1) el mejor recorte vertical 4:5 (sujeto en tercios, sin cosas que distraigan en los bordes; si ya está bien, casi completo) y (2) una edición profesional pero NATURAL Y CREÍBLE: nadie debe notar que está editada. Prohibido el aspecto HDR, crujiente o sobresaturado: no subas mucho la saturación (los verdes no deben verse fosforescentes), no sobreafines. Conserva el ambiente y la luz de la escena original. Corrige el balance de blancos, recupera luces quemadas, levanta un poco las sombras, da algo de profundidad; si hay cielo, hazlo un poco más profundo. Si la foto ya está bien, haz ajustes mínimos.\nResponde SOLO JSON con números: {"x":centro horizontal del recorte 0-1,"y":centro vertical 0-1,"w":ancho del recorte como fracción del ancho total 0.4-1,"brillo":0.92-1.12,"contraste":0.96-1.22,"saturacion":0.92-1.18,"calidez":-0.08 a 0.12 (positivo más cálido),"verdes":0.97-1.04,"sombras":0.85-1 (menor levanta más las sombras),"nitidez":0-0.35,"claridad":0-0.25,"cielo":0-0.55 (profundiza el cielo; 0 si no hay),"horizonte":posición vertical donde termina el cielo, 0 arriba a 1 abajo de la foto completa (0 si no hay cielo),"vineta":0-0.25,"nota":"una frase corta de lo que hiciste"}`;
  const res=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'content-type':'application/json','x-api-key':k,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify({model:'claude-sonnet-5-5',max_tokens:900,messages:[{role:'user',content:[{type:'image',source:{type:'base64',media_type:'image/jpeg',data:img}},{type:'text',text:q}]}]})});
  const d=await res.json();if(!res.ok)throw new Error(d.error&&d.error.message||'error');
- const txt=(d.content||[]).filter(x=>x.type==='text').map(x=>x.text).join('\n'),mt=txt.match(/\{[\s\S]*\}/);if(!mt)throw new Error('La IA respondió sin formato');
- const r=JSON.parse(mt[0].replace(/([:\[,]\s*)(-?)\.(\d)/g,(m,a,b,c)=>a+b+'0.'+c)),n=(x,lo,hi,df)=>clamp(x!==null&&x!==''&&isFinite(+x)?+x:df,lo,hi);
+ const txt=(d.content||[]).filter(x=>x.type==='text').map(x=>x.text).join('\n'),mt=txt.indexOf('{')>=0?[txt.slice(txt.indexOf('{'))]:null;if(!mt)throw new Error('La IA respondió sin formato');
+ const r=pj(mt[0]),n=(x,lo,hi,df)=>clamp(x!==null&&x!==''&&isFinite(+x)?+x:df,lo,hi);
  let cw=n(r.w,.3,1,1)*W,ch=cw*1.25;if(ch>H){ch=H;cw=H/1.25}
  const sx=clamp(n(r.x,0,1,.5)*W-cw/2,0,W-cw),sy=clamp(n(r.y,0,1,.5)*H-ch/2,0,H-ch);
  const f={b:n(r.brillo,.92,1.12,1),c:n(r.contraste,.96,1.22,1.04),s:n(r.saturacion,.92,1.18,1.03),w:n(r.calidez,-.08,.12,0),g:n(r.verdes,.97,1.04,1)},gm=n(r.sombras,.85,1,.95);
@@ -212,10 +217,10 @@ $('pan').onclick=async()=>{const k=LS('k');if(!k){alert('Agrega tu clave de API 
  try{
   const parts=[];PF.forEach((p,i)=>{parts.push({type:'text',text:'Foto '+(i+1)+':'});parts.push({type:'image',source:{type:'base64',media_type:'image/jpeg',data:p.b64}})});
   parts.push({type:'text',text:`Eres director de arte y editor de Instagram. ${P()}\nEstas son ${PF.length} fotos del usuario para una publicación en Instagram (puede ser naturaleza, animales, comida, paisajes o personas). Arma el mejor carrusel estético: la primera foto debe ser la portada que más detenga el scroll; alterna planos (amplio, detalle, persona) para dar ritmo; mantén coherencia de color y luz; cierra con una foto fuerte; deja fuera fotos repetidas, borrosas o flojas (máximo 10 en el carrusel). Prioriza las que combinan entre sí por color, luz y tema. Si sobran buenas fotos que no encajan, propón otras publicaciones.\nResponde SOLO JSON: {"orden":[números de foto en el orden final],"motivos":{"1":"razón de 8 palabras como máximo para esa foto"},"fuera":[números descartados],"pie":"texto del post en español, cálido y breve, 1-3 líneas, con 1-2 emojis","hashtags":["8 a 12 hashtags"],"consejo":"una sola recomendación de edición o de paleta para todo el set","otras":[{"fotos":[números],"idea":"otra publicación posible, 10 palabras"}]}`});
-  const res=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'content-type':'application/json','x-api-key':k,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify({model:'claude-sonnet-5-5',max_tokens:1500,messages:[{role:'user',content:parts}]})});
+  const res=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'content-type':'application/json','x-api-key':k,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify({model:'claude-sonnet-5-5',max_tokens:4000,messages:[{role:'user',content:parts}]})});
   const d=await res.json();if(!res.ok)throw new Error(d.error&&d.error.message||'error');
-  const txt=(d.content||[]).filter(x=>x.type==='text').map(x=>x.text).join('\n'),mt=txt.match(/\{[\s\S]*\}/);if(!mt)throw new Error('La IA respondió sin formato');
-  const r=JSON.parse(mt[0].replace(/([:\[,]\s*)(-?)\.(\d)/g,(m,a,b,c)=>a+b+'0.'+c));POrd=(r.orden||[]).map(n=>(+n)-1).filter((n,i,a)=>n>=0&&n<PF.length&&a.indexOf(n)===i);
+  const txt=(d.content||[]).filter(x=>x.type==='text').map(x=>x.text).join('\n'),mt=txt.indexOf('{')>=0?[txt.slice(txt.indexOf('{'))]:null;if(!mt)throw new Error('La IA respondió sin formato');
+  const r=pj(mt[0]);POrd=(r.orden||[]).map(n=>(+n)-1).filter((n,i,a)=>n>=0&&n<PF.length&&a.indexOf(n)===i);
   if(!POrd.length)throw new Error('Orden vacío');
   const mo={};Object.keys(r.motivos||{}).forEach(n=>mo[(+n)-1]=r.motivos[n]);renderP(mo);
   const fu=(r.fuera||[]).map(n=>'#'+n).join(', ');
@@ -280,9 +285,9 @@ async function scan(){
   const q=`Eres un guía de composición fotográfica para una cámara de celular. ${P()}\nModo: ${['','paisaje a mano','autofoto con temporizador (el usuario aparecerá de espaldas y pequeño)','fotografía de un animal o sujeto principal: nítido, grande, con aire hacia donde mira'][mode]}.\nLa imagen es lo que ve la cámara (vertical 4:5). Decide qué hace falta para la mejor foto, sin hacer cambios innecesarios:\n- \"ninguno\": el encuadre ya es bueno tal como está.\n- \"zoom\": basta con acercarse al sujeto sin mover el celular.\n- \"apuntar\": hay que mover el celular hacia otro lugar o ángulo (el recuadro marca dónde apuntar).\n- \"persona\": hay una persona o sujeto que debe moverse o posarse distinto (por ejemplo más cerca de la orilla, más a un lado o de espaldas) y el celular puede quedar como está.\nSi es zoom o apuntar, devuelve el recuadro 4:5 final: w y h son la misma fracción de la imagen (0.2 a 1).\nResponde SOLO JSON: {\"accion\":\"ninguno|zoom|apuntar|persona\",\"mensaje\":\"instrucción concreta y corta en español, máximo 14 palabras\",\"objetivo\":{\"x\":0-1,\"y\":0-1,\"w\":0.2-1,\"h\":igual que w},\"filtro\":\"uno de: ${nombres}\"}`;
   const res=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',signal:ac.signal,headers:{'content-type':'application/json','x-api-key':k,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify({model:'claude-sonnet-5-5',max_tokens:600,messages:[{role:'user',content:[{type:'image',source:{type:'base64',media_type:'image/jpeg',data:img}},{type:'text',text:q}]}]})});
   const d=await res.json();if(!res.ok){const er=new Error(d.error&&d.error.message||'error');er.status=res.status;throw er}
-  const txt=(d.content||[]).filter(x=>x.type==='text').map(x=>x.text).join('\n'),mt=txt.match(/\{[\s\S]*\}/);
+  const txt=(d.content||[]).filter(x=>x.type==='text').map(x=>x.text).join('\n'),mt=txt.indexOf('{')>=0?[txt.slice(txt.indexOf('{'))]:null;
   if(!mt)throw new Error('La IA respondió sin formato');
-  const r=JSON.parse(mt[0].replace(/([:\[,]\s*)(-?)\.(\d)/g,(m,a,b,c)=>a+b+'0.'+c)),o=r.objetivo;const acn=String(r.accion||'apuntar').toLowerCase();if(acn!=='ninguno'&&acn!=='persona'&&(!o||!isFinite(+o.x)||!isFinite(+o.w)))throw new Error('Respuesta incompleta');
+  const r=pj(mt[0]),o=r.objetivo;const acn=String(r.accion||'apuntar').toLowerCase();if(acn!=='ninguno'&&acn!=='persona'&&(!o||!isFinite(+o.x)||!isFinite(+o.w)))throw new Error('Respuesta incompleta');
   return{r,o:o||{x:.5,y:.5,w:1,h:1},cr,ac:acn}}
  finally{clearTimeout(to)}}
 async function startScan(){
