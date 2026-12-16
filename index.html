@@ -61,12 +61,12 @@ small{color:var(--mu);line-height:1.4}
 <div id="app">
  <div id="stage">
   <video id="v" playsinline muted autoplay></video><canvas id="pv"></canvas><div id="grid"></div><div id="hz"></div><svg id="ln"><line id="l1" x1="50%" y1="50%" x2="50%" y2="50%"/></svg><div id="tg"></div><div id="xh"></div><div id="ar"></div>
-  <div class="pill" id="fl">Natural</div><div id="ver" style="position:absolute;left:14px;top:52px;font-size:10px;color:#fff8;pointer-events:none">v4.4</div><div class="pill" id="zl">1.0x</div>
+  <div class="pill" id="fl">Natural</div><div id="ver" style="position:absolute;left:14px;top:52px;font-size:10px;color:#fff8;pointer-events:none">v4.5</div><div class="pill" id="zl">1.0x</div>
   <div id="tools"><button id="cn">📸</button><button id="im">🖼</button><button id="pb">📚</button><button id="gr">▦</button><button id="acc">👤</button></div>
   <input type="file" id="fi" accept="image/*" hidden><input type="file" id="nc" accept="image/*" capture="environment" hidden><div id="count"></div><div class="pill" id="tip"></div><div id="fs"></div>
   <div class="ov" id="ob"><h1>Encuadre</h1><small>Tu guía de composición para fotos de paisaje.<br>Crea tu perfil para empezar.</small>
    <input id="nm" placeholder="Tu nombre" autocomplete="off"><input id="ky" placeholder="Clave de API de Anthropic (sk-ant-…)" autocomplete="off" autocapitalize="off" spellcheck="false">
-   <button id="ls">🎨 Aprender mi estilo (sube tus fotos favoritas)</button><small id="lst"></small><input type="file" id="lf" accept="image/*" multiple hidden><button id="ent" class="gold" style="min-height:48px;padding:0 30px">Entrar</button>
+   <button id="ls">🎨 Referencias de fotos (guía y edición)</button><button id="lps">📱 Referencias de posts de Instagram</button><button id="lrs" style="background:none;color:var(--mu);min-height:30px;font-size:12px">Reiniciar lo aprendido</button><small id="lst"></small><input type="file" id="lf" accept="image/*" multiple hidden><input type="file" id="lpf" accept="image/*" multiple hidden><button id="ent" class="gold" style="min-height:48px;padding:0 30px">Entrar</button>
    <small>Tu perfil y tu clave se guardan solo en este teléfono.<br>La clave es opcional: sin ella funciona todo menos ✨ Sugerir.</small><button id="out" style="display:none;background:none;color:#e57">Cerrar sesión</button></div>
   <div class="ov" id="start" style="display:none"><h1 id="hi">Hola</h1><small>Pellizca para hacer zoom, desliza para cambiar de filtro.<br>Toca ✨ Guía: te marca un recuadro y tú giras el celular hasta la cruz.</small>
    <button id="go" class="gold" style="min-height:48px;padding:0 30px">Activar cámara</button><small id="err"></small></div>
@@ -77,7 +77,7 @@ small{color:var(--mu);line-height:1.4}
 </div>
 <div id="pub"><h2>Armar publicación</h2><small style="max-width:420px">Elige tus fotos (hasta 24). La IA elige las que combinan, las ordena como carrusel, las edita con un estilo coherente, te deja ver cómo se vería en Instagram y escribe el texto.</small>
  <div class="row"><button id="pch">＋ Elegir fotos</button><button id="pan" class="gold" disabled>✨ Analizar</button></div><input type="file" id="pf" accept="image/*" multiple hidden>
- <small id="pst"></small><div id="pg"></div><div id="pcap"></div>
+ <small id="pst"></small><div id="ptabs" class="row"></div><div id="pg"></div><div id="pcap"></div>
  <div class="row"><button id="pen" class="gold" style="display:none">🎨 Editar todas</button><button id="pig" style="display:none">📱 Ver en Instagram</button><button id="psv" style="display:none">Guardar en orden</button><button id="pcp" style="display:none">Copiar texto</button><button id="pcl">Cerrar</button></div></div>
 <div id="ig"><div id="igcard"><div class="igh"><div class="iga"><i></i></div><span id="igu"></span><span style="margin-left:auto" id="igx">✕</span></div><div id="igw"><div id="igs"></div><div id="igc"></div></div><div id="igd"></div><div class="igi"><span>♡</span><span>💬</span><span>➤</span><span style="margin-left:auto">🔖</span></div><div id="igcap"></div></div></div>
 <div id="res"><img id="ri" alt="Foto"><small>Toca “Guardar en Fotos” y luego “Guardar imagen”. Se guarda en calidad completa.</small>
@@ -125,7 +125,7 @@ if(LS('n')){$('ob').style.display='none';$('hi').textContent='Hola, '+LS('n');$(
 $('go').onclick=async()=>{
  try{
   stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:4032},height:{ideal:3024}},audio:false});
-  v.srcObject=stream;await v.play();track=stream.getVideoTracks()[0];$('ver').textContent='v4.4 · '+v.videoWidth+'×'+v.videoHeight;$('start').style.display='none';sizePv();pgl=mkGL(pv);if(!pgl)v.style.opacity=1;loop();tip('Para la máxima nitidez usa 📸 (cámara del iPhone) y luego ✨ Mejorar.');
+  v.srcObject=stream;await v.play();track=stream.getVideoTracks()[0];$('ver').textContent='v4.5 · '+v.videoWidth+'×'+v.videoHeight;$('start').style.display='none';sizePv();pgl=mkGL(pv);if(!pgl)v.style.opacity=1;loop();tip('Para la máxima nitidez usa 📸 (cámara del iPhone) y luego ✨ Mejorar.');
   try{if(window.DeviceOrientationEvent&&DeviceOrientationEvent.requestPermission)await DeviceOrientationEvent.requestPermission()}catch(e){}
   addEventListener('deviceorientation',e=>{if(e.gamma==null)return;const r=Math.abs(e.beta)>45?e.gamma:0;$('hz').style.transform=`rotate(${-r}deg)`;$('hz').classList.toggle('ok',Math.abs(r)<1.5)});
  }catch(e){$('err').textContent='No se pudo abrir la cámara. Revisa el permiso en Ajustes > Safari > Cámara.'}
@@ -207,30 +207,33 @@ let PF=[],POrd=[];
 $('pb').onclick=()=>$('pub').style.display='flex';$('pcl').onclick=()=>$('pub').style.display='none';
 $('pch').onclick=()=>$('pf').click();
 function renderP(txt){const g=$('pg');g.innerHTML='';(POrd.length?POrd:PF.map((_,i)=>i)).forEach((i,k)=>{const d=document.createElement('div'),im=new Image();im.src=PF[i].url;d.appendChild(im);if(POrd.length){const b=document.createElement('b');b.textContent=k+1;d.appendChild(b);if(txt&&txt[i]){const t=document.createElement('i');t.textContent=txt[i];d.appendChild(t)}}g.appendChild(d)})}
-$('pf').onchange=async e=>{const fs=[...e.target.files].slice(0,24);e.target.value='';if(!fs.length)return;PF=[];POrd=[];$('pcap').style.display='none';$('psv').style.display=$('pcp').style.display=$('pen').style.display=$('pig').style.display='none';$('pst').textContent='Cargando…';
+$('pf').onchange=async e=>{const fs=[...e.target.files].slice(0,24);e.target.value='';if(!fs.length)return;PF=[];POrd=[];POpts=[];$('ptabs').innerHTML='';$('pcap').style.display='none';$('psv').style.display=$('pcp').style.display=$('pen').style.display=$('pig').style.display='none';$('pst').textContent='Cargando…';
  for(const f of fs){try{let b;try{b=await createImageBitmap(f,{imageOrientation:'from-image'})}catch(_){b=await createImageBitmap(f)}
   const sc=Math.min(1,640/Math.max(b.width,b.height)),c=document.createElement('canvas');c.width=Math.round(b.width*sc);c.height=Math.round(b.height*sc);c.getContext('2d').drawImage(b,0,0,c.width,c.height);
   const url=c.toDataURL('image/jpeg',.7);PF.push({f,url,b64:url.split(',')[1]})}catch(x){}}
  $('pst').textContent=PF.length+' fotos cargadas';$('pan').disabled=!PF.length;renderP()};
+let POpts=[],PCur=0;
+function selOpt(k){PCur=k;const o=POpts[k];POrd=o.f;window.PCONS=o.consejo||'';window.PCAP=((o.pie||'')+'\n\n'+o.tags).trim();
+ [...$('ptabs').children].forEach((t,j)=>t.classList.toggle('gold',j===k));renderP(o.mo);
+ $('pcap').textContent=(o.titulo?'✨ '+o.titulo+'\n\n':'')+window.PCAP+(o.consejo?'\n\n💡 '+o.consejo:'');$('pcap').style.display='block'}
 $('pan').onclick=async()=>{const k=LS('k');if(!k){alert('Agrega tu clave de API en 👤.');return}if(!PF.length)return;
  const b=$('pan');b.disabled=true;b.textContent='Analizando…';$('pst').textContent='La IA está mirando todas tus fotos…';
  try{
   const parts=[];PF.forEach((p,i)=>{parts.push({type:'text',text:'Foto '+(i+1)+':'});parts.push({type:'image',source:{type:'base64',media_type:'image/jpeg',data:p.b64}})});
-  parts.push({type:'text',text:`Eres director de arte y editor de Instagram. ${P()}\nEstas son ${PF.length} fotos del usuario para una publicación en Instagram (puede ser naturaleza, animales, comida, paisajes o personas). Arma el mejor carrusel estético: la primera foto debe ser la portada que más detenga el scroll; alterna planos (amplio, detalle, persona) para dar ritmo; mantén coherencia de color y luz; cierra con una foto fuerte; deja fuera fotos repetidas, borrosas o flojas (máximo 10 en el carrusel). Prioriza las que combinan entre sí por color, luz y tema. Si sobran buenas fotos que no encajan, propón otras publicaciones.\nResponde SOLO JSON: {"orden":[números de foto en el orden final],"motivos":{"1":"razón de 8 palabras como máximo para esa foto"},"fuera":[números descartados],"pie":"texto del post en español, cálido y breve, 1-3 líneas, con 1-2 emojis","hashtags":["8 a 12 hashtags"],"consejo":"una sola recomendación de edición o de paleta para todo el set","otras":[{"fotos":[números],"idea":"otra publicación posible, 10 palabras"}]}`});
-  const res=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'content-type':'application/json','x-api-key':k,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify({model:'claude-sonnet-5-5',max_tokens:4000,messages:[{role:'user',content:parts}]})});
+  parts.push({type:'text',text:`Eres director de arte y editor de Instagram. ${P()}\n${LS('pstyle')?'Referencia de estética de posts que le gustan al usuario: '+LS('pstyle')+'\n':''}Estas son ${PF.length} fotos del usuario (naturaleza, animales, comida, paisajes o personas). Propón de 3 a 5 publicaciones de carrusel DISTINTAS, ordenadas de mejor a peor (la opción 1 es la mejor). Cada una con unas 6 a 10 fotos que combinen entre sí por color, luz y tema; las opciones pueden reutilizar fotos de otras opciones si funcionan mejor así. En cada carrusel: la primera foto es la portada que más detenga el scroll, alterna planos (amplio, detalle, persona/animal) para dar ritmo, mantén coherencia de color y cierra con una foto fuerte. Evita fotos repetidas, borrosas o flojas.\nResponde SOLO JSON: {"publicaciones":[{"titulo":"nombre corto de la idea","fotos":[números de foto en orden final],"motivos":{"1":"razón de 8 palabras como máximo"},"pie":"texto del post en español, cálido y breve, 1-3 líneas, con 1-2 emojis","hashtags":["8 a 12 hashtags"],"consejo":"una recomendación de edición o paleta para ese set"}],"sin_usar":[números de fotos que no sirven en ninguna]}`});
+  const res=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'content-type':'application/json','x-api-key':k,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify({model:'claude-sonnet-5-5',max_tokens:6000,messages:[{role:'user',content:parts}]})});
   const d=await res.json();if(!res.ok)throw new Error(d.error&&d.error.message||'error');
   const txt=(d.content||[]).filter(x=>x.type==='text').map(x=>x.text).join('\n'),mt=txt.indexOf('{')>=0?[txt.slice(txt.indexOf('{'))]:null;if(!mt)throw new Error('La IA respondió sin formato');
-  const r=pj(mt[0]);POrd=(r.orden||[]).map(n=>(+n)-1).filter((n,i,a)=>n>=0&&n<PF.length&&a.indexOf(n)===i);
-  if(!POrd.length)throw new Error('Orden vacío');
-  const mo={};Object.keys(r.motivos||{}).forEach(n=>mo[(+n)-1]=r.motivos[n]);renderP(mo);
-  const fu=(r.fuera||[]).map(n=>'#'+n).join(', ');
-  const cap=(r.pie||'')+'\n\n'+(r.hashtags||[]).map(h=>'#'+String(h).replace(/^#/,'')).join(' ')+(r.consejo?'\n\n💡 '+r.consejo:'')+(fu?'\n\nDejé fuera (según el orden en que las elegiste): '+fu:'')+((r.otras||[]).length?'\n\nOtras publicaciones posibles:\n'+r.otras.map(o=>'• Fotos '+(o.fotos||[]).join(', ')+': '+o.idea).join('\n'):'');
-  window.PCONS=r.consejo||'';window.PCAP=((r.pie||'')+'\n\n'+(r.hashtags||[]).map(h=>'#'+String(h).replace(/^#/,'')).join(' ')).trim();
-  $('pcap').textContent=cap;$('pcap').style.display='block';$('psv').style.display=$('pcp').style.display=$('pen').style.display=$('pig').style.display='inline-block';$('pst').textContent='Listo: este es el orden sugerido.';
+  const r=pj(mt[0]);POpts=(r.publicaciones||[]).map(o=>{const f=(o.fotos||[]).map(n=>(+n)-1).filter((n,i,a)=>n>=0&&n<PF.length&&a.indexOf(n)===i),mo={};Object.keys(o.motivos||{}).forEach(n=>mo[(+n)-1]=o.motivos[n]);
+   return{titulo:o.titulo||'',f,mo,pie:o.pie||'',tags:(o.hashtags||[]).map(h=>'#'+String(h).replace(/^#/,'')).join(' '),consejo:o.consejo||''}}).filter(o=>o.f.length);
+  if(!POpts.length)throw new Error('No encontré publicaciones');
+  const tb=$('ptabs');tb.innerHTML='';POpts.forEach((o,j)=>{const x=document.createElement('button');x.textContent='Opción '+(j+1);x.onclick=()=>selOpt(j);tb.appendChild(x)});
+  selOpt(0);$('psv').style.display=$('pcp').style.display=$('pen').style.display=$('pig').style.display='inline-block';
+  const su=(r.sin_usar||[]).map(n=>'#'+n).join(', ');$('pst').textContent='Listo: '+POpts.length+' opciones. Toca cada una para verla.'+(su?' Sin usar: fotos '+su+'.':'');
  }catch(x){$('pst').textContent='Error: '+x.message}
  b.disabled=false;b.textContent='✨ Analizar'};
 $('pen').onclick=async()=>{if(!POrd.length)return;const b=$('pen');b.disabled=true;let ok=0;
- for(let j=0;j<POrd.length;j++){const i=POrd[j];$('pst').textContent='Editando foto '+(j+1)+' de '+POrd.length+'…';
+ for(let j=0;j<POrd.length;j++){const i=POrd[j];if(PF[i].ed){ok++;continue}$('pst').textContent='Editando foto '+(j+1)+' de '+POrd.length+'…';
   try{let bm;try{bm=await createImageBitmap(PF[i].f,{imageOrientation:'from-image'})}catch(_){bm=await createImageBitmap(PF[i].f)}
    const k=Math.min(1,4096/Math.max(bm.width,bm.height));let src=bm;if(k<1){src=document.createElement('canvas');src.width=Math.round(bm.width*k);src.height=Math.round(bm.height*k);const x=src.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(bm,0,0,src.width,src.height)}
    const o=await aiEnhance(src,[0,0,1,1],src.width,src.height,'Esta foto es parte de una serie para un mismo carrusel: mantén una edición coherente con el resto (misma temperatura de color y contraste). '+(window.PCONS?'Guía general de la serie: '+window.PCONS+'. ':'')),bl=await blobOf(o.cv);
@@ -282,7 +285,7 @@ async function scan(){
  const k=LS('k'),ac=new AbortController(),to=setTimeout(()=>ac.abort(),25000);
  try{
   const cr=crop(),img=frame(640).toDataURL('image/jpeg',.7).split(',')[1],nombres=F.map(f=>f.n).join(', ');
-  const q=`Eres un guía de composición fotográfica para una cámara de celular. ${P()}\nModo: ${['','paisaje a mano','autofoto con temporizador (el usuario aparecerá de espaldas y pequeño)','fotografía de un animal o sujeto principal: nítido, grande, con aire hacia donde mira'][mode]}.\nLa imagen es lo que ve la cámara (vertical 4:5). Decide qué hace falta para la mejor foto, sin hacer cambios innecesarios:\n- \"ninguno\": el encuadre ya es bueno tal como está.\n- \"zoom\": basta con acercarse al sujeto sin mover el celular.\n- \"apuntar\": hay que mover el celular hacia otro lugar o ángulo (el recuadro marca dónde apuntar).\n- \"persona\": hay una persona o sujeto que debe moverse o posarse distinto (por ejemplo más cerca de la orilla, más a un lado o de espaldas) y el celular puede quedar como está.\nSi es zoom o apuntar, devuelve el recuadro 4:5 final: w y h son la misma fracción de la imagen (0.2 a 1).\nResponde SOLO JSON: {\"accion\":\"ninguno|zoom|apuntar|persona\",\"mensaje\":\"instrucción concreta y corta en español, máximo 14 palabras\",\"objetivo\":{\"x\":0-1,\"y\":0-1,\"w\":0.2-1,\"h\":igual que w},\"filtro\":\"uno de: ${nombres}\"}`;
+  const q=`Eres un guía de composición fotográfica para una cámara de celular. ${P()}\nModo: ${['','paisaje a mano','autofoto con temporizador (el usuario aparecerá de espaldas y pequeño)','fotografía de un animal o sujeto principal: nítido, grande, con aire hacia donde mira'][mode]}.\nLa imagen es lo que ve la cámara (vertical 4:5). Primero identifica qué hay en la imagen. REGLA: si hay un animal visible (perro, gato, ave, etc.) el sujeto es el animal: el objetivo debe contener su cara y ojos (o el animal completo si está lejos), centrado en la cabeza; nunca apuntes a otra parte de la escena. Si hay una persona, ella es el sujeto. Luego decide qué hace falta para la mejor foto, sin hacer cambios innecesarios:\n- \"ninguno\": el encuadre ya es bueno tal como está.\n- \"zoom\": basta con acercarse al sujeto sin mover el celular.\n- \"apuntar\": hay que mover el celular hacia otro lugar o ángulo (el recuadro marca dónde apuntar).\n- \"persona\": hay una persona o sujeto que debe moverse o posarse distinto (por ejemplo más cerca de la orilla, más a un lado o de espaldas) y el celular puede quedar como está.\nSi es zoom o apuntar, devuelve el recuadro 4:5 final: w y h son la misma fracción de la imagen (0.2 a 1).\nResponde SOLO JSON: {\"sujeto\":\"qué es el sujeto principal, 3 palabras\",\"accion\":\"ninguno|zoom|apuntar|persona\",\"mensaje\":\"instrucción concreta y corta en español, máximo 14 palabras\",\"objetivo\":{\"x\":0-1,\"y\":0-1,\"w\":0.2-1,\"h\":igual que w},\"filtro\":\"uno de: ${nombres}\"}`;
   const res=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',signal:ac.signal,headers:{'content-type':'application/json','x-api-key':k,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify({model:'claude-sonnet-5-5',max_tokens:600,messages:[{role:'user',content:[{type:'image',source:{type:'base64',media_type:'image/jpeg',data:img}},{type:'text',text:q}]}]})});
   const d=await res.json();if(!res.ok){const er=new Error(d.error&&d.error.message||'error');er.status=res.status;throw er}
   const txt=(d.content||[]).filter(x=>x.type==='text').map(x=>x.text).join('\n'),mt=txt.indexOf('{')>=0?[txt.slice(txt.indexOf('{'))]:null;
@@ -307,17 +310,21 @@ async function startScan(){
  gs='aim';lastTxt='';window.gHold=Date.now()+3500;if(msg)tip(msg,true);lastTxt=msg;render()}
 $('ai').onclick=()=>{if(!stream)return;if(gs==='scan'||gs==='aim'){stopGuide();return}
  if(!LS('k')){tip('Agrega tu clave de API en 👤 para usar la guía.');return}startScan()};
-/* Aprender mi estilo a partir de fotos favoritas */
-$('ls').onclick=()=>$('lf').click();
-$('lf').onchange=async e=>{const fs=[...e.target.files].slice(0,12);e.target.value='';if(!fs.length)return;
+/* Aprender estilo: fotos (guía y edición) y posts (Instagram). Cada vez se suma a lo aprendido. */
+async function learn(fs,key,instr,st){fs=[...fs].slice(0,12);if(!fs.length)return;
  const k=$('ky').value.trim()||LS('k');if(!k){$('lst').textContent='Pega primero tu clave de API arriba.';return}
- $('lst').textContent='Analizando '+fs.length+' fotos…';
+ $('lst').textContent='Analizando '+fs.length+' imágenes…';
  try{const parts=[];for(const f of fs){let b;try{b=await createImageBitmap(f,{imageOrientation:'from-image'})}catch(_){b=await createImageBitmap(f)}
-   const sc=Math.min(1,512/Math.max(b.width,b.height)),c=document.createElement('canvas');c.width=Math.round(b.width*sc);c.height=Math.round(b.height*sc);c.getContext('2d').drawImage(b,0,0,c.width,c.height);
-   parts.push({type:'image',source:{type:'base64',media_type:'image/jpeg',data:c.toDataURL('image/jpeg',.7).split(',')[1]}})}
-  parts.push({type:'text',text:'Estas son fotos de referencia que le gustan al usuario. Escribe en español un perfil de estilo de máximo 140 palabras para guiar la composición de sus propias fotos: tipo de escenas, composición (capas, líneas guía, ubicación del sujeto y del horizonte), luz y hora del día, paleta de color, contraste, y cómo aparecen personas si aparecen. Solo el perfil, sin introducción.'});
+   const sc=Math.min(1,768/Math.max(b.width,b.height)),c=document.createElement('canvas');c.width=Math.round(b.width*sc);c.height=Math.round(b.height*sc);c.getContext('2d').drawImage(b,0,0,c.width,c.height);
+   parts.push({type:'image',source:{type:'base64',media_type:'image/jpeg',data:c.toDataURL('image/jpeg',.72).split(',')[1]}})}
+  const prev=LS(key);
+  parts.push({type:'text',text:instr+(prev?'\n\nPerfil actual (consérvalo e intégralo con lo nuevo, sin repetir):\n'+prev:'')+'\n\nResponde solo con el perfil final en español, máximo 180 palabras, sin introducción.'});
   const res=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'content-type':'application/json','x-api-key':k,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify({model:'claude-sonnet-5-5',max_tokens:900,messages:[{role:'user',content:parts}]})});
   const d=await res.json();if(!res.ok)throw new Error(d.error&&d.error.message||'error');
   const txt=(d.content||[]).filter(x=>x.type==='text').map(x=>x.text).join('\n').trim();if(!txt)throw new Error('Respuesta vacía');
-  LS('style',txt);$('lst').textContent='✓ Estilo guardado con '+fs.length+' fotos'}catch(x){$('lst').textContent='Error: '+x.message}};
+  LS(key,txt);$('lst').textContent='✓ '+st+' actualizado con '+fs.length+' imágenes. Puedes agregar más cuando quieras.'}catch(x){$('lst').textContent='Error: '+x.message}}
+$('ls').onclick=()=>$('lf').click();$('lps').onclick=()=>$('lpf').click();
+$('lf').onchange=e=>{const f=e.target.files;e.target.value='';learn(f,'style','Estas son fotos de referencia que le gustan al usuario (paisajes, animales, comida, personas). Escribe un perfil de estilo para guiar la composición y la edición de sus propias fotos: tipo de escenas, composición (capas, líneas guía, ubicación del sujeto y del horizonte, aire alrededor), luz y hora del día, paleta de color, contraste y textura, y cómo aparecen personas o animales.','Estilo de fotos')};
+$('lpf').onchange=e=>{const f=e.target.files;e.target.value='';learn(f,'pstyle','Estas son capturas de publicaciones de Instagram que le gustan al usuario por lo estéticas y bien hechas. Escribe un perfil para armar sus propios posts: qué foto va de portada, ritmo y orden del carrusel (planos amplios, detalles, personas), cómo se mantiene la coherencia de color y luz, uso de espacio vacío y recortes, marcos o bordes, y el tono del texto y los hashtags.','Estilo de posts')};
+$('lrs').onclick=()=>{if(confirm('¿Borrar lo que aprendió de tus referencias y volver al estilo base?')){LS('style',null);LS('pstyle',null);$('lst').textContent='Estilos reiniciados.'}};
 </script></body></html>
