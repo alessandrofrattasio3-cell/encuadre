@@ -22,12 +22,11 @@ linear-gradient(90deg,#ffffff38 1px,transparent 1px) 66.66% 0/1px 100% no-repeat
 #hz{position:absolute;left:18%;right:18%;top:50%;height:2px;border-radius:2px;background:#fff9;pointer-events:none;transition:background .2s}
 #hz.ok{background:var(--ok);box-shadow:0 0 8px var(--ok)}
 #tg{position:absolute;border:2.5px solid var(--gold);border-radius:10px;box-shadow:0 0 14px #f2d15a77;pointer-events:none;display:none;transition:border-color .2s}#tg.ok{border-color:var(--ok);box-shadow:0 0 16px #7be08f99}
-#pz{position:absolute;display:none;pointer-events:none}#pz svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 0 3px #000b)}#pz g{opacity:.7;stroke:var(--gold);fill:var(--gold);stroke-linecap:round;stroke-linejoin:round;fill-opacity:1}
+#pz{position:absolute;display:none;pointer-events:none}#pz svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 0 3px #000b)}#pz svg>g{opacity:.7}#pz g{stroke:var(--gold);fill:var(--gold);stroke-linecap:round;stroke-linejoin:round;fill-opacity:1}
+#pp{width:100%;font:inherit;font-size:14px;color:var(--fg);background:#1a1d1a;border:1px solid #2c312c;border-radius:12px;padding:10px}#pm .seg button{min-height:32px}
 #pm{position:absolute;left:12px;right:12px;bottom:56px;background:#101310ee;border-radius:18px;padding:12px;display:none;flex-direction:column;gap:8px;z-index:5;font-size:14px;text-align:center;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
 #ln{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;display:none}#ln line{stroke:var(--gold);stroke-width:2;stroke-dasharray:6 6}
 #xh{position:absolute;left:50%;top:50%;width:26px;height:26px;margin:-13px;pointer-events:none;display:none}#xh::before,#xh::after{content:"";position:absolute;background:var(--gold)}#xh::before{left:12px;top:0;width:2px;height:26px}#xh::after{top:12px;left:0;height:2px;width:26px}#xh.ok::before,#xh.ok::after{background:var(--ok)}
-#ar{position:absolute;display:none;pointer-events:none;font-size:15px;color:#16130a;background:var(--gold);padding:8px 14px;border-radius:999px;font-weight:600;animation:pl 1s ease-in-out infinite}
-@keyframes pl{50%{transform:var(--t,none) scale(1.08)}}
 .pill{position:absolute;padding:6px 12px;border-radius:999px;background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);font-size:13px}
 #fl{top:12px;left:12px}#zl{top:48px;left:12px;color:var(--gold);font-weight:600}
 #tools{position:absolute;top:10px;right:10px;display:flex;gap:6px}
@@ -70,13 +69,15 @@ small{color:var(--mu);line-height:1.4}
 #rlooks{display:flex;gap:8px;overflow-x:auto;overflow-y:hidden;touch-action:pan-x;scrollbar-width:none}#rlooks::-webkit-scrollbar{display:none}
 .lk{flex:none;background:none!important;padding:0;min-height:0;width:76px;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;color:var(--mu)}.lk canvas{width:76px;height:95px;border-radius:10px;border:2px solid transparent}.lk.on canvas{border-color:var(--gold)}.lk.on{color:var(--gold)}
 #radj{touch-action:pan-y}.ar{display:grid;grid-template-columns:96px 1fr 38px;align-items:center;gap:8px;font-size:13px;padding:5px 2px}.ar input{max-width:none;padding:0;background:none;border:0;touch-action:none;accent-color:var(--gold)}.ar b{font-weight:500;color:var(--gold);text-align:right;font-size:12px}
-#rmk{display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start}#rmk button.on{background:var(--gold);color:#16130a}#rfx{touch-action:pan-y}
+#rmk{display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start}#lib{position:fixed;inset:0;background:var(--bg);display:none;flex-direction:column;align-items:center;gap:10px;padding:calc(env(safe-area-inset-top,0px) + 12px) 12px 14px;z-index:10;overflow-y:auto;touch-action:pan-y}#lib h2{margin:4px 0;font-size:22px}
+#lg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;width:100%;max-width:460px}#lg div{position:relative;aspect-ratio:4/5;border-radius:10px;overflow:hidden;background:#1a1d1a}#lg img{width:100%;height:100%;object-fit:cover}#lg b{position:absolute;right:4px;top:4px;width:28px;height:28px;border-radius:50%;background:#000a;display:flex;align-items:center;justify-content:center;font-weight:400;font-size:13px}
+#rmk button.on{background:var(--gold);color:#16130a}#rfx{touch-action:pan-y}
 .row{flex-wrap:wrap;display:flex;gap:10px;align-items:center;justify-content:center}
 .ov>:first-child{margin-top:auto}.ov>:last-child{margin-bottom:auto}</style></head><body>
 <div id="app">
  <div id="stage">
-  <video id="v" playsinline muted autoplay></video><canvas id="pv"></canvas><div id="grid"></div><div id="hz"></div><svg id="ln"><line id="l1" x1="50%" y1="50%" x2="50%" y2="50%"/></svg><div id="pz"></div><div id="tg"></div><div id="xh"></div><div id="ar"></div>
-  <div id="pm"><b>¿Cómo quieres salir?</b><button data-k="espalda">De espaldas</button><button data-k="perfil">De perfil</button><button data-k="frente">De frente (con cara)</button><button data-k="x" style="background:none;color:var(--mu)">Cancelar</button></div><div class="pill" id="fl">Natural</div><div id="ver" style="position:absolute;left:14px;top:124px;font-size:10px;color:#fff8;pointer-events:none">v6.0</div><div class="pill" id="zl">1.0x</div>
+  <video id="v" playsinline muted autoplay></video><canvas id="pv"></canvas><div id="grid"></div><div id="hz"></div><svg id="ln"><line id="l1" x1="50%" y1="50%" x2="50%" y2="50%"/></svg><div id="pz"></div><div id="tg"></div><div id="xh"></div>
+  <div id="pm"><b>¿Cómo quieres salir?</b><div class="seg" id="pn" style="align-self:center"><button data-n="1" class="on">Solo</button><button data-n="2">Pareja</button></div><select id="pp"></select><button data-k="espalda">De espaldas</button><button data-k="perfil">De perfil</button><button data-k="frente">De frente (con cara)</button><button data-k="x" style="background:none;color:var(--mu)">Cancelar</button></div><div class="pill" id="fl">Natural</div><div id="ver" style="position:absolute;left:14px;top:124px;font-size:10px;color:#fff8;pointer-events:none">v6.0</div><div class="pill" id="zl">1.0x</div>
   <div id="tools"><button id="po">🧍</button><button id="cn">📸</button><button id="im">🖼</button><button id="pb">📚</button><button id="lb" title="Biblioteca">🗂</button><button id="acc">👤</button></div>
   <input type="file" id="fi" accept="image/*" hidden><input type="file" id="nc" accept="image/*" capture="environment" hidden><div id="count"></div><div class="pill" id="tip"><span id="tt"></span><b id="tx">✕</b></div><button id="tb">💬</button><div id="fs"></div>
   <div class="ov" id="ob"><h1>Encuadre</h1><small>Tu guía de composición para fotos de paisaje y ciudad.<br>Crea tu perfil para empezar.</small>
@@ -90,6 +91,7 @@ small{color:var(--mu);line-height:1.4}
  <div id="zs"></div><div id="zs2"><button id="rt">4:5</button><button id="asp" title="Vertical / horizontal">▭</button><button id="fc" title="Cámara frontal">🤳</button><button id="gr" title="Cuadrícula">▦</button></div>
  <div id="bar"><button id="ai" class="gold">✨ Guía</button><button id="shut" aria-label="Tomar foto"></button><button id="tm" class="r">⏱ No</button></div></div>
 </div>
+<div id="lib"><h2>Biblioteca</h2><small style="max-width:420px">Tus ediciones se guardan en este teléfono con la foto original: toca una para seguir editándola cuando quieras.</small><div id="lg"></div><button id="lcl">Cerrar</button></div>
 <div id="pub"><h2>Armar publicación</h2><small style="max-width:420px">Elige tus fotos (hasta 24). La IA elige las que combinan, las ordena como carrusel, las edita con un estilo coherente, te deja ver cómo se vería en Instagram y escribe el texto.</small>
  <div class="row"><button id="pch">＋ Elegir fotos</button><button id="pan" class="gold" disabled>✨ Analizar</button></div><input type="file" id="pf" accept="image/*" multiple hidden>
  <small id="pst"></small><div id="ptabs" class="row"></div><div id="pg"></div><div id="pcap"></div>
@@ -288,12 +290,12 @@ function sliders(A,list){A.innerHTML='';list.forEach(([k,n,lo])=>{const r=docume
 function syncAdj(){document.querySelectorAll('#radj .ar,#rfx .ar').forEach(r=>{const v=E.adj[r.dataset.k]||0;r.children[1].value=v;r.children[2].textContent=Math.round(v)})}
 function markLook(){[...$('rlooks').children].forEach((b,j)=>b.classList.toggle('on',j-1===E.look))}
 function markFrame(){$('rmk').querySelectorAll('[data-f]').forEach(b=>b.classList.toggle('on',+b.dataset.f===E.frame))}
-function openEd(r,look){raw=r;E={crop:r.c.slice(),look,adj:{},frame:0,hz:.5,stamp:false,lp:[Math.round(Math.random()),Math.round(Math.random())]};note('');buildSrcs();buildUI();$('res').style.display='flex';showTab('rlooks');drawThumbs();drawEd();schedDraw()}
+function openEd(r,look,saved){raw=r;E={crop:r.c.slice(),look,adj:{},frame:0,hz:.5,stamp:false,lp:[Math.round(Math.random()),Math.round(Math.random())]};if(saved)Object.assign(E,saved);note('');buildSrcs();buildUI();$('res').style.display='flex';showTab('rlooks');drawThumbs();drawEd();schedDraw()}
 function showTab(id){['rlooks','radj','rfx','rmk'].forEach(t=>$(t).style.display=t===id?(t==='rlooks'||t==='rmk'?'flex':'block'):'none');[...$('rtabs').querySelectorAll('[data-t]')].forEach(b=>b.classList.toggle('on',b.dataset.t===id))}
 [...$('rtabs').querySelectorAll('[data-t]')].forEach(b=>b.onclick=()=>showTab(b.dataset.t));
 $('cl').onclick=()=>{$('res').style.display='none';E=null;prevSrc=thumbSrc=null};
 $('ro').onclick=()=>{if(!E)return;E.look=-1;E.adj={};E.frame=0;E.stamp=false;$('rst')&&$('rst').classList.remove('on');E.crop=raw.c.slice();buildSrcs();syncAdj();markLook();markFrame();drawThumbs();drawEd();schedDraw();note('Foto original')};
-$('sv').onclick=async()=>{if(!E)return;const b=$('sv');b.disabled=true;try{const bl=expBlob||await exportBlob(),f=new File([bl],'encuadre-'+Date.now()+'.jpg',{type:'image/jpeg'});
+$('sv').onclick=async()=>{if(!E)return;const b=$('sv');b.disabled=true;saveLib().catch(()=>{});try{const bl=expBlob||await exportBlob(),f=new File([bl],'encuadre-'+Date.now()+'.jpg',{type:'image/jpeg'});
  if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]});b.disabled=false;return}catch(e){if(e.name==='AbortError'){b.disabled=false;return}}}
  const l=document.createElement('a');l.href=URL.createObjectURL(bl);l.download=f.name;l.click()}catch(e){alert('No pude guardar: '+e.message)}b.disabled=false};
 async function aiEnhance(src,rc,W,H,extra,norender){
@@ -324,6 +326,18 @@ $('rc').onclick=async()=>{
   buildSrcs();syncAdj();markLook();drawThumbs();drawEd();schedDraw();note('✨ '+o.nota);showTab('radj')}
  catch(e){alert('No pude mejorar: '+e.message)}
  b.textContent='✨ Mejorar con IA';b.disabled=false};
+/* Biblioteca: guarda el original + los ajustes para poder re-editar (IndexedDB, solo en este teléfono) */
+const DB=()=>new Promise((ok,no)=>{const r=indexedDB.open('encuadre',1);r.onupgradeneeded=()=>r.result.createObjectStore('ph',{keyPath:'id'});r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});
+const dbTx=async(mode,fn)=>{const d=await DB();return new Promise((ok,no)=>{const t=d.transaction('ph',mode),q=fn(t.objectStore('ph'));t.oncomplete=()=>ok(q&&q.result);t.onerror=()=>no(t.error)})};
+async function saveLib(){if(!E||!raw)return;let b=raw.src;if(!(b instanceof HTMLCanvasElement)){const c=document.createElement('canvas');c.width=b.width;c.height=b.height;c.getContext('2d').drawImage(b,0,0);b=c}
+ const blob=raw.blob||(raw.blob=await new Promise(r=>b.toBlob(r,'image/jpeg',.93))),ec=$('ec'),k=240/Math.max(ec.width,ec.height),tc=document.createElement('canvas');tc.width=Math.round(ec.width*k);tc.height=Math.round(ec.height*k);tc.getContext('2d').drawImage(ec,0,0,tc.width,tc.height);
+ E.libId=E.libId||Date.now();const{crop,look,adj,frame,hz,stamp,lp,libId}=E;await dbTx('readwrite',o=>o.put({id:libId,raw:blob,c:raw.c,meta:raw.meta,thumb:tc.toDataURL('image/jpeg',.7),E:{crop,look,adj,frame,hz,stamp,lp,libId}}))}
+async function showLib(){const g=$('lg');g.innerHTML='';let all=[];try{all=await dbTx('readonly',o=>o.getAll())}catch(e){}
+ all.sort((a,b)=>b.id-a.id).forEach(en=>{const d=document.createElement('div'),im=new Image(),x=document.createElement('b');im.src=en.thumb;x.textContent='✕';d.append(im,x);
+  d.onclick=async()=>{try{const bm=await createImageBitmap(en.raw);$('lib').style.display='none';raw={src:bm,c:en.c,meta:en.meta,blob:en.raw};openEd(raw,en.E.look,en.E)}catch(e){alert('No pude abrir esa foto.')}};
+  x.onclick=async ev=>{ev.stopPropagation();if(confirm('¿Borrar esta foto de la biblioteca? No se puede deshacer.')){await dbTx('readwrite',o=>o.delete(en.id));showLib()}};g.appendChild(d)});
+ if(!all.length){g.innerHTML='<small style="grid-column:1/-1;text-align:center">Aún no hay fotos. Se guardan solas cuando tocas “Guardar en Fotos”.</small>'}$('lib').style.display='flex'}
+$('lb').onclick=showLib;$('lcl').onclick=()=>$('lib').style.display='none';
 /* Armar publicación */
 let PF=[],POrd=[];
 $('pb').onclick=()=>$('pub').style.display='flex';$('pcl').onclick=()=>$('pub').style.display='none';
@@ -372,7 +386,7 @@ $('tx').onclick=e=>{e.stopPropagation();tipHid=true;clearTimeout(tt);tipShow()};
 $('tb').onclick=e=>{e.stopPropagation();tipHid=false;tipShow()};
 function note(t){const n=$('rnote');t=(t||'').trim();if(t.length>150)t=t.slice(0,147)+'…';$('rn').textContent=t;n.style.display=t?'block':'none';$('rb').style.display=t?'inline-block':'none'}
 $('rnx').onclick=()=>{$('rnote').style.display='none'};$('rb').onclick=()=>{$('rnote').style.display=$('rnote').style.display==='block'?'none':'block'};
-function hideGuide(){$('pz').style.display='none';$('pm').style.display='none';$('tg').style.display='none';$('ar').style.display='none';$('ln').style.display='none';$('xh').style.display='none'}
+function hideGuide(){$('pz').style.display='none';$('pm').style.display='none';$('tg').style.display='none';$('ln').style.display='none';$('xh').style.display='none'}
 /* Guía estilo Framed: la IA elige UNA meta, el recuadro queda anclado a la escena, tú giras hasta la cruz, y al alinear hace el zoom. */
 let PZ=null,T=null,acc=[0,0],ref=null,okN=0,gt=0,lastTxt='';
 const rc2=document.createElement('canvas'),rx=rc2.getContext('2d',{willReadFrequently:true});
@@ -448,24 +462,34 @@ const PZS={
  acostado:[104,19,.19,'<g><circle cx="9" cy="10" r="8"/><path d="M20 10H60" stroke-width="13" fill="none"/><path d="M60 10L82 7L100 11" stroke-width="7" fill="none"/><path d="M26 15L50 15" stroke-width="5" fill="none"/></g>'],
  acostado_de_lado:[104,24,.24,'<g><circle cx="9" cy="10" r="8"/><path d="M20 12H60" stroke-width="13" fill="none"/><path d="M60 13L82 6L98 16" stroke-width="7" fill="none"/><path d="M24 16L38 20" stroke-width="5" fill="none"/></g>'],
  boca_abajo_codos:[104,36,.36,'<g><circle cx="22" cy="10" r="8"/><path d="M32 18L66 24" stroke-width="12" fill="none"/><path d="M34 18L34 32" stroke-width="6" fill="none"/><path d="M66 24L100 26" stroke-width="7" fill="none"/><path d="M82 25L92 10" stroke-width="7" fill="none"/></g>']};
-const PZLIST=Object.keys(PZS);
+{const inner=k=>PZS[k][3].replace(/^<g>|<\/g>$/g,''),two=(k,dx,W,fr,dy,extra)=>[W,PZS[k][1],fr,'<g><g>'+inner(k)+'</g><g transform="translate('+dx+','+dy+')">'+inner(k)+'</g>'+(extra||'')+'</g>'];
+ PZS.pareja_de_pie=two('de_pie',36,76,1,2,'<path d="M30 26L46 40" stroke-width="6" fill="none"/>');
+ PZS.pareja_caminando=two('caminando',34,84,1,0,'<path d="M36 47L46 47" stroke-width="6" fill="none"/>');
+ PZS.pareja_abrazo=two('de_pie',26,66,1,0,'<path d="M14 28L36 32M44 28L22 31" stroke-width="6" fill="none"/>');
+ PZS.pareja_sentados=two('sentado',42,112,.62,0,'<path d="M30 30L52 38" stroke-width="6" fill="none"/>')}
+const PZLIST=Object.keys(PZS),PN={de_pie:'De pie',brazos_abiertos:'Brazos abiertos',brazos_arriba:'Brazos arriba',caminando:'Caminando',sentado:'Sentado',abrazando_rodillas:'Abrazando rodillas',piernas_cruzadas:'Piernas cruzadas',agachado:'Agachado',acostado:'Acostado boca arriba',acostado_de_lado:'Acostado de lado',boca_abajo_codos:'Boca abajo, en codos',pareja_de_pie:'Pareja de pie',pareja_caminando:'Pareja caminando',pareja_abrazo:'Pareja abrazada',pareja_sentados:'Pareja sentada'};
+const poseList=n=>PZLIST.filter(k=>(n===2)===k.startsWith('pareja_'));
+function fillPoses(){const n=+document.querySelector('#pn .on').dataset.n,p=$('pp');p.innerHTML='<option value="auto">Postura: la IA elige</option>'+poseList(n).map(k=>'<option value="'+k+'">'+PN[k]+'</option>').join('')}
+document.querySelectorAll('#pn button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#pn button').forEach(x=>x.classList.toggle('on',x===b));fillPoses()});fillPoses();
 function renderPose(){const vw=v.videoWidth,vh=v.videoHeight,[sx,sy,cw,ch]=crop(),fx=(PZ.x*vw-sx)/cw,fy=(PZ.y*vh-sy)/ch,k=PZS[PZ.p]||PZS.de_pie,ph=PZ.h*k[2]*vh/ch,pw=ph*(k[0]/k[1])/ASP,z=$('pz');
  if(z.dataset.p!==PZ.p){z.innerHTML='<svg viewBox="0 0 '+k[0]+' '+k[1]+'" preserveAspectRatio="none">'+k[3]+'</svg>';z.dataset.p=PZ.p}
  z.style.transform=PZ.flip?'scaleX(-1)':'none';
  z.style.display=(fx>-.2&&fx<1.2&&fy>-.1&&fy<1.4)?'block':'none';z.style.left=(fx-pw/2)*100+'%';z.style.top=(fy-ph)*100+'%';z.style.width=pw*100+'%';z.style.height=ph*100+'%'}
 $('po').onclick=()=>{if(!stream)return;if(!LS('k')){tip('Agrega tu clave de API en 👤.');return}$('pm').style.display=$('pm').style.display==='flex'?'none':'flex'};
-[...$('pm').querySelectorAll('button')].forEach(b=>b.onclick=()=>{$('pm').style.display='none';if(b.dataset.k!=='x')poseStart(b.dataset.k)});
+[...$('pm').querySelectorAll('button[data-k]')].forEach(b=>b.onclick=()=>{$('pm').style.display='none';if(b.dataset.k!=='x')poseStart(b.dataset.k)});
+function forz0(p){const np=+document.querySelector('#pn .on').dataset.n,f=$('pp').value,l=poseList(np);return f!=='auto'&&PZS[f]?f:l.includes(p)?p:l[0]}
 async function poseStart(kind){
  stopGuide();tipHid=false;gs='pose';acc=[0,0];ref=null;PZ=null;$('ai').textContent='■ Detener';say('Buscando dónde posar…');aimTick();
  const snap=[acc[0],acc[1]],cr=crop(),vw=v.videoWidth,vh=v.videoHeight;let r=null,err=null;
  for(let i=0;i<2&&!r&&gs==='pose';i++){try{
   const img=gridURL(frame(640)),ac=new AbortController(),to=setTimeout(()=>ac.abort(),25000);
-  const como=kind==='espalda'?'de espaldas, mirando hacia el paisaje':kind==='perfil'?'de perfil, mirando hacia un lado del paisaje':'de frente, mostrando la cara';
-  const q=`Eres fotógrafo y director de poses. ${P()}\nUna persona saldrá en la foto ${como}. La imagen es lo que ve la cámara (${aspLabel()}). La imagen tiene una cuadrícula con marcas de 10 en 10 (arriba: % horizontal, izquierda: % vertical); úsala para ubicar x, pies_y y horizonte_y con precisión. PRIMERO analiza el espacio real: qué hay en el tercio izquierdo, central y derecho (césped o suelo caminable, agua, pared, árboles, camino, vehículos, cielo), dónde hay más luz, profundidad o líneas que guíen. Elige el lugar según ESTA imagen, sin lado favorito.\nLa persona debe estar donde una persona REAL podría estar: con los pies (o el cuerpo si está sentada o acostada) apoyados sobre suelo visible y limpio (césped, tierra, arena, roca, banca), nunca sobre agua, cielo, árboles, vehículos u objetos. Indica pies_y = posición vertical del punto donde toca el suelo (0 arriba, 1 abajo). También horizonte_y = posición vertical de la línea del horizonte (0 arriba, 1 abajo; si la cámara mira hacia abajo y no se ve, usa un valor negativo estimado; si el horizonte es una pared, la línea donde se juntan suelo y fondo). El tamaño lo calculo yo con la perspectiva, así que sé preciso con esos dos valores: más cerca de la cámara (pies_y más abajo) = persona más grande.\nElige la postura más natural y variada para este lugar, de esta lista: ${PZLIST.join(', ')}. Ejemplos: césped o playa → sentado, acostado, acostado_de_lado, abrazando_rodillas, boca_abajo_codos; orilla o roca → sentado, abrazando_rodillas; sendero o pasillo → caminando; mirador amplio → brazos_abiertos, brazos_arriba; bosque → de_pie, agachado. "De espaldas" o "de perfil" puede ser en cualquier postura: elige la que mejor luzca con el paisaje y el espacio disponible (una persona acostada necesita mucho suelo horizontal libre).\nResponde SOLO JSON: {"escena":"máx 14 palabras del espacio","horizonte_y":número,"x":centro horizontal de la persona 0-1,"pies_y":número,"h":estimación de la altura de la persona de pie en esa posición (0.1-0.9),"postura":"una de la lista","mirada":"izquierda|derecha|frente","pose":"cómo ponerse y hacia dónde mirar, máx 12 palabras","camara":"ajuste para quien sostiene el celular, máx 8 palabras, o vacío"}`;
+  const np=+document.querySelector('#pn .on').dataset.n,forz=$('pp').value,lst=poseList(np),
+   como=(np===2?'dos personas (pareja) ':'')+(kind==='espalda'?'de espaldas, mirando hacia el paisaje':kind==='perfil'?'de perfil, mirando hacia un lado del paisaje':'de frente, mostrando la cara');
+  const q=`Eres fotógrafo y director de poses. ${P()}\n${np===2?'Saldrán dos personas':'Saldrá una persona'} en la foto ${como}. La imagen es lo que ve la cámara (${aspLabel()}). La imagen tiene una cuadrícula con marcas de 10 en 10 (arriba: % horizontal, izquierda: % vertical); úsala para ubicar x, pies_y y horizonte_y con precisión. PRIMERO analiza el espacio real: qué hay en el tercio izquierdo, central y derecho (césped o suelo caminable, agua, pared, árboles, camino, vehículos, cielo), dónde hay más luz, profundidad o líneas que guíen. Elige el lugar según ESTA imagen, sin lado favorito.\nLa persona debe estar donde una persona REAL podría estar: con los pies (o el cuerpo si está sentada o acostada) apoyados sobre suelo visible y limpio (césped, tierra, arena, roca, banca), nunca sobre agua, cielo, árboles, vehículos u objetos. Indica pies_y = posición vertical del punto donde toca el suelo (0 arriba, 1 abajo). También horizonte_y = posición vertical de la línea del horizonte (0 arriba, 1 abajo; si la cámara mira hacia abajo y no se ve, usa un valor negativo estimado; si el horizonte es una pared, la línea donde se juntan suelo y fondo). El tamaño lo calculo yo con la perspectiva, así que sé preciso con esos dos valores: más cerca de la cámara (pies_y más abajo) = persona más grande.\n${forz!=='auto'?'POSTURA OBLIGATORIA: '+forz+' (úsala tal cual y busca el mejor lugar para ella).':'Elige la postura más natural y variada para este lugar, de esta lista: '+lst.join(', ')+'.'}  Ejemplos: césped o playa → sentado, acostado, acostado_de_lado, abrazando_rodillas, boca_abajo_codos; orilla o roca → sentado, abrazando_rodillas; sendero o pasillo → caminando; mirador amplio → brazos_abiertos, brazos_arriba; bosque → de_pie, agachado. "De espaldas" o "de perfil" puede ser en cualquier postura: elige la que mejor luzca con el paisaje y el espacio disponible (una persona acostada necesita mucho suelo horizontal libre).\nResponde SOLO JSON: {"escena":"máx 14 palabras del espacio","horizonte_y":número,"x":centro horizontal de la persona 0-1,"pies_y":número,"h":estimación de la altura de la persona de pie en esa posición (0.1-0.9),"postura":"una de la lista","mirada":"izquierda|derecha|frente","pose":"cómo ponerse y hacia dónde mirar, máx 12 palabras","camara":"ajuste para quien sostiene el celular, máx 8 palabras, o vacío"}`;
   try{r=await askJSON([{type:'image',source:{type:'base64',media_type:'image/jpeg',data:img}},{type:'text',text:q}],900,ac.signal);if(!isFinite(+r.x)||!(isFinite(+r.pies_y)||isFinite(+r.y)))throw new Error('Respuesta incompleta')}finally{clearTimeout(to)}}catch(e){err=e;if(e.status===401||e.status===403||e.status===402)break}}
  if(gs!=='pose')return;
  if(!r){stopGuide();tip('Pose: '+(err&&err.message||'error'));return}
- const py=isFinite(+r.pies_y)?clamp(+r.pies_y,.1,1.02):clamp(+r.y+(+r.h||.3)/2,.1,1.02),hy=+r.horizonte_y,pp=PZS[r.postura]?r.postura:'de_pie';
+ const py=isFinite(+r.pies_y)?clamp(+r.pies_y,.1,1.02):clamp(+r.y+(+r.h||.3)/2,.1,1.02),hy=+r.horizonte_y,pp=forz0(r.postura);
  let hs=(isFinite(hy)&&r.horizonte_y!==null&&r.horizonte_y!==''&&hy<py-.06)?(py-hy)*1.15:(+r.h||.3);hs=clamp(hs,.08,.9);const fr=PZS[pp][2];if(py-hs*fr<-.03)hs=(py+.03)/fr;
  PZ={x:(cr[0]+clamp(+r.x)*cr[2])/vw+acc[0]-snap[0],y:(cr[1]+py*cr[3])/vh+acc[1]-snap[1],h:hs*cr[3]/vh,p:pp,flip:r.mirada==='izquierda'};
  tip('🧍 '+(r.pose||'')+(r.camara?'\n📱 '+r.camara:''),true);renderPose()}
