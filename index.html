@@ -77,7 +77,7 @@ small{color:var(--mu);line-height:1.4}
 #cbox i{position:absolute;width:40px;height:40px;touch-action:none}#cbox i::after{content:"";position:absolute;width:18px;height:18px;border:4px solid var(--gold)}
 #cbox i[data-h=nw]{left:-14px;top:-14px}#cbox i[data-h=nw]::after{left:8px;top:8px;border-right:0;border-bottom:0}#cbox i[data-h=ne]{right:-14px;top:-14px}#cbox i[data-h=ne]::after{right:8px;top:8px;border-left:0;border-bottom:0}
 #cbox i[data-h=sw]{left:-14px;bottom:-14px}#cbox i[data-h=sw]::after{left:8px;bottom:8px;border-right:0;border-top:0}#cbox i[data-h=se]{right:-14px;bottom:-14px}#cbox i[data-h=se]::after{right:8px;bottom:8px;border-left:0;border-top:0}
-#cas{display:flex;gap:6px;width:100%;max-width:460px;overflow-x:auto;scrollbar-width:none;touch-action:pan-x}#cas button{flex:none;min-height:34px;font-size:13px;padding:0 12px;background:#1a1d1a}#cas button.on{background:var(--gold);color:#16130a;font-weight:600}
+#cg{max-width:460px;font-size:13px;color:#e8c46a;text-align:center;padding:0 12px}#cg:empty{display:none}#cas{display:flex;gap:6px;width:100%;max-width:460px;overflow-x:auto;scrollbar-width:none;touch-action:pan-x}#cas button{flex:none;min-height:34px;font-size:13px;padding:0 12px;background:#1a1d1a}#cas button.on{background:var(--gold);color:#16130a;font-weight:600}
 #rmk button.on{background:var(--gold);color:#16130a}#rfx{touch-action:pan-y}
 .row{flex-wrap:wrap;display:flex;gap:10px;align-items:center;justify-content:center}
 .ov>:first-child{margin-top:auto}.ov>:last-child{margin-bottom:auto}</style></head><body>
@@ -109,7 +109,7 @@ small{color:var(--mu);line-height:1.4}
  <div id="rimg"><canvas id="ec"></canvas><div id="rnote"><span id="rn"></span><b id="rnx">✕</b></div></div>
  <div id="rtabs"><button data-t="rlooks" class="on">Looks</button><button data-t="radj">Ajustes</button><button data-t="rfx">Efectos</button><button data-t="rmk">Marco</button><button id="rcr">✂ Recortar</button><button id="rc">✨ Mejorar con IA</button><button id="ro">↩ Original</button></div>
  <div id="rlooks" class="rp"></div><div id="radj" class="rp" style="display:none"></div>
- <div id="cr"><div id="cstage"><div id="cwrap"><canvas id="cc"></canvas><div id="cbox"><i data-h="nw"></i><i data-h="ne"></i><i data-h="sw"></i><i data-h="se"></i></div></div></div><div id="cas"></div><div class="row"><button id="ccn">Cancelar</button><button id="cok" class="gold">Aplicar recorte</button></div></div>
+ <div id="cr"><div id="cstage"><div id="cwrap"><canvas id="cc"></canvas><div id="cbox"><i data-h="nw"></i><i data-h="ne"></i><i data-h="sw"></i><i data-h="se"></i></div></div></div><div id="cg"></div><div id="cas"></div><div class="row"><button id="ccn">Cancelar</button><button id="cok" class="gold">Aplicar recorte</button></div></div>
 <div id="rfx" class="rp" style="display:none"></div><div id="rmk" class="rp" style="display:none"></div>
 </div>
 <script>
@@ -162,7 +162,7 @@ function mat(f){const s=f.s??1,c=f.c??1,b=f.b??1,w=f.w??0,g=f.g??1,o=.5*(1-c);
  const tn=[[b*(1+w),0,0,0,0],[0,b*g,0,0,0],[0,0,b*(1-w),0,0],[0,0,0,1,0],[0,0,0,0,1]];
  const co=[[c,0,0,0,o],[0,c,0,0,o],[0,0,c,0,o],[0,0,0,1,0],[0,0,0,0,1]];
  return mul(co,mul(tn,sa))}
-const cam={face:'environment',id:null,lens:1},devs={},VER='v6.1';let ASP=.8,gs='off';let fi=0,M=mat(F[0]),zoom=1,cx=.5,cy=.5,mode=1,timer=0,stream=null,busy=false,tt,anim=0;
+const cam={face:'environment',id:null,lens:1},devs={},VER='v6.2';let ASP=.8,gs='off';let fi=0,M=mat(F[0]),zoom=1,cx=.5,cy=.5,mode=1,timer=0,stream=null,busy=false,tt,anim=0;
 const v=$('v'),st=$('stage');
 /* filtros */
 F.forEach((f,i)=>{const b=document.createElement('button');b.textContent=f.n;b.onclick=()=>setFilter(i);$('fs').appendChild(b)});
@@ -306,32 +306,49 @@ $('ro').onclick=()=>{if(!E)return;E.look=-1;E.adj={};E.frame=0;E.stamp=false;$('
 $('sv').onclick=async()=>{if(!E)return;const b=$('sv');b.disabled=true;saveLib().catch(()=>{});try{const bl=expBlob||await exportBlob(),f=new File([bl],'encuadre-'+Date.now()+'.jpg',{type:'image/jpeg'});
  if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]});b.disabled=false;return}catch(e){if(e.name==='AbortError'){b.disabled=false;return}}}
  const l=document.createElement('a');l.href=URL.createObjectURL(bl);l.download=f.name;l.click()}catch(e){alert('No pude guardar: '+e.message)}b.disabled=false};
+const LKS=['Natural','Hora dorada','Honey','Nórdico','Urbano','Calle cálida','Retrato 160','Bosque','Lago'];
 async function aiEnhance(src,rc,W,H,extra,norender){
  const asp=norender&&W>H*1.1?1.25:.8;
- const sc=Math.min(1,1024/Math.max(W,H)),t=document.createElement('canvas');t.width=Math.round(W*sc);t.height=Math.round(H*sc);
+ const sc=Math.min(1,1280/Math.max(W,H)),t=document.createElement('canvas');t.width=Math.round(W*sc);t.height=Math.round(H*sc);
  const sw=src.width,sh=src.height;t.getContext('2d').drawImage(src,rc[0]*sw,rc[1]*sh,rc[2]*sw,rc[3]*sh,0,0,t.width,t.height);
  const img=t.toDataURL('image/jpeg',.82).split(',')[1];
- const q=`Eres editor y colorista profesional de fotografía para Instagram. ${P()}\n${extra||''}Mira esta foto sin editar. Decide (1) el mejor recorte ${asp>1?'horizontal 5:4':'vertical 4:5'} (sujeto en tercios, sin cosas que distraigan en los bordes; si ya está bien, casi completo) y (2) una edición profesional pero NATURAL Y CREÍBLE: nadie debe notar que está editada. Prohibido el aspecto HDR, crujiente o sobresaturado: no subas mucho la saturación (los verdes no deben verse fosforescentes), no sobreafines. Conserva el ambiente y la luz de la escena original. Corrige el balance de blancos, recupera luces quemadas, levanta un poco las sombras, da algo de profundidad; si hay cielo, hazlo un poco más profundo. Si la foto ya está bien, haz ajustes mínimos. Si es ciudad o arquitectura: respeta los tonos naturales de la piedra y el cielo, recupera el cielo gris sin quemarlo, que el recorte deje los verticales limpios y quite cables, autos o gente cortada en los bordes, y evita la saturación.\nResponde SOLO JSON con números: {"x":centro horizontal del recorte 0-1,"y":centro vertical 0-1,"w":ancho del recorte como fracción del ancho total 0.4-1,"brillo":0.92-1.12,"contraste":0.96-1.22,"saturacion":0.92-1.18,"calidez":-0.08 a 0.12 (positivo más cálido),"verdes":0.97-1.04,"sombras":0.85-1 (menor levanta más las sombras),"nitidez":0-0.35,"claridad":0-0.25,"cielo":0-0.55 (profundiza el cielo; 0 si no hay),"horizonte":posición vertical donde termina el cielo, 0 arriba a 1 abajo de la foto completa (0 si no hay cielo),"vineta":0-0.25,"nota":"máximo 15 palabras sobre lo que hiciste"}`;
- const r=await askJSON([{type:'image',source:{type:'base64',media_type:'image/jpeg',data:img}},{type:'text',text:q}],900),n=(x,lo,hi,df)=>clamp(x!==null&&x!==''&&isFinite(+x)?+x:df,lo,hi);
+ const q=`Eres editor, colorista y fotógrafo profesional para Instagram. ${P()}\n${extra||''}Mira esta foto sin editar.
+PASO 1, analiza: identifica el TIPO de escena ("tipo": paisaje, ciudad, comida, persona, outfit, animal, interior, noche, detalle u otro), la luz (dura, suave, dorada, nublada, artificial, contraluz), si hay problemas (subexpuesta, luces quemadas, dominante de color, horizonte torcido, encuadre flojo).
+PASO 2, recorte: el mejor recorte ${asp>1?'horizontal 5:4':'vertical 4:5'}, con el sujeto en tercios y sin cosas que distraigan en los bordes; si ya está bien, casi completo. Nunca cortes cabeza, manos, pies, el rostro de una persona ni el plato completo.
+PASO 3, edición profesional pero NATURAL Y CREÍBLE: nadie debe notar que está editada. Prohibido el aspecto HDR, crujiente o sobresaturado. Corrige el balance de blancos, recupera luces quemadas, levanta sombras, da profundidad con contraste suave. Si la foto ya está bien, ajustes mínimos. Según el tipo:
+- paisaje: cielo algo más profundo, verdes sin fosforescer, claridad moderada.
+- ciudad: tonos naturales de piedra y cielo, cielo gris recuperado sin quemar, verticales limpios, poca saturación.
+- persona o retrato: piel natural y luminosa (sin naranja ni gris), rostro bien expuesto, claridad máxima 0.1, nitidez suave, sin viñeta fuerte.
+- outfit o moda: colores de la ropa fieles, textura nítida, fondo limpio.
+- comida: fresca y apetitosa, algo más luminosa y cálida, sin dominante verde ni azul, saturación moderada, nitidez media.
+- animal: ojos y pelaje con detalle, tonos naturales.
+- interior o luz artificial: corrige la dominante amarilla o verde con calidez y tinte.
+- noche: conserva el ambiente, no subas mucho la exposición, controla luces.
+PASO 4, "guia": un consejo de fotógrafo de máximo 14 palabras para la PRÓXIMA toma de esta misma escena (por ejemplo "sube el celular y acércate, deja más cielo"); si el encuadre ya es bueno, dilo.
+"look": uno de [${LKS.join(', ')}, ninguno]; elige solo si realmente favorece, si no "ninguno".
+Responde SOLO JSON con números: {"tipo":"","x":centro horizontal del recorte 0-1,"y":centro vertical 0-1,"w":ancho del recorte como fracción del ancho total 0.4-1,"brillo":0.92-1.12,"contraste":0.96-1.22,"saturacion":0.92-1.18,"calidez":-0.08 a 0.12 (positivo más cálido),"verdes":0.97-1.04,"sombras":0.85-1 (menor levanta más),"luces":-60 a 20 (negativo recupera luces quemadas),"blancos":-30 a 30,"negros":-30 a 30 (negativo aclara el negro),"nitidez":0-0.35,"claridad":0-0.25,"cielo":0-0.55 (0 si no hay),"horizonte":dónde termina el cielo, 0 arriba a 1 abajo de la foto completa (0 si no hay cielo),"vineta":0-0.25,"look":"","guia":"","nota":"máximo 15 palabras sobre lo que hiciste"}`;
+ const r=await askJSON([{type:'image',source:{type:'base64',media_type:'image/jpeg',data:img}},{type:'text',text:q}],1000),n=(x,lo,hi,df)=>clamp(x!==null&&x!==''&&isFinite(+x)?+x:df,lo,hi);
  let cw=n(r.w,.3,1,1)*W,ch=cw/asp;if(ch>H){ch=H;cw=H*asp}
  const sx=clamp(n(r.x,0,1,.5)*W-cw/2,0,W-cw),sy=clamp(n(r.y,0,1,.5)*H-ch/2,0,H-ch);
  const f={b:n(r.brillo,.92,1.12,1),c:n(r.contraste,.96,1.22,1.04),s:n(r.saturacion,.92,1.18,1.03),w:n(r.calidez,-.08,.12,0),g:n(r.verdes,.97,1.04,1)},gm=n(r.sombras,.85,1,.95);
  const hf=n(r.horizonte,0,1,0)>0?(n(r.horizonte,0,1,0)*H-sy)/ch:0,sky=hf>.06?n(r.cielo,0,.55,0):0;
- const fx={sk:sky,hz:1-clamp(hf,0,1),vg:n(r.vineta,0,.25,.06),sa:n(r.nitidez,0,.35,.22),cl:n(r.claridad,0,.25,.08)};
- const sub=[rc[0]+sx/W*rc[2],rc[1]+sy/H*rc[3],cw/W*rc[2],ch/H*rc[3]],p={sub,f,gm,fx};
- if(norender)return{cv:null,nota:r.nota||'',p};
+ const person=/persona|retrato|outfit|moda/i.test(r.tipo||''),
+ fx={sk:sky,hz:1-clamp(hf,0,1),vg:n(r.vineta,0,.25,.06),sa:n(r.nitidez,0,.35,.22),cl:n(r.claridad,0,person?.1:.25,.08),hi:n(r.luces,-60,20,0)*.006,wh:1-n(r.blancos,-30,30,0)*.0008,bk:-n(r.negros,-30,30,0)*.0007},
+ adj={hi:n(r.luces,-60,20,0),whi:n(r.blancos,-30,30,0),blk:n(r.negros,-30,30,0)},lk=LKS.indexOf(String(r.look||'').trim());
+ const sub=[rc[0]+sx/W*rc[2],rc[1]+sy/H*rc[3],cw/W*rc[2],ch/H*rc[3]],p={sub,f,gm,fx,adj,lk},res=cv=>({cv,nota:r.nota||'',guia:String(r.guia||'').slice(0,120),tipo:r.tipo||'',p});
+ if(norender)return res(null);
  const ratio=rc[2]*sw/W;let OW=Math.round(cw*ratio),OH=Math.round(ch*ratio);const kk=Math.min(1,Math.sqrt(16e6/(OW*OH)));OW=Math.round(OW*kk);OH=Math.round(OH*kk);
  if(!enC){enC=document.createElement('canvas');enGL=mkGL(enC)}enC.width=OW;enC.height=OH;
  enGL.draw(src,sub,mat(f),gm,fx);
- return{cv:enC,nota:r.nota||'',p}}
+ return res(enC)}
 $('rc').onclick=async()=>{
  if(!LS('k')){alert('Agrega tu clave de API en 👤 para usar la mejora con IA.');return}
  if(!E)return;
  const b=$('rc');b.textContent='Mejorando…';b.disabled=true;note('');
  try{const sw=raw.src.width,sh=raw.src.height,o=await aiEnhance(raw.src,raw.c,raw.c[2]*sw,raw.c[3]*sh,'',true),p=o.p,cl=(v,a,b)=>Math.max(a,Math.min(b,Math.round(v)));
-  E.crop=p.sub;E.look=-1;E.hz=p.fx.hz;
-  E.adj={exp:cl((p.f.b-1)/.0025,-100,100),con:cl((p.f.c-1)/.003,-100,100),sat:cl((p.f.s-1)/.005,-100,100),warm:cl(p.f.w/.0012,-100,100),tint:cl((1-p.f.g)/.0008,-100,100),sh:cl((1-p.gm)*450,0,100),sharp:cl(p.fx.sa/.006,0,100),clar:cl(p.fx.cl/.004,0,100),vig:cl(p.fx.vg/.004,0,100),sky:cl(p.fx.sk/.006,0,100)};
-  buildSrcs();syncAdj();markLook();drawThumbs();drawEd();schedDraw();note('✨ '+o.nota);showTab('radj')}
+  E.crop=p.sub;E.aiCrop=p.sub;E.aiTip=o.guia;E.look=p.lk<0?-1:F.findIndex(z=>z.n===LKS[p.lk]);E.hz=p.fx.hz;
+  E.adj={exp:cl((p.f.b-1)/.0025,-100,100),con:cl((p.f.c-1)/.003,-100,100),sat:cl((p.f.s-1)/.005,-100,100),warm:cl(p.f.w/.0012,-100,100),tint:cl((1-p.f.g)/.0008,-100,100),sh:cl((1-p.gm)*450,0,100),sharp:cl(p.fx.sa/.006,0,100),clar:cl(p.fx.cl/.004,0,100),vig:cl(p.fx.vg/.004,0,100),sky:cl(p.fx.sk/.006,0,100),...p.adj};
+  buildSrcs();syncAdj();markLook();drawThumbs();drawEd();schedDraw();note('✨ '+o.nota+(o.guia?' 📷 Próxima vez: '+o.guia:''));showTab('radj')}
  catch(e){alert('No pude mejorar: '+e.message)}
  b.textContent='✨ Mejorar con IA';b.disabled=false};
 /* Recorte manual: caja arrastrable sobre la foto completa, con formatos */
@@ -340,7 +357,8 @@ const crPx=()=>raw.src.width/raw.src.height;
 function crPaint(){const b=$('cbox');b.style.left=CR.x*100+'%';b.style.top=CR.y*100+'%';b.style.width=CR.w*100+'%';b.style.height=CR.h*100+'%'}
 function crFit(a){const r=crPx(),t=a<0?r:a;CRa=a<0?r:a;if(!t){crPaint();return}let w=1,h=r/t;if(h>1){h=1;w=t/r}const cx0=CR.x+CR.w/2,cy0=CR.y+CR.h/2;w=Math.min(w,CR.w>0?1:1);CR.w=w;CR.h=h;CR.x=clamp(cx0-w/2,0,1-w);CR.y=clamp(cy0-h/2,0,1-h);crPaint()}
 function openCrop(){const src=raw.src,k=Math.min(1,1400/Math.max(src.width,src.height)),c=$('cc');c.width=Math.round(src.width*k);c.height=Math.round(src.height*k);c.getContext('2d').drawImage(src,0,0,c.width,c.height);
- const[x,y,w,h]=E.crop;CR={x,y,w,h};CRa=0;$('cas').innerHTML='';CAS.forEach(([n,a],j)=>{const b=document.createElement('button');b.textContent=n;b.className=j===0?'on':'';b.onclick=()=>{[...$('cas').children].forEach(z=>z.classList.toggle('on',z===b));if(a)crFit(a);else CRa=0};$('cas').appendChild(b)});$('cr').style.display='flex';crPaint()}
+ const[x,y,w,h]=E.crop;CR={x,y,w,h};CRa=0;$('cas').innerHTML='';CAS.forEach(([n,a],j)=>{const b=document.createElement('button');b.textContent=n;b.className=j===0?'on':'';b.onclick=()=>{[...$('cas').children].forEach(z=>z.classList.toggle('on',z===b));if(a)crFit(a);else CRa=0};$('cas').appendChild(b)});if(E.aiCrop){const b=document.createElement('button');b.textContent='✨ Sugerido';b.onclick=()=>{[...$('cas').children].forEach(z=>z.classList.toggle('on',z===b));[CR.x,CR.y,CR.w,CR.h]=E.aiCrop;CRa=0;crPaint()};$('cas').prepend(b)}
+ $('cg').textContent=E.aiTip?'📷 '+E.aiTip:'';$('cr').style.display='flex';crPaint()}
 (()=>{const box=$('cbox');let mode=null,st=null;
  const pos=e=>{const r=$('cwrap').getBoundingClientRect();return[(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height]};
  box.addEventListener('pointerdown',e=>{e.preventDefault();box.setPointerCapture(e.pointerId);mode=e.target.dataset.h||'move';st={p:pos(e),b:{...CR}}});
@@ -383,7 +401,7 @@ $('pan').onclick=async()=>{const k=LS('k');if(!k){alert('Agrega tu clave de API 
  const b=$('pan');b.disabled=true;b.textContent='Analizando…';$('pst').textContent='La IA está mirando todas tus fotos…';
  try{
   const parts=[];PF.forEach((p,i)=>{parts.push({type:'text',text:'Foto '+(i+1)+':'});parts.push({type:'image',source:{type:'base64',media_type:'image/jpeg',data:p.b64}})});
-  parts.push({type:'text',text:`Eres director de arte y editor de Instagram. ${P()}\n${LS('pstyle')?'Referencia de estética de posts que le gustan al usuario: '+LS('pstyle')+'\n':''}Estas son ${PF.length} fotos del usuario (naturaleza, animales, comida, paisajes o personas). PRIMERO clasifica cada foto por tipo de sujeto (paisaje, ciudad/arquitectura, comida, animal, persona, detalle, objeto, interior, etc.), luz y paleta. Luego propón de 3 a 5 publicaciones de carrusel DISTINTAS, ordenadas de mejor a peor (la opción 1 es la mejor). Cada una con unas 6 a 10 fotos.\nCRITERIO CLAVE: un buen carrusel o "photo dump" tiene VARIEDAD DE CONTENIDO con COHERENCIA VISUAL. Mezcla distintos tipos de sujeto (por ejemplo un paisaje amplio, un detalle, una foto de ciudad, un animal o una persona, algo de comida, una textura) y únelos con una paleta y una luz que se sientan parte de la misma historia (misma temperatura de color, tonos que se repiten, mismo ánimo). NO agrupes todas las fotos del mismo tema o del mismo tipo (no todo comida, no todo blanco y negro, no todo el mismo edificio): eso aburre y se ve repetido. Regla dura: en un carrusel no pongas más de 2 fotos del mismo tipo de sujeto y nunca dos seguidas; si hay varias fotos casi iguales elige solo la mejor. Una foto en blanco y negro solo entra como acento puntual si la serie lo justifica, no como grupo. Como mucho UNA de las opciones puede ser temática (un solo tema); las demás deben ser mezcladas con una paleta coherente, y cada opción debe tener una idea distinta de historia o paleta (por ejemplo "tonos cálidos del día", "azules y verdes frescos", "ambiente tranquilo y nublado").\nEn cada carrusel: la primera foto es la portada que más detenga el scroll, alterna planos (amplio, detalle, persona/animal) para dar ritmo y cierra con una foto fuerte. Evita fotos repetidas, borrosas o flojas.\nResponde SOLO JSON: {"tipos":{"1":"tipo y paleta en 4 palabras"},"publicaciones":[{"titulo":"nombre corto de la idea","fotos":[números de foto en orden final],"motivos":{"1":"razón de 8 palabras como máximo"},"pie":"texto del post en español, cálido y breve, 1-3 líneas, con 1-2 emojis","hashtags":["8 a 12 hashtags"],"consejo":"una recomendación de edición o paleta para ese set"}],"sin_usar":[números de fotos que no sirven en ninguna]}`});
+  parts.push({type:'text',text:`Eres director de arte y editor de Instagram. ${P()}\n${LS('pstyle')?'Referencia de estética de posts que le gustan al usuario: '+LS('pstyle')+'\n':''}Estas son ${PF.length} fotos del usuario (paisajes, ciudad, animales, comida, personas, outfits o moda, detalles). PRIMERO clasifica cada foto por tipo de sujeto (paisaje, ciudad/arquitectura, comida, animal, persona, detalle, objeto, interior, etc.), luz y paleta. Luego propón de 3 a 5 publicaciones de carrusel DISTINTAS, ordenadas de mejor a peor (la opción 1 es la mejor). Cada una con unas 6 a 10 fotos.\nCRITERIO CLAVE: un buen carrusel o "photo dump" tiene VARIEDAD DE CONTENIDO con COHERENCIA VISUAL. Mezcla distintos tipos de sujeto (por ejemplo un paisaje amplio, un detalle, una foto de ciudad, un animal, una persona o un outfit, algo de comida, una textura) y únelos con una paleta y una luz que se sientan parte de la misma historia (misma temperatura de color, tonos que se repiten, mismo ánimo). NO agrupes todas las fotos del mismo tema o del mismo tipo (no todo comida, no todo blanco y negro, no todo el mismo edificio): eso aburre y se ve repetido. Regla dura: en un carrusel no pongas más de 2 fotos del mismo tipo de sujeto y nunca dos seguidas; si hay varias fotos casi iguales elige solo la mejor. Una foto en blanco y negro solo entra como acento puntual si la serie lo justifica, no como grupo. Como mucho UNA de las opciones puede ser temática (un solo tema); las demás deben ser mezcladas con una paleta coherente, y cada opción debe tener una idea distinta de historia o paleta (por ejemplo "tonos cálidos del día", "azules y verdes frescos", "ambiente tranquilo y nublado").\nEn cada carrusel: la primera foto es la portada que más detenga el scroll, alterna planos (amplio, detalle, persona/animal) para dar ritmo y cierra con una foto fuerte. Evita fotos repetidas, borrosas o flojas.\nResponde SOLO JSON: {"tipos":{"1":"tipo y paleta en 4 palabras"},"publicaciones":[{"titulo":"nombre corto de la idea","fotos":[números de foto en orden final],"motivos":{"1":"razón de 8 palabras como máximo"},"pie":"texto del post en español, cálido y breve, 1-3 líneas, con 1-2 emojis","hashtags":["8 a 12 hashtags"],"consejo":"una recomendación de edición o paleta para ese set"}],"sin_usar":[números de fotos que no sirven en ninguna]}`});
   const r=await askJSON(parts,6000);POpts=(r.publicaciones||[]).map(o=>{const f=(o.fotos||[]).map(n=>(+n)-1).filter((n,i,a)=>n>=0&&n<PF.length&&a.indexOf(n)===i),mo={};Object.keys(o.motivos||{}).forEach(n=>mo[(+n)-1]=o.motivos[n]);
    return{titulo:o.titulo||'',f,mo,pie:o.pie||'',tags:(o.hashtags||[]).map(h=>'#'+String(h).replace(/^#/,'')).join(' '),consejo:o.consejo||''}}).filter(o=>o.f.length);
   if(!POpts.length)throw new Error('No encontré publicaciones');
@@ -411,7 +429,7 @@ function tipShow(){const e=$('tip');if(!curTip){e.style.display='none';$('tb').s
 function tip(t,sticky){curTip=t;$('tt').textContent=t;tipShow();clearTimeout(tt);if(!sticky&&!tipHid)tt=setTimeout(()=>{curTip='';tipShow()},9000)}
 $('tx').onclick=e=>{e.stopPropagation();tipHid=true;clearTimeout(tt);tipShow()};$('tx').ontouchend=e=>e.stopPropagation();
 $('tb').onclick=e=>{e.stopPropagation();tipHid=false;tipShow()};
-function note(t){const n=$('rnote');t=(t||'').trim();if(t.length>150)t=t.slice(0,147)+'…';$('rn').textContent=t;n.style.display=t?'block':'none';$('rb').style.display=t?'inline-block':'none'}
+function note(t){const n=$('rnote');t=(t||'').trim();if(t.length>230)t=t.slice(0,227)+'…';$('rn').textContent=t;n.style.display=t?'block':'none';$('rb').style.display=t?'inline-block':'none'}
 $('rnx').onclick=()=>{$('rnote').style.display='none'};$('rb').onclick=()=>{$('rnote').style.display=$('rnote').style.display==='block'?'none':'block'};
 function hideGuide(){$('pz').style.display='none';$('pm').style.display='none';$('tg').style.display='none';$('ln').style.display='none';$('xh').style.display='none'}
 /* Guía estilo Framed: la IA elige UNA meta, el recuadro queda anclado a la escena, tú giras hasta la cruz, y al alinear hace el zoom. */
