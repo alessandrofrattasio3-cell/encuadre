@@ -71,13 +71,20 @@ small{color:var(--mu);line-height:1.4}
 #radj{touch-action:pan-y}.ar{display:grid;grid-template-columns:96px 1fr 38px;align-items:center;gap:8px;font-size:13px;padding:5px 2px}.ar input{max-width:none;padding:0;background:none;border:0;touch-action:none;accent-color:var(--gold)}.ar b{font-weight:500;color:var(--gold);text-align:right;font-size:12px}
 #rmk{display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start}#lib{position:fixed;inset:0;background:var(--bg);display:none;flex-direction:column;align-items:center;gap:10px;padding:calc(env(safe-area-inset-top,0px) + 12px) 12px 14px;z-index:10;overflow-y:auto;touch-action:pan-y}#lib h2{margin:4px 0;font-size:22px}
 #lg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;width:100%;max-width:460px}#lg div{position:relative;aspect-ratio:4/5;border-radius:10px;overflow:hidden;background:#1a1d1a}#lg img{width:100%;height:100%;object-fit:cover}#lg b{position:absolute;right:4px;top:4px;width:28px;height:28px;border-radius:50%;background:#000a;display:flex;align-items:center;justify-content:center;font-weight:400;font-size:13px}
+#cr{position:absolute;inset:0;background:var(--bg);display:none;flex-direction:column;align-items:center;gap:10px;padding:calc(env(safe-area-inset-top,0px) + 8px) 10px calc(env(safe-area-inset-bottom,0px) + 10px);z-index:3}
+#cstage{flex:1;min-height:0;width:100%;display:flex;align-items:center;justify-content:center}#cwrap{position:relative;line-height:0;touch-action:none}#cc{max-width:calc(100vw - 20px);max-height:100%;display:block;border-radius:4px}
+#cbox{position:absolute;border:2px solid var(--gold);box-shadow:0 0 0 999px #000a;touch-action:none;cursor:move;background:linear-gradient(#ffffff40 1px,transparent 1px) 0 33.3%/100% 1px no-repeat,linear-gradient(#ffffff40 1px,transparent 1px) 0 66.6%/100% 1px no-repeat,linear-gradient(90deg,#ffffff40 1px,transparent 1px) 33.3% 0/1px 100% no-repeat,linear-gradient(90deg,#ffffff40 1px,transparent 1px) 66.6% 0/1px 100% no-repeat}
+#cbox i{position:absolute;width:40px;height:40px;touch-action:none}#cbox i::after{content:"";position:absolute;width:18px;height:18px;border:4px solid var(--gold)}
+#cbox i[data-h=nw]{left:-14px;top:-14px}#cbox i[data-h=nw]::after{left:8px;top:8px;border-right:0;border-bottom:0}#cbox i[data-h=ne]{right:-14px;top:-14px}#cbox i[data-h=ne]::after{right:8px;top:8px;border-left:0;border-bottom:0}
+#cbox i[data-h=sw]{left:-14px;bottom:-14px}#cbox i[data-h=sw]::after{left:8px;bottom:8px;border-right:0;border-top:0}#cbox i[data-h=se]{right:-14px;bottom:-14px}#cbox i[data-h=se]::after{right:8px;bottom:8px;border-left:0;border-top:0}
+#cas{display:flex;gap:6px;width:100%;max-width:460px;overflow-x:auto;scrollbar-width:none;touch-action:pan-x}#cas button{flex:none;min-height:34px;font-size:13px;padding:0 12px;background:#1a1d1a}#cas button.on{background:var(--gold);color:#16130a;font-weight:600}
 #rmk button.on{background:var(--gold);color:#16130a}#rfx{touch-action:pan-y}
 .row{flex-wrap:wrap;display:flex;gap:10px;align-items:center;justify-content:center}
 .ov>:first-child{margin-top:auto}.ov>:last-child{margin-bottom:auto}</style></head><body>
 <div id="app">
  <div id="stage">
   <video id="v" playsinline muted autoplay></video><canvas id="pv"></canvas><div id="grid"></div><div id="hz"></div><svg id="ln"><line id="l1" x1="50%" y1="50%" x2="50%" y2="50%"/></svg><div id="pz"></div><div id="tg"></div><div id="xh"></div>
-  <div id="pm"><b>¿Cómo quieres salir?</b><div class="seg" id="pn" style="align-self:center"><button data-n="1" class="on">Solo</button><button data-n="2">Pareja</button></div><select id="pp"></select><button data-k="espalda">De espaldas</button><button data-k="perfil">De perfil</button><button data-k="frente">De frente (con cara)</button><button data-k="x" style="background:none;color:var(--mu)">Cancelar</button></div><div class="pill" id="fl">Natural</div><div id="ver" style="position:absolute;left:14px;top:124px;font-size:10px;color:#fff8;pointer-events:none">v6.0</div><div class="pill" id="zl">1.0x</div>
+  <div id="pm"><b>¿Cómo quieres salir?</b><div class="seg" id="pn" style="align-self:center"><button data-n="1" class="on">Solo</button><button data-n="2">Pareja</button></div><select id="pp"></select><button data-k="espalda">De espaldas</button><button data-k="perfil">De perfil</button><button data-k="frente">De frente (con cara)</button><button data-k="x" style="background:none;color:var(--mu)">Cancelar</button></div><div class="pill" id="fl">Natural</div><div id="ver" style="position:absolute;left:14px;top:124px;font-size:10px;color:#fff8;pointer-events:none">v6.1</div><div class="pill" id="zl">1.0x</div>
   <div id="tools"><button id="po">🧍</button><button id="cn">📸</button><button id="im">🖼</button><button id="pb">📚</button><button id="lb" title="Biblioteca">🗂</button><button id="acc">👤</button></div>
   <input type="file" id="fi" accept="image/*" hidden><input type="file" id="nc" accept="image/*" capture="environment" hidden><div id="count"></div><div class="pill" id="tip"><span id="tt"></span><b id="tx">✕</b></div><button id="tb">💬</button><div id="fs"></div>
   <div class="ov" id="ob"><h1>Encuadre</h1><small>Tu guía de composición para fotos de paisaje y ciudad.<br>Crea tu perfil para empezar.</small>
@@ -100,9 +107,10 @@ small{color:var(--mu);line-height:1.4}
 <div id="res">
  <div id="rtop"><button id="cl">✕</button><span style="flex:1"></span><button id="rb" style="display:none">💬</button><button id="sv" class="gold">Guardar en Fotos</button></div>
  <div id="rimg"><canvas id="ec"></canvas><div id="rnote"><span id="rn"></span><b id="rnx">✕</b></div></div>
- <div id="rtabs"><button data-t="rlooks" class="on">Looks</button><button data-t="radj">Ajustes</button><button data-t="rfx">Efectos</button><button data-t="rmk">Marco</button><button id="rc">✨ Mejorar con IA</button><button id="ro">↩ Original</button></div>
+ <div id="rtabs"><button data-t="rlooks" class="on">Looks</button><button data-t="radj">Ajustes</button><button data-t="rfx">Efectos</button><button data-t="rmk">Marco</button><button id="rcr">✂ Recortar</button><button id="rc">✨ Mejorar con IA</button><button id="ro">↩ Original</button></div>
  <div id="rlooks" class="rp"></div><div id="radj" class="rp" style="display:none"></div>
- <div id="rfx" class="rp" style="display:none"></div><div id="rmk" class="rp" style="display:none"></div>
+ <div id="cr"><div id="cstage"><div id="cwrap"><canvas id="cc"></canvas><div id="cbox"><i data-h="nw"></i><i data-h="ne"></i><i data-h="sw"></i><i data-h="se"></i></div></div></div><div id="cas"></div><div class="row"><button id="ccn">Cancelar</button><button id="cok" class="gold">Aplicar recorte</button></div></div>
+<div id="rfx" class="rp" style="display:none"></div><div id="rmk" class="rp" style="display:none"></div>
 </div>
 <script>
 ['gesturestart','gesturechange','gestureend'].forEach(t=>document.addEventListener(t,e=>e.preventDefault()));
@@ -154,7 +162,7 @@ function mat(f){const s=f.s??1,c=f.c??1,b=f.b??1,w=f.w??0,g=f.g??1,o=.5*(1-c);
  const tn=[[b*(1+w),0,0,0,0],[0,b*g,0,0,0],[0,0,b*(1-w),0,0],[0,0,0,1,0],[0,0,0,0,1]];
  const co=[[c,0,0,0,o],[0,c,0,0,o],[0,0,c,0,o],[0,0,0,1,0],[0,0,0,0,1]];
  return mul(co,mul(tn,sa))}
-const cam={face:'environment',id:null,lens:1},devs={},VER='v6.0';let ASP=.8,gs='off';let fi=0,M=mat(F[0]),zoom=1,cx=.5,cy=.5,mode=1,timer=0,stream=null,busy=false,tt,anim=0;
+const cam={face:'environment',id:null,lens:1},devs={},VER='v6.1';let ASP=.8,gs='off';let fi=0,M=mat(F[0]),zoom=1,cx=.5,cy=.5,mode=1,timer=0,stream=null,busy=false,tt,anim=0;
 const v=$('v'),st=$('stage');
 /* filtros */
 F.forEach((f,i)=>{const b=document.createElement('button');b.textContent=f.n;b.onclick=()=>setFilter(i);$('fs').appendChild(b)});
@@ -326,6 +334,25 @@ $('rc').onclick=async()=>{
   buildSrcs();syncAdj();markLook();drawThumbs();drawEd();schedDraw();note('✨ '+o.nota);showTab('radj')}
  catch(e){alert('No pude mejorar: '+e.message)}
  b.textContent='✨ Mejorar con IA';b.disabled=false};
+/* Recorte manual: caja arrastrable sobre la foto completa, con formatos */
+let CR=null,CRa=0;const CAS=[['Libre',0],['Original',-1],['4:5',.8],['3:4',.75],['1:1',1],['9:16',.5625],['5:4',1.25],['4:3',1.3333],['16:9',1.7778]];
+const crPx=()=>raw.src.width/raw.src.height;
+function crPaint(){const b=$('cbox');b.style.left=CR.x*100+'%';b.style.top=CR.y*100+'%';b.style.width=CR.w*100+'%';b.style.height=CR.h*100+'%'}
+function crFit(a){const r=crPx(),t=a<0?r:a;CRa=a<0?r:a;if(!t){crPaint();return}let w=1,h=r/t;if(h>1){h=1;w=t/r}const cx0=CR.x+CR.w/2,cy0=CR.y+CR.h/2;w=Math.min(w,CR.w>0?1:1);CR.w=w;CR.h=h;CR.x=clamp(cx0-w/2,0,1-w);CR.y=clamp(cy0-h/2,0,1-h);crPaint()}
+function openCrop(){const src=raw.src,k=Math.min(1,1400/Math.max(src.width,src.height)),c=$('cc');c.width=Math.round(src.width*k);c.height=Math.round(src.height*k);c.getContext('2d').drawImage(src,0,0,c.width,c.height);
+ const[x,y,w,h]=E.crop;CR={x,y,w,h};CRa=0;$('cas').innerHTML='';CAS.forEach(([n,a],j)=>{const b=document.createElement('button');b.textContent=n;b.className=j===0?'on':'';b.onclick=()=>{[...$('cas').children].forEach(z=>z.classList.toggle('on',z===b));if(a)crFit(a);else CRa=0};$('cas').appendChild(b)});$('cr').style.display='flex';crPaint()}
+(()=>{const box=$('cbox');let mode=null,st=null;
+ const pos=e=>{const r=$('cwrap').getBoundingClientRect();return[(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height]};
+ box.addEventListener('pointerdown',e=>{e.preventDefault();box.setPointerCapture(e.pointerId);mode=e.target.dataset.h||'move';st={p:pos(e),b:{...CR}}});
+ box.addEventListener('pointermove',e=>{if(!mode)return;const[px,py]=pos(e),b=st.b,r=crPx();
+  if(mode==='move'){CR.x=clamp(b.x+px-st.p[0],0,1-b.w);CR.y=clamp(b.y+py-st.p[1],0,1-b.h)}
+  else{const ox=mode.includes('w')?b.x+b.w:b.x,oy=mode.includes('n')?b.y+b.h:b.y;let nx=clamp(px,0,1),ny=clamp(py,0,1),w=Math.abs(nx-ox),h=Math.abs(ny-oy);
+   if(CRa){h=w*r/CRa;if(h>(ny<oy?oy:1-oy)){h=ny<oy?oy:1-oy;w=h*CRa/r}if(w>(nx<ox?ox:1-ox)){w=nx<ox?ox:1-ox;h=w*r/CRa}}
+   w=Math.max(w,.08);h=Math.max(h,.08/(CRa?1:1));CR.x=nx<ox?ox-w:ox;CR.y=ny<oy?oy-h:oy;CR.w=w;CR.h=h;CR.x=clamp(CR.x,0,1-CR.w);CR.y=clamp(CR.y,0,1-CR.h)}
+  crPaint()});
+ const end=()=>{mode=null};box.addEventListener('pointerup',end);box.addEventListener('pointercancel',end)})();
+$('rcr').onclick=()=>{if(E)openCrop()};$('ccn').onclick=()=>{$('cr').style.display='none'};
+$('cok').onclick=()=>{E.crop=[CR.x,CR.y,CR.w,CR.h];buildSrcs();drawThumbs();drawEd();schedDraw();$('cr').style.display='none'};
 /* Biblioteca: guarda el original + los ajustes para poder re-editar (IndexedDB, solo en este teléfono) */
 const DB=()=>new Promise((ok,no)=>{const r=indexedDB.open('encuadre',1);r.onupgradeneeded=()=>r.result.createObjectStore('ph',{keyPath:'id'});r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});
 const dbTx=async(mode,fn)=>{const d=await DB();return new Promise((ok,no)=>{const t=d.transaction('ph',mode),q=fn(t.objectStore('ph'));t.oncomplete=()=>ok(q&&q.result);t.onerror=()=>no(t.error)})};
